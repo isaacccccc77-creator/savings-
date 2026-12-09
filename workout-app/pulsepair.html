@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090C13">
+<title>PulsePair — Couples Workout, Streaks &amp; Plans</title>
+<style>
+:root{
+  --bg:#090C13;--s1:#10141F;--s2:#151B2A;--s3:#1C2436;--line:rgba(255,255,255,.08);
+  --tx:#ECF1FF;--mu:#8D96B2;--ac:#C8FF3D;--ac2:#9BE01F;--cy:#22D3EE;--pk:#FF5CA8;
+  --am:#FFB020;--rd:#FF5470;--bl:#5B8CFF;--vi:#9B7BFF;--r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 600px at 0% -10%,rgba(34,211,238,.09),transparent 60%),
+    radial-gradient(1000px 600px at 100% 0%,rgba(255,92,168,.08),transparent 60%),
+    var(--bg);
+  color:var(--tx);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--cy)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 110px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(9,12,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:19px}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cy),var(--pk));display:grid;place-items:center;box-shadow:0 6px 20px rgba(255,92,168,.25)}
+.logo small{display:block;font-weight:500;color:var(--mu);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:-3px}
+.spacer{flex:1}
+.who{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--line);padding:5px 6px 5px 12px;border-radius:999px;font-size:13px}
+.who select{background:transparent;border:0;outline:0;font-weight:600;cursor:pointer}
+.who select option{background:var(--s2)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tabs{max-width:1120px;margin:0 auto;padding:0 12px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--mu);cursor:pointer;font-weight:600;font-size:14px;transition:.15s}
+.tab svg{width:16px;height:16px}
+.tab:hover{color:var(--tx)}
+.tab.on{background:var(--tx);color:#0A0D14;border-color:transparent}
+/* layout */
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em}
+h1{font-size:30px;font-weight:800}
+h2{font-size:22px;font-weight:750}
+h3{font-size:17px;font-weight:700}
+h4{font-size:14px;font-weight:700}
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sub{color:var(--mu);font-size:14px}
+.tiny{font-size:12px;color:var(--mu)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gauto{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+@media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0)),var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card.pad0{padding:0;overflow:hidden}
+.card.hl{border-color:rgba(200,255,61,.35);box-shadow:0 0 0 1px rgba(200,255,61,.12) inset}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--s3);padding:10px 16px;border-radius:12px;font-weight:650;cursor:pointer;transition:transform .08s,background .15s;white-space:nowrap;font-size:14px;text-decoration:none;color:var(--tx)}
+.btn:hover{background:#243049}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ac);color:#0B0F05;border-color:transparent}
+.btn.pri:hover{background:#d6ff6a}
+.btn.pk{background:var(--pk);color:#fff;border-color:transparent}
+.btn.cy{background:var(--cy);color:#04232A;border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.danger{background:transparent;color:var(--rd);border-color:rgba(255,84,112,.35)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+.btn.lg{padding:14px 22px;font-size:16px;border-radius:14px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--s3);border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--mu)}
+.chip.ac{color:#0B0F05;background:var(--ac);border-color:transparent}
+.chip.ok{color:#9BFFB4;background:rgba(56,217,116,.12);border-color:rgba(56,217,116,.3)}
+.chip.warn{color:#FFD27A;background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.3)}
+.chip.bad{color:#FF9BAC;background:rgba(255,84,112,.12);border-color:rgba(255,84,112,.3)}
+.chip.cy{color:var(--cy);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}
+.chip.pk{color:var(--pk);background:rgba(255,92,168,.1);border-color:rgba(255,92,168,.3)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu);font-weight:600}
+input.in,select.in,textarea.in{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:0;color:var(--tx);font-size:15px}
+input.in:focus,select.in:focus,textarea.in:focus{border-color:rgba(200,255,61,.55);box-shadow:0 0 0 3px rgba(200,255,61,.12)}
+textarea.in{min-height:90px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.seg{display:inline-flex;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:650;font-size:13px;color:var(--mu)}
+.seg button.on{background:var(--tx);color:#0A0D14}
+hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin:4px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.kv b{color:var(--mu);font-weight:600}
+.muted{color:var(--mu)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.big{font-size:44px;font-weight:850;letter-spacing:-.04em;line-height:1}
+.note{background:rgba(91,140,255,.08);border:1px solid rgba(91,140,255,.25);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#C9D6FF}
+.note.warn{background:rgba(255,176,32,.08);border-color:rgba(255,176,32,.28);color:#FFE2A8}
+.note.ok{background:rgba(56,217,116,.08);border-color:rgba(56,217,116,.28);color:#C3F7D3}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.streak-card{position:relative;overflow:hidden;background:
+  radial-gradient(500px 240px at 0% 0%,rgba(255,176,32,.18),transparent 60%),
+  radial-gradient(420px 260px at 100% 100%,rgba(255,92,168,.14),transparent 60%),var(--s1)}
+.flame{width:74px;height:90px;filter:drop-shadow(0 8px 24px rgba(255,140,30,.45))}
+.flame .f1{animation:flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.flame .f2{animation:flick 1.2s ease-in-out infinite reverse;transform-origin:50% 100%}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.06) skewX(-3deg)}}
+.flame.off{filter:grayscale(1) opacity(.45)}
+.couple{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;position:relative}
+.pcard .stage{height:170px}
+.ring{width:64px;height:64px}
+.checks{list-style:none;padding:0;margin:8px 0 0;text-align:left;font-size:12.5px}
+.checks li{display:flex;gap:7px;align-items:center;margin:3px 0;color:var(--mu)}
+.checks li.ok{color:var(--tx)}
+.checks i{width:16px;height:16px;border-radius:50%;flex:0 0 16px;display:grid;place-items:center;font-style:normal;font-size:10px;background:var(--s3);border:1px solid var(--line)}
+.checks li.ok i{background:var(--ac);color:#0B0F05;border-color:transparent}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .d{aspect-ratio:1;border-radius:9px;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--mu);position:relative}
+.cal .d.met{background:linear-gradient(135deg,#C8FF3D,#86E01A);color:#0B0F05;font-weight:800;border-color:transparent}
+.cal .d.gold{background:linear-gradient(135deg,#FFD84D,#FF9F1C);color:#1B1100;font-weight:800;border-color:transparent}
+.cal .d.recovery{background:rgba(91,140,255,.35);color:#fff;border-color:transparent}
+.cal .d.shield{background:rgba(255,176,32,.3);color:#fff;border-color:transparent}
+.cal .d.partial{background:linear-gradient(135deg,rgba(200,255,61,.28) 50%,var(--s2) 50%);color:var(--tx)}
+.cal .d.miss{background:rgba(255,84,112,.15);color:#FF9BAC}
+.cal .d.today{outline:2px solid var(--tx);outline-offset:1px}
+.cal .d.awaiting{background:repeating-linear-gradient(45deg,var(--s2),var(--s2) 4px,var(--s3) 4px,var(--s3) 8px)}
+.cal .h{font-size:11px;color:var(--mu);text-align:center;font-weight:700}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+/* tiles */
+.tile{position:relative;cursor:pointer;transition:transform .15s,border-color .15s;overflow:hidden}
+.tile:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18)}
+.tile .stage{height:150px;margin:-6px -6px 8px}
+.tile h3{font-size:15.5px}
+.cat-tile{min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover}
+.cat-tile .stage{position:absolute;right:-8px;top:-4px;width:150px;height:150px;opacity:.95}
+.cat-tile .lbl{position:relative;z-index:1}
+/* stage */
+.stage{position:relative;border-radius:14px;overflow:hidden;background:
+  radial-gradient(120% 80% at 50% 115%,rgba(200,255,61,.10),transparent 60%),
+  linear-gradient(180deg,#141B2C,#0E1320)}
+.stage svg{width:100%;height:100%;display:block}
+.stage.big{height:min(52vh,380px)}
+/* list */
+.list{display:flex;flex-direction:column;gap:8px}
+.li{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.li .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:0 0 38px;font-weight:800;font-size:13px}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:650;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-row{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:8px}
+.ex-row .stage{height:72px;width:72px;border-radius:10px}
+@media(max-width:520px){.ex-row{grid-template-columns:60px 1fr}.ex-row .act{grid-column:1/-1;display:flex;gap:6px}.ex-row .stage{width:60px;height:60px}}
+/* tables */
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tb th{text-align:left;color:var(--mu);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:8px;border-bottom:1px solid var(--line)}
+table.tb td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tb tr.cur td{background:rgba(200,255,61,.06)}
+.tbl-wrap{overflow-x:auto}
+/* bars */
+.bar{height:10px;border-radius:99px;background:var(--s3);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px}
+.macro{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:600px){.macro{grid-template-columns:repeat(2,1fr)}}
+.macro .m{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.macro .m .v{font-size:24px;font-weight:800;letter-spacing:-.03em}
+/* goal picker */
+.goal{cursor:pointer;border:1px solid var(--line);background:var(--s2);border-radius:16px;padding:14px;transition:.15s;text-align:left}
+.goal:hover{border-color:rgba(255,255,255,.2)}
+.goal.on{border-color:var(--ac);background:rgba(200,255,61,.07);box-shadow:0 0 0 1px var(--ac) inset}
+.goal b{display:block;font-size:15px}
+.goal span{font-size:12px;color:var(--mu)}
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(3,5,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s}
+@media(min-width:700px){.modal-bg{align-items:center;padding:20px}}
+.modal{background:var(--s1);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:94vh;overflow:auto;padding:20px;animation:up .22s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:700px){.modal{border-radius:22px}}
+.modal.wide{max-width:960px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--s2);cursor:pointer;display:grid;place-items:center;font-size:18px;flex:0 0 36px}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+/* player */
+.player{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
+.player-top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.player-main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;padding:18px;max-width:1120px;margin:0 auto;width:100%;min-height:0}
+@media(max-width:820px){.player-main{grid-template-columns:1fr;overflow:auto;gap:12px;padding:12px}}
+.player .stage{height:100%;min-height:260px}
+@media(max-width:820px){.player .stage{height:44vh;min-height:220px}}
+.timer{font-size:84px;font-weight:850;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.timer{font-size:60px}}
+.pbar{height:6px;background:var(--s3);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pk));transition:width .3s}
+.phase-rest{color:var(--bl)}
+.phase-work{color:var(--ac)}
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--tx);color:#0A0D14;padding:11px 18px;border-radius:12px;font-weight:650;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:26px;font-weight:800;letter-spacing:.12em;background:var(--s2);border:1px dashed rgba(200,255,61,.5);border-radius:14px;padding:14px 16px;text-align:center;user-select:all}
+.route{width:100%;height:180px;background:var(--s2);border-radius:14px;border:1px solid var(--line)}
+.stat{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat .v{font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .k{font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.check-list{list-style:none;margin:0;padding:0;font-size:13.5px}
+.check-list li{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.check-list li:last-child{border:0}
+.region{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+@media(max-width:520px){.region{grid-template-columns:110px 1fr 36px}}
+.hide{display:none!important}
+.center{text-align:center}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.swatch.on{border-color:var(--tx);box-shadow:0 0 0 2px var(--bg) inset}
+.pill-n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--s3);font-size:12px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-in">
+    <div class="logo">
+      <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0D14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>
+      <div>PulsePair<small>Train together</small></div>
+    </div>
+    <div class="spacer"></div>
+    <div id="who-slot"></div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+<main class="wrap" id="view"></main>
+<div id="modal-root"></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   PulsePair — single-file couples workout app
+   Sections: utils · state · units · figure engine · exercise library ·
+   programs · streak engine · room crypto · runs · player · views · init
+   ===================================================================== */
+
+/* ---------------- utils ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pad2 = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseDay = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (k, n) => { const d = parseDay(k); d.setDate(d.getDate() + n); return dayKey(d); };
+const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 86400000);
+const rid = (n = 8) => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2,'0')).join('');
+const fmtTime = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return h ? `${h}:${pad2(m)}:${pad2(x)}` : `${m}:${pad2(x)}`; };
+const fmtDate = k => parseDay(k).toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+const ago = ts => { const s = (Date.now()-ts)/1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s/60)+' min ago'; if (s < 86400) return Math.floor(s/3600)+' h ago'; return Math.floor(s/86400)+' d ago'; };
+const rand = (a, b) => a + Math.random() * (b - a);
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms); }
+async function sha256Hex(data) {
+  const buf = typeof data === 'string' ? new TextEncoder().encode(data) : data;
+  const h = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+const b64u = {
+  enc(bytes) { let s = ''; const a = new Uint8Array(bytes); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
+  dec(str) { str = str.replace(/-/g,'+').replace(/_/g,'/'); while (str.length % 4) str += '='; const s = atob(str); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+};
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); toast('Copied to clipboard'); }
+  catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copied to clipboard'); } catch { toast('Copy failed — select and copy manually'); } ta.remove(); }
+}
+
+/* ---------------- audio cues ---------------- */
+let AC = null;
+function audio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch {} return AC; }
+function beep(freq = 880, dur = .12, vol = .18) {
+  const ac = audio(); if (!ac || state.settings.mute) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o.frequency.value = freq; g.gain.value = vol;
+  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+  o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + dur + .02);
+}
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+
+/* ---------------- state ---------------- */
+const STORE = 'pulsepair_v1';
+const blank = () => ({ v: 1, meId: null, activeId: null, members: {}, room: null, logs: [], plans: {}, runHashes: [], confirms: [], settings: { mute: false }, tab: 'home' });
+let state = load();
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.v === 1) return Object.assign(blank(), s); } catch {}
+  return blank();
+}
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); }
+  catch (e) { toast('Storage is full — older proof thumbnails were trimmed'); state.logs.forEach(l => { if (l.thumb && daysBetween(l.date, dayKey()) > 7) delete l.thumb; }); try { localStorage.setItem(STORE, JSON.stringify(state)); } catch {} }
+}
+const me = () => state.members[state.meId];
+const active = () => state.members[state.activeId] || me();
+const memberList = () => Object.values(state.members).filter(m => !m.left);
+const partnerOf = id => memberList().find(m => m.id !== id);
+
+/* ---------------- units ---------------- */
+const imperial = () => (me()?.units === 'imperial');
+const KM_MI = 1.609344;
+const fmtDist = km => imperial() ? `${(km / KM_MI).toFixed(2)} mi` : `${km.toFixed(2)} km`;
+const fmtPace = secPerKm => { if (!isFinite(secPerKm) || secPerKm <= 0) return '–'; const s = imperial() ? secPerKm * KM_MI : secPerKm; return `${Math.floor(s/60)}:${pad2(Math.round(s%60))} /${imperial() ? 'mi' : 'km'}`; };
+const distUnit = () => imperial() ? 'mi' : 'km';
+
+/* =====================================================================
+   FIGURE ENGINE — a tiny 2D forward-kinematics rig.
+   Angles are absolute, in degrees.
+   Limbs: 0 = pointing straight down, +90 = forward (+x), 180 = up, -90 = back.
+   Torso: 0 = straight up, +90 = forward, -90 = back.
+   ===================================================================== */
+const GROUND = 200;
+const BASE_SIDE = { t:0, c:0, h:0, a1:5, f1:8, a2:-5, f2:-2, l1:2, s1:0, l2:-2, s2:0, toe1:0, toe2:0, hx:100, fx:0, air:0 };
+const BASE_FRONT = { t:0, c:0, h:0, a1:-8, f1:-5, a2:8, f2:5, l1:-4, s1:-2, l2:4, s2:2, toe1:0, toe2:0, hx:100, fx:0, air:0 };
+const SKINS = { s1:['#F6D2B5','#D9AE8E'], s2:['#E2AD82','#C08A61'], s3:['#B97D52','#96603A'], s4:['#7A4E30','#5E3A22'] };
+const DEG = Math.PI / 180;
+const dirL = a => [Math.sin(a*DEG), Math.cos(a*DEG)];
+const dirT = a => [Math.sin(a*DEG), -Math.cos(a*DEG)];
+const add = (p, d, k) => [p[0] + d[0]*k, p[1] + d[1]*k];
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => 0.5 - Math.cos(Math.PI * k) / 2;
+
+function palette(role) {
+  return role === 'girl'
+    ? { top:'#FF4FA3', top2:'#B83478', bottom:'#2E2257', bottom2:'#1E1640', hair:'#2B1710', band:'#FFE14D', sole:'#FF4FA3', acc:'#FF4FA3' }
+    : { top:'#22D3EE', top2:'#13849A', bottom:'#1B2643', bottom2:'#111A30', hair:'#17110D', band:'#C8FF3D', sole:'#22D3EE', acc:'#22D3EE' };
+}
+
+function solve(p, o) {
+  const girl = o.role === 'girl', front = o.view === 'front';
+  const L = { torso: 50, neck: 5, head: 11, ua: 27, fa: 25, th: 35, sh: 34, foot: 10 };
+  const H = [0, 0];
+  const td = dirT(p.t);
+  const S = add(H, td, L.torso);
+  const perp = [Math.cos(p.t*DEG), Math.sin(p.t*DEG)];
+  const sw = front ? (girl ? 9 : 11.5) : 0, hw = front ? (girl ? 7.5 : 6.5) : 0;
+  const S1 = add(S, perp, -sw), S2 = add(S, perp, sw);
+  const H1 = add(H, perp, -hw), H2 = add(H, perp, hw);
+  const ha = p.t + p.h;
+  const neckEnd = add(S, dirT(ha), L.neck);
+  const HC = add(neckEnd, dirT(ha), L.head);
+  const E1 = add(S1, dirL(p.a1), L.ua), W1 = add(E1, dirL(p.f1), L.fa);
+  const E2 = add(S2, dirL(p.a2), L.ua), W2 = add(E2, dirL(p.f2), L.fa);
+  const K1 = add(H1, dirL(p.l1), L.th), A1 = add(K1, dirL(p.s1), L.sh);
+  const K2 = add(H2, dirL(p.l2), L.th), A2 = add(K2, dirL(p.s2), L.sh);
+  let T1, T2;
+  if (front) { T1 = [A1[0] - 5, A1[1] + 3]; T2 = [A2[0] + 5, A2[1] + 3]; }
+  else { T1 = add(A1, dirL(p.s1 + 90 - (p.toe1||0)), L.foot); T2 = add(A2, dirL(p.s2 + 90 - (p.toe2||0)), L.foot); }
+  return { H, S, S1, S2, H1, H2, neckEnd, HC, E1, W1, E2, W2, K1, A1, K2, A2, T1, T2, ha };
+}
+
+function placeOffset(J, p, o) {
+  const pads = [[J.H,8],[J.S,8],[J.HC,11],[J.E1,5],[J.E2,5],[J.W1,4.5],[J.W2,4.5],[J.K1,6],[J.K2,6],[J.A1,5],[J.A2,5],[J.T1,3.5],[J.T2,3.5]];
+  let ox, oy;
+  if (o.anchor === 'hand') { ox = 100 - J.W1[0]; oy = (o.handY || 30) - J.W1[1]; return [ox, oy]; }
+  let maxY = -1e9; for (const [pt, pd] of pads) maxY = Math.max(maxY, pt[1] + pd);
+  oy = GROUND - maxY - (p.air || 0);
+  if (o.anchor === 'feet') ox = 100 + (p.fx || 0) - (J.A1[0] + J.A2[0]) / 2;
+  else ox = p.hx;
+  return [ox, oy];
+}
+
+function figureSVG(p, o) {
+  const pal = palette(o.role), skin = SKINS[o.skin || 's2'] || SKINS.s2, girl = o.role === 'girl', front = o.view === 'front';
+  const J = solve(p, o);
+  const [ox, oy] = placeOffset(J, p, o);
+  const P = pt => [+(pt[0] + ox).toFixed(1), +(pt[1] + oy).toFixed(1)];
+  const ln = (a, b, col, w, extra = '') => { const A = P(a), B = P(b); return `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`; };
+  const part = (a, b, k) => [a[0] + (b[0]-a[0])*k, a[1] + (b[1]-a[1])*k];
+  const W = girl ? { ua:7.4, fa:6.4, th:11.5, sh:9, torso: front ? 21 : 15 } : { ua:9, fa:7.8, th:12.5, sh:10, torso: front ? 25 : 18 };
+  let svg = '';
+  // floor + shadow
+  const cx = (P(J.H)[0] + P(J.S)[0]) / 2;
+  svg += `<ellipse cx="${cx.toFixed(1)}" cy="${GROUND + 2}" rx="${front ? 34 : 44}" ry="4.5" fill="#000" opacity=".35"/>`;
+  if (o.equip === 'mat') svg += `<rect x="16" y="${GROUND - 1}" width="168" height="6" rx="3" fill="${pal.acc}" opacity=".35"/>`;
+  if (o.equip === 'bar') svg += `<line x1="38" y1="${(o.handY||30)}" x2="162" y2="${(o.handY||30)}" stroke="#AFB8CF" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="0" x2="40" y2="${(o.handY||30)}" stroke="#4A5470" stroke-width="3"/><line x1="160" y1="0" x2="160" y2="${(o.handY||30)}" stroke="#4A5470" stroke-width="3"/>`;
+
+  const arm = (Sx, E, Wr, near) => {
+    const sk = near ? skin[0] : skin[1], top = near ? pal.top : pal.top2;
+    let s = ln(Sx, E, sk, W.ua) + ln(E, Wr, sk, W.fa);
+    if (!girl) s += ln(Sx, part(Sx, E, .45), top, W.ua + 2.2);
+    s += `<circle cx="${P(Wr)[0]}" cy="${P(Wr)[1]}" r="${girl ? 3.9 : 4.4}" fill="${sk}"/>`;
+    return s + dumbbell(E, Wr, near);
+  };
+  const dumbbell = (E, Wr, near) => {
+    if (!o.equip || !/^db/.test(o.equip)) return '';
+    if (o.equip === 'dbg' && !near) return '';
+    const w = P(Wr), d = [Wr[0]-E[0], Wr[1]-E[1]], len = Math.hypot(d[0], d[1]) || 1;
+    const u = [d[0]/len, d[1]/len];
+    const col = near ? '#D7DEEE' : '#8C96AE', plate = near ? '#3A4560' : '#2A3248';
+    if (o.equip === 'dbc') return `<circle cx="${w[0]}" cy="${w[1]}" r="6.6" fill="${plate}" stroke="${col}" stroke-width="2"/><circle cx="${w[0]}" cy="${w[1]}" r="2" fill="${col}"/>`;
+    let v = [-u[1], u[0]]; if (o.equip === 'dbg') v = [0, 1];
+    const a = [w[0] - v[0]*9, w[1] - v[1]*9], b = [w[0] + v[0]*9, w[1] + v[1]*9];
+    return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`
+      + `<line x1="${a[0]}" y1="${a[1]}" x2="${(a[0]+v[0]*3).toFixed(1)}" y2="${(a[1]+v[1]*3).toFixed(1)}" stroke="${plate}" stroke-width="8" stroke-linecap="round"/>`
+      + `<line x1="${b[0]}" y1="${b[1]}" x2="${(b[0]-v[0]*3).toFixed(1)}" y2="${(b[1]-v[1]*3).toFixed(1)}" stroke="${plate}" stroke-width="8" stroke-linecap="round"/>`;
+  };
+  const leg = (Hx, K, A, T, near) => {
+    const sk = near ? skin[0] : skin[1], bot = near ? pal.bottom : pal.bottom2;
+    let s = '';
+    if (girl) { s += ln(Hx, K, bot, W.th) + ln(K, A, bot, W.sh); }
+    else { s += ln(Hx, K, sk, W.th - 1) + ln(K, A, sk, W.sh) + ln(Hx, part(Hx, K, .62), bot, W.th + 1.5); }
+    // stripe on shorts/leggings
+    if (near && !front) s += ln(part(Hx, K, .08), part(Hx, K, girl ? .9 : .55), pal.acc, 1.6, 'opacity=".9"');
+    // shoe
+    s += ln(A, T, near ? '#F4F6FF' : '#B9C1D6', front ? 7 : 7.5);
+    const t = P(T); s += `<circle cx="${t[0]}" cy="${t[1]}" r="2.1" fill="${pal.sole}"/>`;
+    return s;
+  };
+  const torso = () => {
+    const h = P(J.H), s = P(J.S);
+    const n = [-Math.cos(p.t*DEG), -Math.sin(p.t*DEG)];
+    const m = [(h[0]+s[0])/2 + n[0]*p.c*2, (h[1]+s[1])/2 + n[1]*p.c*2];
+    let out = `<path d="M${h[0]} ${h[1]} Q${m[0].toFixed(1)} ${m[1].toFixed(1)} ${s[0]} ${s[1]}" stroke="${pal.top}" stroke-width="${W.torso}" stroke-linecap="round" fill="none"/>`;
+    // waistband / lower torso in bottoms colour
+    const q = 0.28, bx = (1-q)*(1-q)*h[0] + 2*(1-q)*q*m[0] + q*q*s[0], by = (1-q)*(1-q)*h[1] + 2*(1-q)*q*m[1] + q*q*s[1];
+    out += `<line x1="${h[0]}" y1="${h[1]}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${pal.bottom}" stroke-width="${W.torso + .5}" stroke-linecap="round"/>`;
+    // accent chest stripe
+    if (!front) { const q2 = .62, cx2 = (1-q2)*(1-q2)*h[0] + 2*(1-q2)*q2*m[0] + q2*q2*s[0], cy2 = (1-q2)*(1-q2)*h[1] + 2*(1-q2)*q2*m[1] + q2*q2*s[1];
+      out += `<circle cx="${cx2.toFixed(1)}" cy="${cy2.toFixed(1)}" r="${girl ? 2.2 : 2.6}" fill="#fff" opacity=".85"/>`; }
+    else { out += `<line x1="${(s[0]-3).toFixed(1)}" y1="${(s[1]+9).toFixed(1)}" x2="${(s[0]+3).toFixed(1)}" y2="${(s[1]+9).toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85" transform="rotate(${p.t} ${s[0]} ${s[1]})"/>`; }
+    return out;
+  };
+  const head = () => {
+    const c = P(J.HC), a = J.ha;
+    let s = ln(J.S, J.neckEnd, skin[1], 7);
+    s += `<g transform="translate(${c[0]} ${c[1]}) rotate(${a.toFixed(1)})">`;
+    if (front) {
+      if (girl) s += `<path d="M-11.5 2 Q-14 14 -9 20 Q-7 10 -8 2Z" fill="${pal.hair}"/><path d="M11.5 2 Q14 14 9 20 Q7 10 8 2Z" fill="${pal.hair}"/>`;
+      s += `<circle r="11" fill="${skin[0]}"/>`;
+      s += `<path d="M-11.3 0 A11.3 11.3 0 0 1 11.3 0 Q8 -6 0 -5.5 Q-8 -6 -11.3 0Z" fill="${pal.hair}"/>`;
+      if (girl) s += `<circle cx="0" cy="-12.8" r="5.4" fill="${pal.hair}"/>`;
+      s += `<rect x="-11" y="-5.6" width="22" height="3" rx="1.5" fill="${pal.band}"/>`;
+      s += `<circle cx="-4" cy="1" r="1.4" fill="#141824"/><circle cx="4" cy="1" r="1.4" fill="#141824"/><path d="M-3 5.6 Q0 7.6 3 5.6" stroke="#8A4A3A" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+    } else {
+      if (girl) s += `<path d="M-9 -8 Q-21 -4 -19 12 Q-16 4 -10 -1Z" fill="${pal.hair}"/>`;
+      s += `<circle r="11" fill="${skin[0]}"/>`;
+      s += `<path d="M7.6 -8.2 A11.3 11.3 0 0 0 -10.6 4 L-5.5 2 Q-3.5 -4.5 7.6 -8.2Z" fill="${pal.hair}"/>`;
+      if (girl) s += `<circle cx="-8.5" cy="-8.5" r="5" fill="${pal.hair}"/>`;
+      s += `<path d="M-10.4 -4.6 L10.2 -5.6 L10.6 -2.6 L-10.9 -1.6Z" fill="${pal.band}"/>`;
+      s += `<circle cx="-2.4" cy="1.4" r="2.3" fill="${skin[1]}"/>`;
+      s += `<circle cx="5.6" cy="0.8" r="1.4" fill="#141824"/><path d="M6.8 5.8 Q8.6 5.8 9.4 4.8" stroke="#8A4A3A" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+    }
+    return s + '</g>';
+  };
+
+  if (front) {
+    svg += leg(J.H1, J.K1, J.A1, J.T1, true) + leg(J.H2, J.K2, J.A2, J.T2, true);
+    svg += torso();
+    svg += head();
+    svg += arm(J.S1, J.E1, J.W1, true) + arm(J.S2, J.E2, J.W2, true);
+  } else {
+    svg += arm(J.S, J.E2, J.W2, false);
+    svg += leg(J.H, J.K2, J.A2, J.T2, false);
+    svg += torso();
+    svg += leg(J.H, J.K1, J.A1, J.T1, true);
+    svg += head();
+    svg += arm(J.S, J.E1, J.W1, true);
+  }
+  return svg;
+}
+
+/* -------- animation runtime -------- */
+const ANIMS = new Set();
+let rafOn = false;
+function poseAt(ex, tms) {
+  const fr = ex.frames; const total = fr.reduce((s, f) => s + f[1], 0);
+  let t = tms % total, i = 0;
+  while (t > fr[i][1]) { t -= fr[i][1]; i++; }
+  const a = fr[i][0], b = fr[(i + 1) % fr.length][0], k = ease(clamp(t / fr[i][1], 0, 1));
+  const out = {}; for (const key in a) out[key] = lerp(a[key], b[key] ?? a[key], k);
+  return out;
+}
+function mountAnim(el, exId, opts = {}) {
+  const ex = EX[exId]; if (!ex) return null;
+  el.innerHTML = `<svg viewBox="0 0 200 210" preserveAspectRatio="xMidYMax meet" aria-label="${esc(ex.name)} animation" role="img"></svg>`;
+  const a = { el, svg: el.firstChild, ex, role: opts.role || active()?.role || 'guy', skin: opts.skin || active()?.skin || 's2', t0: performance.now() + (opts.offset || 0), speed: opts.speed || 1, visible: true, thumb: !!opts.thumb, still: !!opts.still, last: 0 };
+  if (a.thumb && 'IntersectionObserver' in window) { a.visible = false; const io = new IntersectionObserver(es => es.forEach(e => a.visible = e.isIntersecting)); io.observe(el); a.io = io; }
+  drawAnim(a, performance.now(), true);
+  if (!a.still) { ANIMS.add(a); if (!rafOn) { rafOn = true; requestAnimationFrame(tick); } }
+  return a;
+}
+function drawAnim(a, now, force) {
+  const ex = a.ex;
+  const tms = a.still ? ex.frames[0][1] * 0.999 + (ex.stillAt || 0) : (now - a.t0) * a.speed;
+  const p = a.still && ex.thumbPose ? ex.thumbPose : poseAt(ex, Math.max(0, tms));
+  a.svg.innerHTML = figureSVG(p, { role: a.role, skin: a.skin, view: ex.view, equip: ex.equip, anchor: ex.anchor, handY: ex.handY });
+}
+function tick(now) {
+  for (const a of ANIMS) {
+    if (!a.el.isConnected) { ANIMS.delete(a); a.io && a.io.disconnect(); continue; }
+    if (!a.visible || document.hidden) continue;
+    if (a.thumb && now - a.last < 33) continue;
+    a.last = now; drawAnim(a, now);
+  }
+  if (ANIMS.size) requestAnimationFrame(tick); else rafOn = false;
+}
+function mountAll(root) {
+  $$('[data-anim]', root).forEach(el => {
+    if (el._anim && el._anim.el.isConnected && el._anim.ex.id === el.dataset.anim) return;
+    el._anim = mountAnim(el, el.dataset.anim, { role: el.dataset.role, skin: el.dataset.skin, thumb: el.hasAttribute('data-thumb'), offset: +(el.dataset.offset || 0) });
+  });
+}
+
+/* =====================================================================
+   EXERCISE LIBRARY — every move has a looping keyframe animation
+   ===================================================================== */
+const S = o => Object.assign({}, BASE_SIDE, o);
+const F = o => Object.assign({}, BASE_FRONT, o);
+// reusable bases
+const SUP_BENT = { t:-90, h:0, l1:135, s1:-25, l2:131, s2:-22, a1:92, f1:92, a2:90, f2:90, hx:112 };     // lying on back, knees bent
+const HIGH_PLANK = { t:67, h:-8, a1:0, f1:0, a2:3, f2:3, l1:-67, s1:-67, l2:-66, s2:-66, hx:95 };
+const ALL_FOURS = { t:70, h:5, a1:0, f1:0, a2:3, f2:3, l1:0, s1:-90, l2:3, s2:-88, toe1:90, toe2:90, hx:78 };
+const PRONE = { t:91, h:0, a1:-110, f1:53, a2:-108, f2:55, l1:-90, s1:-90, l2:-90, s2:-90, toe1:90, toe2:90, hx:78 };
+
+const EX = {};
+function defEx(id, d) { EX[id] = Object.assign({ id, view:'side', anchor:'feet', equip:null, cues:[], mistakes:[], muscles:'', level:'All levels' }, d); }
+
+/* ---- strength ---- */
+defEx('curl', { name:'Dumbbell Bicep Curl', cat:'strength', equip:'dbc', muscles:'Biceps brachii (both heads), brachialis',
+  frames:[[S({a1:4,f1:4,a2:-3,f2:-3}),1100],[S({a1:10,f1:152,a2:6,f2:146}),1600]],
+  cues:['Stand tall, elbows pinned to your sides, palms facing forward.','Curl up while turning your pinky slightly upward (supination) to fully shorten the biceps.','Squeeze for 1 sec at the top, lower for a slow 3-count to full extension.'],
+  mistakes:['Swinging the torso to lift the weight — lighten the load.','Letting elbows drift forward (turns it into a front-raise).'] });
+defEx('hammer', { name:'Hammer Curl', cat:'strength', equip:'db', muscles:'Brachialis, brachioradialis, biceps',
+  frames:[[S({a1:6,f1:150,a2:-4,f2:-4}),1300],[S({a1:4,f1:4,a2:6,f2:146}),1300]],
+  cues:['Hold dumbbells with palms facing each other (neutral grip), like holding a hammer.','Alternate arms; keep the wrist straight and elbow still.','The brachialis sits under the biceps — growing it pushes the biceps up and makes the arm look thicker.'],
+  mistakes:['Rotating the wrist mid-rep.','Rushing the lowering phase.'] });
+defEx('press', { name:'Dumbbell Shoulder Press', cat:'strength', view:'front', equip:'db', muscles:'Front & side deltoids, triceps, upper chest',
+  frames:[[F({a1:-95,f1:180,a2:95,f2:180}),1100],[F({a1:-166,f1:172,a2:166,f2:188}),1400]],
+  cues:['Start with dumbbells at ear height, elbows slightly in front of the body.','Brace your core and glutes, then press up and slightly in.','Lower under control until the dumbbells reach ear level.'],
+  mistakes:['Arching the lower back — tighten abs and squeeze glutes.','Flaring elbows straight out to the sides (hard on the shoulder).'] });
+defEx('lateral', { name:'Lateral Raise', cat:'strength', view:'front', equip:'db', muscles:'Side (lateral) deltoids — shoulder width',
+  frames:[[F({a1:-10,f1:-14,a2:10,f2:14}),1200],[F({a1:-88,f1:-96,a2:88,f2:96}),1600]],
+  cues:['Slight bend in the elbows, lean a touch forward.','Raise the arms out to the sides until they are level with your shoulders.','Lead with the elbows, pinkies slightly up; lower slowly.'],
+  mistakes:['Shrugging (traps take over).','Using momentum — this muscle responds best to light, strict reps.'] });
+defEx('frontraise', { name:'Front Raise', cat:'strength', equip:'db', muscles:'Front deltoids, upper chest',
+  frames:[[S({a1:4,f1:4,a2:-3,f2:-3}),1200],[S({a1:90,f1:93,a2:85,f2:88}),1500]],
+  cues:['Arms straight with a soft elbow, thumbs up.','Raise to shoulder height, pause, lower slowly.'], mistakes:['Leaning back to swing the weight.'] });
+defEx('row', { name:'Bent-Over Dumbbell Row', cat:'strength', equip:'db', muscles:'Lats, rhomboids, rear delts, biceps',
+  frames:[[S({t:72,h:-18,l1:18,s1:2,l2:16,s2:2,a1:2,f1:2,a2:0,f2:0}),1200],[S({t:72,h:-18,l1:18,s1:2,l2:16,s2:2,a1:-85,f1:-6,a2:-80,f2:-6}),1400]],
+  cues:['Hinge at the hips until your torso is ~45° or lower, back flat.','Drive your elbows back toward your hips — think "elbows to back pockets".','Squeeze the shoulder blades together, lower with control.'],
+  mistakes:['Rounding the lower back.','Jerking the weight with the torso.'] });
+defEx('goblet', { name:'Goblet Squat', cat:'strength', equip:'dbg', muscles:'Quads, glutes, adductors, core',
+  frames:[[S({a1:25,f1:165,a2:22,f2:160}),1200],[S({t:30,h:-12,a1:52,f1:192,a2:50,f2:188,l1:84,s1:-26,l2:82,s2:-24}),1500]],
+  cues:['Hold one dumbbell vertically at your chest, feet shoulder-width, toes slightly out.','Sit down between your heels, knees tracking over toes, chest proud.','Go as deep as you can with a neutral spine, then drive up through the whole foot.'],
+  mistakes:['Heels lifting — widen stance or elevate heels slightly.','Knees caving inward.'] });
+defEx('rdl', { name:'Romanian Deadlift', cat:'strength', equip:'db', muscles:'Hamstrings, glutes, spinal erectors',
+  frames:[[S({a1:0,f1:0,a2:-2,f2:-2}),1200],[S({t:80,h:-22,l1:15,s1:2,l2:13,s2:2,a1:-2,f1:-2,a2:-4,f2:-4}),1700]],
+  cues:['Soft knees; push your hips back like closing a car door with your butt.','Keep the dumbbells close to your legs, back flat.','Stop when you feel a strong hamstring stretch (around mid-shin), then squeeze glutes to stand.'],
+  mistakes:['Squatting instead of hinging.','Rounding the back to reach lower.'] });
+defEx('pushup', { name:'Push-Up', cat:'strength', anchor:'none', equip:'mat', muscles:'Chest, front delts, triceps, core',
+  frames:[[S(HIGH_PLANK),1100],[S({t:85,h:-14,a1:-100,f1:50,a2:-98,f2:52,l1:-85,s1:-85,l2:-84,s2:-84,hx:103}),1300]],
+  cues:['Hands slightly wider than shoulders, body in one straight line from head to heels.','Lower your chest toward the floor with elbows at ~45° from the body.','Press the floor away; too hard? Elevate your hands on a bench or do them from the knees.'],
+  mistakes:['Sagging hips.','Flaring the elbows to 90°.'] });
+defEx('floorpress', { name:'Dumbbell Floor Press', cat:'strength', anchor:'none', equip:'db', muscles:'Chest, triceps, front delts',
+  frames:[[S(Object.assign({},SUP_BENT,{a1:96,f1:180,a2:93,f2:178})),1200],[S(Object.assign({},SUP_BENT,{a1:180,f1:180,a2:178,f2:178})),1300]],
+  cues:['Lie on your back, knees bent, dumbbells over your chest.','Lower until your upper arms touch the floor, pause briefly.','Press up and slightly together.'], mistakes:['Bouncing elbows off the floor.'] });
+defEx('lunge', { name:'Reverse Lunge', cat:'strength', muscles:'Quads, glutes, hamstrings, balance',
+  frames:[[S({}),1000],[S({l1:80,s1:0,l2:-14,s2:-80,a1:8,f1:8,a2:-8,f2:-8}),1400]],
+  cues:['Step one foot back and lower until both knees are ~90°.','Front shin stays fairly vertical, torso tall.','Drive through the front heel to return. Alternate legs.'],
+  mistakes:['Front knee collapsing inward.','Slamming the back knee into the floor.'] });
+defEx('triceps', { name:'Overhead Triceps Extension', cat:'strength', equip:'db', muscles:'Triceps (all three heads, especially the long head)',
+  frames:[[S({a1:172,f1:-15,a2:170,f2:-18}),1300],[S({a1:175,f1:-178,a2:173,f2:-176}),1300]],
+  cues:['Hold one dumbbell overhead with both hands.','Keep elbows pointing up and close to your head; lower the weight behind your head.','Extend fully and squeeze the back of the arm.'],
+  mistakes:['Elbows flaring wide.','Arching the low back.'] });
+defEx('calf', { name:'Standing Calf Raise', cat:'strength', muscles:'Gastrocnemius, soleus',
+  frames:[[S({}),900],[S({toe1:55,toe2:55}),1200]],
+  cues:['Rise as high as possible onto the balls of your feet.','Pause 1 sec at the top, lower slowly for a full stretch.'], mistakes:['Bouncing quickly through a small range.'] });
+defEx('pullup', { name:'Pull-Up / Chin-Up', cat:'strength', anchor:'hand', handY:28, equip:'bar', muscles:'Lats, biceps, mid-back, grip',
+  frames:[[S({a1:176,f1:180,a2:178,f2:182,l1:-8,s1:-35,l2:-5,s2:-30}),1200],[S({h:-10,a1:50,f1:170,a2:53,f2:172,l1:-10,s1:-40,l2:-6,s2:-35}),1400]],
+  cues:['Hang with arms straight; underhand grip (chin-up) hits the biceps harder.','Pull your elbows down to your ribs until your chin clears the bar.','Lower all the way under control. No bar? Use a resistance band or doorway-anchored band pulldowns.'],
+  mistakes:['Kipping/swinging.','Half reps.'] });
+defEx('bridge', { name:'Glute Bridge', cat:'strength', fx:20, equip:'mat', muscles:'Glutes, hamstrings',
+  frames:[[S(Object.assign({},SUP_BENT,{fx:20})),1100],[S({t:-105,h:0,l1:108,s1:-38,l2:106,s2:-36,a1:92,f1:92,a2:90,f2:90,fx:20}),1500]],
+  cues:['Lie on your back, feet flat and close to your glutes.','Drive through your heels and squeeze your glutes to lift your hips.','Pause 2 sec at the top, ribs down — don\'t arch the lower back.'],
+  mistakes:['Pushing through toes (shifts work to quads).','Hyper-extending the lower back.'] });
+defEx('superman', { name:'Superman Hold', cat:'strength', anchor:'none', equip:'mat', muscles:'Spinal erectors, glutes, rear delts',
+  frames:[[S({t:91,h:0,a1:93,f1:93,a2:92,f2:92,l1:-90,s1:-90,l2:-90,s2:-90,toe1:90,toe2:90,hx:82}),1100],[S({t:80,h:-15,a1:112,f1:114,a2:110,f2:112,l1:-102,s1:-105,l2:-100,s2:-103,toe1:90,toe2:90,hx:82}),1500]],
+  cues:['Lie face down, arms extended overhead.','Lift arms, chest and legs a few inches, squeezing glutes and upper back.','Hold 2–3 sec, lower slowly.'], mistakes:['Cranking the neck up — keep gaze on the floor.'] });
+defEx('donkey', { name:'Donkey Kick', cat:'strength', anchor:'none', equip:'mat', muscles:'Gluteus maximus',
+  frames:[[S(ALL_FOURS),1000],[S(Object.assign({},ALL_FOURS,{l1:-100,s1:-185,toe1:0})),1300]],
+  cues:['On all fours, hands under shoulders, knees under hips.','Keeping the knee bent 90°, drive the sole of your foot toward the ceiling.','Squeeze the glute at the top; don\'t arch your back.'], mistakes:['Rotating the hips open.'] });
+
+/* ---- abs / core ---- */
+defEx('crunch', { name:'Crunch', cat:'abs', anchor:'none', equip:'mat', muscles:'Rectus abdominis (upper emphasis)',
+  frames:[[S(Object.assign({},SUP_BENT,{t:-88,a1:100,f1:100,a2:98,f2:98})),1000],[S(Object.assign({},SUP_BENT,{t:-60,h:-14,a1:120,f1:120,a2:118,f2:118})),1200]],
+  cues:['Knees bent, lower back pressed lightly into the floor.','Exhale and curl your ribs toward your pelvis — shoulder blades just clear the floor.','Lower slowly; keep tension.'], mistakes:['Yanking the neck.','Sitting all the way up (hip flexors take over).'] });
+defEx('revcrunch', { name:'Reverse Crunch', cat:'abs', anchor:'none', equip:'mat', muscles:'Rectus abdominis (lower emphasis)',
+  frames:[[S({t:-90,a1:90,f1:90,a2:90,f2:90,l1:178,s1:92,l2:176,s2:90,hx:115}),1000],[S({t:-99,a1:90,f1:90,a2:90,f2:90,l1:212,s1:140,l2:210,s2:138,hx:115}),1200]],
+  cues:['Lie on your back, knees bent at 90° over your hips.','Curl your pelvis up and toward your ribs, lifting hips off the floor.','Lower slowly without swinging.'], mistakes:['Using momentum from the legs.'] });
+defEx('legraise', { name:'Lying Leg Raise', cat:'abs', anchor:'none', equip:'mat', muscles:'Lower abs, hip flexors',
+  frames:[[S({t:-88,h:-5,a1:92,f1:92,a2:92,f2:92,l1:96,s1:96,l2:95,s2:95,hx:110}),1300],[S({t:-88,h:-5,a1:92,f1:92,a2:92,f2:92,l1:178,s1:178,l2:176,s2:176,hx:110}),1300]],
+  cues:['Hands by your sides or under your hips, legs straight.','Raise legs to vertical, keeping the lower back down.','Lower until just above the floor — only as low as you can keep your back flat.'], mistakes:['Lower back arching off the floor.'] });
+defEx('bicycle', { name:'Bicycle Crunch', cat:'abs', anchor:'none', equip:'mat', muscles:'Obliques, rectus abdominis',
+  frames:[[S({t:-60,h:-12,a1:166,f1:-54,a2:162,f2:-58,l1:200,s1:100,l2:100,s2:100,hx:112}),550],[S({t:-63,h:-12,a1:166,f1:-54,a2:162,f2:-58,l1:100,s1:100,l2:200,s2:100,hx:112}),550]],
+  cues:['Hands lightly behind your head, shoulders off the floor.','Rotate to bring one elbow toward the opposite knee while the other leg extends.','Move slowly — the twist, not the speed, does the work.'], mistakes:['Pulling on the head.','Pedalling fast with no rotation.'] });
+defEx('plank', { name:'Forearm Plank', cat:'abs', anchor:'none', equip:'mat', muscles:'Transverse abdominis, rectus, obliques, glutes',
+  frames:[[S({t:80,h:-6,a1:0,f1:90,a2:3,f2:92,l1:-80,s1:-80,l2:-79,s2:-79,hx:93}),1800],[S({t:80.6,h:-4,a1:0,f1:90,a2:3,f2:92,l1:-80.6,s1:-80.6,l2:-79.6,s2:-79.6,hx:93}),1800]],
+  cues:['Elbows under shoulders, body in a straight line.','Squeeze glutes, tuck the pelvis slightly, pull belly button in.','Breathe steadily — quality beats duration.'], mistakes:['Hips too high or sagging.'] });
+defEx('sideplank', { name:'Side Plank (with hip dips)', cat:'abs', view:'front', anchor:'none', equip:'mat', muscles:'Obliques, quadratus lumborum, glute medius',
+  frames:[[F({t:-76,h:10,a1:0,f1:-90,a2:182,f2:182,l1:76,s1:76,l2:74,s2:74,hx:98}),1400],[F({t:-82,h:12,a1:2,f1:-90,a2:182,f2:182,l1:82,s1:82,l2:80,s2:80,hx:98}),1200]],
+  cues:['Elbow under shoulder, feet stacked.','Lift hips so your body is a straight line; reach the top arm up.','Slowly dip the hips a few inches and lift back up. Do both sides.'], mistakes:['Rolling forward.','Letting the bottom shoulder shrug up.'] });
+defEx('deadbug', { name:'Dead Bug', cat:'abs', anchor:'none', equip:'mat', muscles:'Transverse abdominis (deep core), rectus',
+  frames:[[S({t:-90,a1:180,f1:180,a2:178,f2:178,l1:180,s1:90,l2:178,s2:90,hx:112}),700],[S({t:-90,a1:250,f1:255,a2:178,f2:178,l1:180,s1:90,l2:100,s2:100,hx:112}),1000],[S({t:-90,a1:180,f1:180,a2:178,f2:178,l1:180,s1:90,l2:178,s2:90,hx:112}),700],[S({t:-90,a1:180,f1:180,a2:250,f2:255,l1:100,s1:100,l2:178,s2:90,hx:112}),1000]],
+  cues:['On your back, arms to the ceiling, knees at 90°.','Press your lower back into the floor and keep it there.','Slowly extend the opposite arm and leg, return, switch.'], mistakes:['Lower back lifting off the floor.'] });
+defEx('hollow', { name:'Hollow Body Hold', cat:'abs', anchor:'none', equip:'mat', muscles:'Entire anterior core',
+  frames:[[S({t:-70,h:-6,a1:-100,f1:-100,a2:-98,f2:-98,l1:108,s1:108,l2:106,s2:106,hx:108}),1600],[S({t:-73,h:-6,a1:-102,f1:-102,a2:-100,f2:-100,l1:105,s1:105,l2:103,s2:103,hx:108}),1600]],
+  cues:['Lie on your back, press the lower back down.','Lift shoulders and straight legs; arms reach overhead.','Make a "banana" shape. Bend knees to make it easier.'], mistakes:['Arching the lower back.'] });
+defEx('mtnclimb', { name:'Mountain Climbers', cat:'metabolic', anchor:'none', equip:'mat', muscles:'Core, hip flexors, shoulders + cardio',
+  frames:[[S(Object.assign({},HIGH_PLANK,{l1:40,s1:-100,l2:-66,s2:-66})),330],[S(Object.assign({},HIGH_PLANK,{l1:-66,s1:-66,l2:40,s2:-100})),330]],
+  cues:['Start in a high plank, hands under shoulders.','Drive one knee toward your chest, then switch quickly.','Keep hips level — don\'t bounce them up.'], mistakes:['Hips piking up.'] });
+defEx('birddog', { name:'Bird Dog', cat:'abs', anchor:'none', equip:'mat', muscles:'Deep core, spinal stabilisers, glutes',
+  frames:[[S(ALL_FOURS),800],[S(Object.assign({},ALL_FOURS,{a1:100,f1:100,l2:-100,s2:-100,toe2:0})),1400],[S(ALL_FOURS),800],[S(Object.assign({},ALL_FOURS,{a2:100,f2:100,l1:-100,s1:-100,toe1:0})),1400]],
+  cues:['On all fours, back flat like a table.','Reach one arm forward and the opposite leg back, without rotating the hips.','Pause 2 sec, return, switch.'], mistakes:['Arching the back to lift the leg higher.'] });
+defEx('obliquestand', { name:'Standing Oblique Crunch', cat:'abs', view:'front', muscles:'Obliques, hip flexors',
+  frames:[[F({a1:-125,f1:103,a2:125,f2:257}),700],[F({t:-16,a1:-70,f1:150,a2:130,f2:262,l1:-95,s1:-8}),900],[F({a1:-125,f1:103,a2:125,f2:257}),700],[F({t:16,a1:-130,f1:98,a2:70,f2:210,l2:95,s2:8}),900]],
+  cues:['Hands behind your head, feet hip-width.','Lift one knee out to the side while crunching that elbow down to meet it.','Alternate sides with control.'], mistakes:['Leaning forward instead of sideways.'] });
+defEx('flutter', { name:'Flutter Kicks', cat:'abs', anchor:'none', equip:'mat', muscles:'Lower abs, hip flexors',
+  frames:[[S({t:-80,h:-8,a1:90,f1:90,a2:90,f2:90,l1:100,s1:100,l2:118,s2:118,hx:110}),380],[S({t:-80,h:-8,a1:90,f1:90,a2:90,f2:90,l1:118,s1:118,l2:100,s2:100,hx:110}),380]],
+  cues:['Lie on your back, shoulders slightly lifted.','Keep legs straight and kick small and fast, a few inches off the floor.','Lower back stays down.'], mistakes:['Big sloppy kicks that arch the back.'] });
+
+/* ---- stretching ---- */
+defEx('fold', { name:'Standing Forward Fold', cat:'stretch', muscles:'Hamstrings, calves, lower back',
+  frames:[[S({}),1200],[S({t:118,h:25,l1:12,s1:0,l2:10,s2:0,a1:-30,f1:-28,a2:-32,f2:-30}),3000],[S({t:121,h:28,l1:13,s1:0,l2:11,s2:0,a1:-32,f1:-30,a2:-34,f2:-32}),1200]],
+  cues:['Feet hip-width, soft knees.','Hinge at the hips and let your upper body hang.','Breathe slowly; with each exhale, relax a little deeper. Hold 30–45 sec.'], mistakes:['Bouncing.','Locking the knees hard.'] });
+defEx('quad', { name:'Standing Quad Stretch', cat:'stretch', muscles:'Quadriceps, hip flexors',
+  frames:[[S({}),900],[S({a1:-26,f1:-24,a2:10,f2:12,l1:-25,s1:-165,toe1:180}),3000],[S({a1:-27,f1:-25,a2:12,f2:14,l1:-26,s1:-166,toe1:180}),900]],
+  cues:['Stand tall, hold a wall for balance if needed.','Pull your heel toward your glute, knees close together.','Tuck your pelvis slightly to feel it in the front of the hip. 30 sec each side.'], mistakes:['Arching the back.','Knee drifting out to the side.'] });
+defEx('catcow', { name:'Cat–Cow', cat:'stretch', anchor:'none', equip:'mat', muscles:'Spine mobility, core, neck',
+  frames:[[S(Object.assign({},ALL_FOURS,{c:9,h:38})),2000],[S(Object.assign({},ALL_FOURS,{c:-7,h:-28})),2000]],
+  cues:['On all fours, wrists under shoulders.','Exhale: round your back to the ceiling, tuck chin (cat).','Inhale: drop the belly, lift chest and gaze (cow). Flow with the breath.'], mistakes:['Moving too fast — sync with breathing.'] });
+defEx('child', { name:"Child's Pose", cat:'stretch', anchor:'none', equip:'mat', muscles:'Lats, lower back, hips',
+  frames:[[S({t:111,h:22,a1:95,f1:93,a2:94,f2:92,l1:58,s1:-90,toe1:90,l2:56,s2:-90,toe2:90,hx:62}),2600],[S({t:107,h:20,a1:98,f1:96,a2:97,f2:95,l1:58,s1:-90,toe1:90,l2:56,s2:-90,toe2:90,hx:62}),2600]],
+  cues:['Kneel, sit back on your heels, knees wide or together.','Walk your hands forward and rest your forehead down.','Breathe into your back for 45–60 sec.'], mistakes:['Forcing the hips down — let gravity work.'] });
+defEx('cobra', { name:'Cobra Stretch', cat:'stretch', anchor:'none', equip:'mat', muscles:'Abdominals, hip flexors, chest',
+  frames:[[S(PRONE),1200],[S(Object.assign({},PRONE,{t:60,h:-25,a1:-40,f1:63,a2:-38,f2:65})),2800]],
+  cues:['Lie face down, hands under your shoulders.','Press up gently, keeping hips on the floor and shoulders away from your ears.','Only go as high as is comfortable for your lower back. Hold 20–30 sec.'], mistakes:['Locking elbows and crunching the low back.'] });
+defEx('hipflexor', { name:'Kneeling Hip Flexor Stretch', cat:'stretch', muscles:'Hip flexors (psoas), quads',
+  frames:[[S({t:-2,l1:84,s1:0,l2:-22,s2:-90,toe2:90,a1:178,f1:180,a2:176,f2:178}),2400],[S({t:-7,h:-6,l1:86,s1:-2,l2:-26,s2:-90,toe2:90,a1:186,f1:188,a2:184,f2:186}),2400]],
+  cues:['Half-kneel with the back knee on a cushion.','Squeeze the back glute and shift your hips slightly forward.','Reach the same-side arm overhead for extra stretch. 30–45 sec each side.'], mistakes:['Arching the lower back instead of tucking the pelvis.'] });
+defEx('sidebend', { name:'Standing Side Bend', cat:'stretch', view:'front', muscles:'Obliques, lats, intercostals',
+  frames:[[F({a1:-175,f1:-178,a2:175,f2:178}),900],[F({t:22,h:6,a1:-150,f1:-152,a2:198,f2:200}),2200],[F({a1:-175,f1:-178,a2:175,f2:178}),900],[F({t:-22,h:-6,a1:-198,f1:-200,a2:150,f2:152}),2200]],
+  cues:['Feet together, arms overhead, palms touching.','Lean to one side, reaching long through the fingertips.','Keep hips square; hold 20 sec each way.'], mistakes:['Bending forward instead of sideways.'] });
+defEx('shouldercross', { name:'Cross-Body Shoulder Stretch', cat:'stretch', view:'front', muscles:'Rear delts, upper back',
+  frames:[[F({}),900],[F({a1:80,f1:92,a2:-25,f2:-150}),2600],[F({}),900],[F({a1:25,f1:150,a2:-80,f2:-92}),2600]],
+  cues:['Bring one straight arm across your chest.','Use the other forearm to gently pull it closer.','Keep the shoulder down; 20–30 sec each arm.'], mistakes:['Rotating the torso along with the arm.'] });
+defEx('neck', { name:'Neck Side Stretch', cat:'stretch', view:'front', muscles:'Upper traps, neck',
+  frames:[[F({}),1000],[F({h:-28}),2400],[F({}),1000],[F({h:28}),2400]],
+  cues:['Sit or stand tall, shoulders relaxed.','Tilt your ear toward your shoulder.','Breathe and hold 20 sec each side. Never force it.'], mistakes:['Shrugging the shoulder up to meet the ear.'] });
+defEx('seatedham', { name:'Seated Hamstring Reach', cat:'stretch', anchor:'none', equip:'mat', muscles:'Hamstrings, calves, lower back',
+  frames:[[S({t:0,a1:92,f1:92,a2:90,f2:90,l1:90,s1:90,l2:88,s2:88,toe1:-10,toe2:-10,hx:66}),1300],[S({t:58,h:18,a1:100,f1:100,a2:98,f2:98,l1:90,s1:90,l2:88,s2:88,toe1:-10,toe2:-10,hx:66}),2800]],
+  cues:['Sit with legs straight, toes pointing up.','Hinge from the hips and reach toward your toes with a long spine.','Hold 30–45 sec, breathing slowly.'], mistakes:['Rounding the upper back to "reach further".'] });
+
+/* ---- metabolic / cardio ---- */
+defEx('jacks', { name:'Jumping Jacks', cat:'metabolic', view:'front', muscles:'Full body + cardio',
+  frames:[[F({a1:-6,f1:-4,a2:6,f2:4,l1:-3,s1:-2,l2:3,s2:2}),230],[F({a1:-90,f1:-95,a2:90,f2:95,l1:-12,s1:-10,l2:12,s2:10,air:12}),200],[F({a1:-165,f1:-172,a2:165,f2:172,l1:-20,s1:-18,l2:20,s2:18}),230],[F({a1:-90,f1:-95,a2:90,f2:95,l1:-12,s1:-10,l2:12,s2:10,air:12}),200]],
+  cues:['Jump feet out while sweeping arms overhead.','Land softly on the balls of your feet.','Low-impact option: step one foot out at a time.'], mistakes:['Landing flat-footed and stiff-legged.'] });
+defEx('squatjump', { name:'Squat Jumps', cat:'metabolic', muscles:'Quads, glutes, calves — power',
+  frames:[[S({t:32,h:-12,l1:82,s1:-26,l2:80,s2:-24,a1:-30,f1:-18,a2:-34,f2:-22}),600],[S({a1:170,f1:175,a2:168,f2:172,air:30,toe1:50,toe2:50}),380],[S({t:5,l1:20,s1:-5,l2:18,s2:-5,a1:60,f1:70,a2:58,f2:68,air:6,toe1:30,toe2:30}),250]],
+  cues:['Squat down, swing arms back.','Explode up, reaching arms overhead.','Land softly and sink straight into the next squat.'], mistakes:['Landing with locked knees.','Knees caving on landing.'] });
+defEx('burpee', { name:'Burpee', cat:'metabolic', anchor:'none', equip:'mat', muscles:'Full body + conditioning',
+  frames:[[S({hx:100}),400],[S({t:62,h:-10,l1:86,s1:-30,l2:84,s2:-28,a1:10,f1:10,a2:8,f2:8,hx:98}),350],[S(Object.assign({},HIGH_PLANK,{hx:108})),450],[S({t:62,h:-10,l1:86,s1:-30,l2:84,s2:-28,a1:10,f1:10,a2:8,f2:8,hx:98}),350],[S({a1:172,f1:176,a2:170,f2:174,air:26,toe1:50,toe2:50,hx:100}),380]],
+  cues:['Squat, place hands down, jump or step feet back to a plank.','Jump or step feet back in, then explode up with arms overhead.','Scale: skip the jump, or step back one foot at a time.'], mistakes:['Sagging hips in the plank.'] });
+defEx('highknees', { name:'High Knees', cat:'metabolic', anchor:'none', muscles:'Hip flexors, calves, core + cardio',
+  frames:[[S({t:4,l1:85,s1:-6,l2:0,s2:0,toe2:30,a1:-35,f1:45,a2:40,f2:125,air:4,hx:100}),260],[S({t:4,l1:0,s1:0,l2:85,s2:-6,toe1:30,a1:40,f1:125,a2:-35,f2:45,air:4,hx:100}),260]],
+  cues:['Run in place, driving knees to hip height.','Stay on the balls of your feet, pump your arms.'], mistakes:['Leaning back.'] });
+defEx('skater', { name:'Skater Hops', cat:'metabolic', view:'front', anchor:'none', muscles:'Glutes, adductors, balance + cardio',
+  frames:[[F({hx:70,t:-14,l1:-6,s1:8,l2:-42,s2:-62,a1:48,f1:60,a2:-20,f2:-30}),420],[F({hx:100,air:16,l1:-10,s1:-6,l2:10,s2:6,a1:-20,f1:-15,a2:20,f2:15}),260],[F({hx:130,t:14,l1:42,s1:62,l2:6,s2:-8,a1:20,f1:30,a2:-48,f2:-60}),420],[F({hx:100,air:16,l1:-10,s1:-6,l2:10,s2:6,a1:-20,f1:-15,a2:20,f2:15}),260]],
+  cues:['Leap sideways from one foot to the other like a speed skater.','Sweep the trailing leg behind you and swing your arms across.','Land softly with a bent knee.'], mistakes:['Landing on a straight leg.'] });
+defEx('run', { name:'Running', cat:'run', anchor:'none', muscles:'Legs, glutes, heart & lungs',
+  frames:[[S({t:12,h:-4,l1:50,s1:-6,l2:-40,s2:-100,a1:-45,f1:40,a2:45,f2:130,air:3,hx:100}),330],[S({t:12,h:-4,l1:-40,s1:-100,l2:50,s2:-6,a1:45,f1:130,a2:-45,f2:40,air:3,hx:100}),330]],
+  cues:['Tall posture with a slight forward lean from the ankles.','Land under your hips, quick light steps (~165–180 per minute).','Relaxed shoulders, elbows ~90°.'], mistakes:['Over-striding (heel landing far in front).'] });
+defEx('idle', { name:'Ready', cat:'other', view:'front',
+  frames:[[F({}),1400],[F({l1:-6,s1:2,l2:6,s2:-2,a1:-13,f1:-7,a2:13,f2:7}),1400]] });
+
+// thumbnails show a representative pose
+for (const k in EX) { const fr = EX[k].frames; EX[k].thumbPose = fr[Math.min(1, fr.length - 1)][0]; }
+
+/* =====================================================================
+   PROGRAMS: strength goals, timeframes, diet, abs, stretch, circuits
+   ===================================================================== */
+const CAT = {
+  strength: { name:'Strength', color:'#22D3EE', mult:1,   anim:'curl' },
+  stretch:  { name:'Stretching', color:'#9B7BFF', mult:0.5, anim:'sidebend' },
+  abs:      { name:'Abs & Core', color:'#FFB020', mult:1,   anim:'bicycle' },
+  run:      { name:'Running', color:'#C8FF3D', mult:1.5, anim:'run' },
+  metabolic:{ name:'Metabolic Circuit', color:'#FF5CA8', mult:1.5, anim:'jacks' },
+  other:    { name:'Other', color:'#8D96B2', mult:1, anim:'idle' },
+};
+// [animId, displayName, sets, reps, restSec, tip]
+const GOALS = [
+  { id:'biceps', name:'Bigger Biceps', target:'Biceps · brachialis · forearms', diet:'bulk',
+    A:[['curl','Dumbbell Bicep Curl',4,'8–12',75,'3-sec lowering'],['hammer','Hammer Curl',3,'10–12',60,'Thickens the arm'],['pullup','Chin-Up (underhand) or Band Pulldown',3,'6–10',90,'Heavy compound for biceps + back'],['row','Bent-Over Row',3,'8–12',90,'Balance & back thickness']],
+    B:[['curl','Slow-Negative Curl (4-sec lower)',3,'8–10',75,''],['hammer','Cross-Body Hammer Curl',3,'10–12',60,''],['pushup','Push-Up',3,'AMRAP −2',75,'Keeps upper body balanced'],['goblet','Goblet Squat',3,'10–12',90,'Whole-body growth needs legs too']],
+    note:'Biceps respond to ~10–20 hard sets per week, spread over 2–3 sessions. Arm size also comes from gaining a little total body weight — arms rarely grow during an aggressive cut.' },
+  { id:'arms', name:'Bigger Arms (Bi + Tri)', target:'Biceps · triceps (≈⅔ of upper-arm mass)', diet:'bulk',
+    A:[['curl','Dumbbell Bicep Curl',4,'8–12',75,''],['triceps','Overhead Triceps Extension',4,'10–12',75,'Long head = biggest triceps head'],['hammer','Hammer Curl',3,'10–12',60,''],['pushup','Close-Grip Push-Up',3,'AMRAP −2',75,'Hands under shoulders']],
+    B:[['pullup','Chin-Up / Band Pulldown',3,'6–10',90,''],['triceps','Overhead Extension (slow)',3,'12–15',60,''],['curl','Slow-Negative Curl',3,'8–10',75,''],['row','Bent-Over Row',3,'8–12',90,'']],
+    note:'Triceps make up roughly two-thirds of the upper arm, so training them is the fastest way to bigger arms.' },
+  { id:'shoulders', name:'Broader Shoulders', target:'Side & front delts · upper traps', diet:'bulk',
+    A:[['press','Dumbbell Shoulder Press',4,'6–10',120,''],['lateral','Lateral Raise',4,'12–15',60,'The width muscle'],['row','Rear-Delt Row (elbows wide)',3,'12–15',60,''],['pushup','Push-Up',3,'AMRAP −2',75,'']],
+    B:[['lateral','Lateral Raise (slow, partials at end)',4,'15–20',60,''],['frontraise','Front Raise',3,'10–12',60,''],['press','Seated Dumbbell Press',3,'8–12',90,''],['pullup','Pull-Up / Band Pulldown',3,'6–10',90,'Wide lats frame the shoulders']],
+    note:'Lateral delts create the "wide" look. They tolerate high volume and frequency — light weights, strict form, close to failure.' },
+  { id:'chest', name:'Bigger Chest', target:'Pectorals · front delts · triceps', diet:'bulk',
+    A:[['floorpress','Dumbbell Floor Press',4,'6–10',120,''],['pushup','Push-Up (feet elevated for upper chest)',3,'AMRAP −2',90,''],['frontraise','Front Raise',3,'10–12',60,''],['triceps','Overhead Triceps Extension',3,'10–12',60,'']],
+    B:[['pushup','Tempo Push-Up (3-sec lower)',4,'8–15',90,''],['floorpress','Floor Press (pause at bottom)',3,'8–12',90,''],['lateral','Lateral Raise',3,'12–15',60,''],['row','Bent-Over Row',3,'8–12',90,'Balances posture']],
+    note:'Use a full range of motion and progressive overload. Push-ups can be made harder with tempo, pauses, a backpack, or elevating the feet.' },
+  { id:'back', name:'Wider, Stronger Back', target:'Lats · rhomboids · rear delts · erectors', diet:'bulk',
+    A:[['pullup','Pull-Up / Band Pulldown',4,'5–10',120,''],['row','Bent-Over Row',4,'8–12',90,''],['rdl','Romanian Deadlift',3,'8–10',120,''],['superman','Superman Hold',3,'8 × 3-sec',45,'']],
+    B:[['row','Single-Arm Row (each side)',4,'10–12',75,''],['pullup','Chin-Up / Slow Negatives',3,'5–8',120,''],['row','Rear-Delt Row',3,'12–15',60,''],['curl','Bicep Curl',2,'10–12',60,'']],
+    note:'Pull-ups and rows are the core. Can\'t do a pull-up yet? Do slow 5-second negatives (jump to the top, lower slowly) or use a resistance band.' },
+  { id:'legs', name:'Stronger Legs', target:'Quads · hamstrings · glutes · calves', diet:'bulk',
+    A:[['goblet','Goblet Squat',4,'8–12',120,''],['rdl','Romanian Deadlift',4,'8–10',120,''],['lunge','Reverse Lunge',3,'10 / leg',90,''],['calf','Calf Raise',4,'12–15',45,'']],
+    B:[['lunge','Bulgarian Split Squat (rear foot on couch)',3,'8–10 / leg',90,''],['bridge','Single-Leg Glute Bridge',3,'10–12 / leg',60,''],['goblet','Pause Goblet Squat',3,'8',90,''],['squatjump','Squat Jumps',3,'6',90,'Power']],
+    note:'Legs are the biggest muscles in the body — training them hard also raises daily calorie burn.' },
+  { id:'glutes', name:'Toned, Lifted Glutes', target:'Glute max · glute med · hamstrings', diet:'recomp',
+    A:[['bridge','Glute Bridge (pause 2 sec)',4,'12–15',75,'Add a dumbbell on hips'],['rdl','Romanian Deadlift',4,'8–12',90,''],['lunge','Reverse Lunge',3,'10 / leg',75,''],['donkey','Donkey Kick',3,'15 / leg',45,'']],
+    B:[['lunge','Bulgarian Split Squat (lean forward)',3,'10 / leg',90,''],['bridge','Single-Leg Glute Bridge',3,'12 / leg',60,''],['goblet','Wide-Stance Goblet Squat',3,'12',75,''],['sideplank','Side Plank Hip Dips',3,'10 / side',45,'Glute medius & obliques']],
+    note:'Glutes respond to heavy hip extension (bridges, RDLs) plus single-leg work. Progressive overload matters more than the number of exercises.' },
+  { id:'lean', name:'Lean & Toned (Fat Loss)', target:'Full body · keep muscle while losing fat', diet:'cut',
+    A:[['goblet','Goblet Squat',3,'12',60,''],['pushup','Push-Up',3,'AMRAP −2',60,''],['row','Bent-Over Row',3,'12',60,''],['mtnclimb','Mountain Climbers',3,'30 sec',30,'Finisher']],
+    B:[['lunge','Reverse Lunge',3,'10 / leg',60,''],['press','Shoulder Press',3,'10–12',60,''],['rdl','Romanian Deadlift',3,'12',60,''],['burpee','Burpees',3,'8',45,'Finisher']],
+    note:'Fat loss happens mainly in the kitchen (calorie deficit). Lifting tells your body to keep muscle while you lose fat — that\'s what creates a "toned" look. Add 2–3 runs or circuits per week.' },
+  { id:'strength', name:'Full-Body Strength', target:'All major muscles · strength focus', diet:'maintain',
+    A:[['goblet','Goblet Squat',4,'6–8',150,''],['floorpress','Floor Press',4,'6–8',150,''],['row','Bent-Over Row',4,'6–8',120,''],['plank','Plank',3,'40 sec',45,'']],
+    B:[['rdl','Romanian Deadlift',4,'6–8',150,''],['press','Shoulder Press',4,'6–8',120,''],['pullup','Pull-Up / Band Pulldown',4,'5–8',150,''],['lunge','Reverse Lunge',3,'8 / leg',90,'']],
+    note:'Lower reps (5–8) with longer rests build maximal strength. Add weight or reps every week you complete all sets with good form.' },
+];
+const TIMEFRAMES = [{ w:2, label:'2 weeks' }, { w:4, label:'1 month' }, { w:8, label:'2 months' }, { w:12, label:'3 months' }, { w:26, label:'6 months' }];
+function phasesFor(weeks) {
+  const out = [];
+  const push = (from, to, name, sets, reps, rpe, rest, notes) => out.push({ from, to, name, sets, reps, rpe, rest, notes });
+  if (weeks <= 2) { push(1, weeks, 'Foundation', '3', '12–15', 'RPE 7 (3 reps left)', '60–90 s', 'Learn every movement, find your working weights, build the habit.'); return out; }
+  push(1, 2, 'Foundation', '3', '12–15', 'RPE 7', '60–90 s', 'Technique, mind–muscle connection, find working weights.');
+  if (weeks <= 4) { push(3, weeks, 'Build', '3–4', '8–12', 'RPE 8 (2 reps left)', '75–120 s', 'Add a set; add reps or weight each session.'); return out; }
+  let w = 3, block = 0;
+  while (w <= weeks) {
+    const buildEnd = Math.min(w + 2, weeks);
+    push(w, buildEnd, block ? 'Build ' + (block + 1) : 'Build', '4', '8–12', 'RPE 8', '75–120 s', 'Double progression: hit the top of the rep range on all sets, then add weight.');
+    w = buildEnd + 1; if (w > weeks) break;
+    if (w === weeks) { push(w, w, 'Test week', '3', '6–10', 'RPE 9', '2–3 min', 'Re-test your lifts and take progress photos.'); break; }
+    push(w, w, 'Deload', '2', '8–10', 'RPE 6', '60–90 s', 'Same exercises, ~40% less volume — lets joints and nervous system recover so you keep progressing.');
+    w++; if (w > weeks) break;
+    const ovEnd = Math.min(w + 2, weeks);
+    push(w, ovEnd, 'Overload', '4–5', '6–10', 'RPE 8–9', '2–3 min', 'Heavier loads; last set may go to 1 rep from failure.');
+    w = ovEnd + 1; block++;
+  }
+  return out;
+}
+function expectations(goal, weeks) {
+  const muscle = goal.diet !== 'cut';
+  if (weeks <= 2) return 'In 2 weeks you\'ll mostly gain strength from your nervous system learning the movements, better technique and a fuller "pump". Real muscle growth needs more time — this phase builds the habit that gets you there.';
+  if (weeks <= 4) return muscle ? 'In ~1 month beginners typically see clear strength jumps and slightly fuller muscles (partly glycogen & water). Measurable size starts showing toward the end if you eat enough protein and calories.' : 'In ~1 month at a 0.5–1% bodyweight/week loss you could lose roughly 2–4 kg (4–9 lb), and your clothes should fit differently.';
+  if (weeks <= 8) return muscle ? 'By 2 months most consistent beginners see visible changes — tape measurements usually move and lifts improve meaningfully. Take photos and measurements every 2 weeks in the same lighting.' : 'By 2 months expect a clearly leaner look and stronger lifts. Expect plateaus: if weight stalls 2+ weeks, cut 100–150 kcal or add steps.';
+  if (weeks <= 12) return muscle ? '12 weeks is the classic window where friends start noticing. Beginners can often add ~1–2 kg of lean mass in this time with a small surplus — results vary with genetics, sleep and consistency.' : '12 weeks of a steady deficit plus lifting typically produces a big visual change — muscle definition appears as body fat falls.';
+  return muscle ? 'Six months of progressive training is a real transformation for a beginner — substantially bigger, stronger and more athletic. Keep deloading every ~6 weeks to stay injury-free.' : 'Six months: a sustainable, dramatic change. Consider a 1–2 week "diet break" at maintenance every 8–12 weeks to reduce fatigue and hunger.';
+}
+const DIET_MODES = {
+  bulk:    { name:'Lean bulk', kcal:+300, protein:1.8, desc:'Small surplus (~+300 kcal) to build muscle with minimal fat gain. Aim to gain ~0.25–0.5% of body weight per week.' },
+  maintain:{ name:'Maintenance / recomp', kcal:0, protein:2.0, desc:'Eat at maintenance with high protein — beginners can build muscle and lose a little fat at the same time.' },
+  recomp:  { name:'Recomposition', kcal:-150, protein:2.0, desc:'Tiny deficit with high protein: slowly lose fat while building muscle in target areas.' },
+  cut:     { name:'Fat loss', kcal:-450, protein:2.2, desc:'Moderate deficit (~−450 kcal). Lose ~0.5–1% of body weight per week while protecting muscle with high protein and lifting.' },
+};
+const FOODS = {
+  standard: { protein:'Chicken breast, lean beef, salmon/tuna, eggs & egg whites, Greek yogurt, cottage cheese, whey protein', carbs:'Oats, rice, potatoes, sweet potatoes, whole-grain bread & pasta, fruit, beans', fats:'Olive oil, avocado, nuts & nut butter, salmon, eggs',
+    meals:['Greek yogurt + oats + berries + a drizzle of honey; or 3-egg omelette with toast','Chicken or salmon rice bowl with vegetables and avocado','Protein shake + banana, or cottage cheese with fruit','Lean beef / turkey with potatoes and a big salad','(Optional) Casein or Greek yogurt before bed'] },
+  vegetarian: { protein:'Eggs, Greek yogurt, cottage cheese, paneer, tofu, tempeh, lentils, whey or plant protein', carbs:'Oats, rice, quinoa, potatoes, whole-grain bread, fruit, beans', fats:'Olive oil, avocado, nuts, seeds, cheese',
+    meals:['Overnight oats with Greek yogurt, chia and fruit','Paneer or tofu stir-fry with rice and vegetables','Cottage cheese / skyr with nuts, or a protein shake','Lentil & bean chili with eggs or cheese, plus salad','(Optional) Greek yogurt before bed'] },
+  vegan: { protein:'Tofu, tempeh, seitan, edamame, lentils, chickpeas, soy milk, pea/soy protein powder', carbs:'Oats, rice, quinoa, potatoes, whole-grain bread, fruit', fats:'Olive oil, avocado, nuts, seeds (chia, flax, hemp)',
+    meals:['Tofu scramble with whole-grain toast, or protein oats with soy milk','Tempeh or seitan quinoa bowl with roasted vegetables','Soy yogurt + pea protein shake + fruit','Lentil curry with rice and a side of edamame','(Optional) Soy milk + nut butter toast'] },
+};
+const GOAL_DIET_TIPS = {
+  biceps:['Total body weight gain drives arm growth — track your weight weekly.','Spread protein over 3–5 meals (~0.4 g/kg each) to maximise muscle building.','Creatine monohydrate (3–5 g/day) is one of the best-researched supplements for strength and size — check with your doctor first.'],
+  arms:['Same as biceps: small surplus, high protein, consistent sleep.','Creatine monohydrate 3–5 g/day helps strength and training volume (optional).'],
+  shoulders:['Eat enough carbohydrate around training — shoulders need many high-quality sets.','Protein 1.6–2.2 g/kg spread across the day.'],
+  chest:['A modest surplus is key — chest growth stalls quickly in a deficit.','Carbs before training help push-up and press performance.'],
+  back:['Back training is energy-hungry: prioritise carbs pre-workout.','Get 7–9 h sleep — growth hormone release peaks in deep sleep.'],
+  legs:['Leg days burn a lot of energy: add 200–300 kcal of carbs on those days.','Hydrate well — cramping is often fluid/electrolyte related.'],
+  glutes:['High protein + progressive overload is what "lifts" the glutes — not low calories.','Don\'t crash diet: too large a deficit costs glute muscle.'],
+  lean:['Fill half your plate with vegetables to stay full on fewer calories.','Keep protein high (2–2.4 g/kg) — it is the most filling macronutrient and protects muscle.','Limit liquid calories (soda, juice, alcohol).','Aim for 8–10k steps/day — the easiest extra calorie burn.'],
+  strength:['Eat at maintenance or slight surplus; strength suffers in a deep deficit.','Carbs 1–3 h before training improve performance.'],
+};
+const ABS_REGIONS = [
+  { name:'Upper rectus abdominis', ex:['crunch','hollow'] },
+  { name:'Lower rectus abdominis', ex:['revcrunch','legraise','flutter'] },
+  { name:'Obliques (sides)', ex:['bicycle','sideplank','obliquestand'] },
+  { name:'Transverse abdominis (deep)', ex:['plank','deadbug','hollow'] },
+  { name:'Lower back & stabilisers', ex:['birddog','superman'] },
+  { name:'Serratus & hip flexors', ex:['mtnclimb','legraise'] },
+];
+const ABS_PROGRAMS = [
+  { id:'core1', name:'Core Level 1 — Foundation', level:'Beginner', work:30, rest:20, rounds:2, moves:['crunch','deadbug','bicycle','plank','birddog','revcrunch'] },
+  { id:'core2', name:'Core Level 2 — Sculpt', level:'Intermediate', work:40, rest:15, rounds:3, moves:['crunch','revcrunch','bicycle','sideplank','plank','flutter','obliquestand','deadbug'] },
+  { id:'core3', name:'Core Level 3 — Shredded', level:'Advanced', work:45, rest:15, rounds:3, moves:['hollow','legraise','bicycle','sideplank','mtnclimb','flutter','plank','birddog','obliquestand'] },
+];
+const STRETCH_ROUTINES = [
+  { id:'morning', name:'Morning Mobility', mins:'~7 min', desc:'Wake up the spine and hips.', steps:[['catcow',45],['child',45],['cobra',30],['hipflexor',30,'Left side'],['hipflexor',30,'Right side'],['sidebend',40],['fold',40]] },
+  { id:'desk', name:'Desk Reset', mins:'~5 min', desc:'Undo hours of sitting — neck, shoulders and hips.', steps:[['neck',40],['shouldercross',40],['sidebend',40],['quad',30,'Left leg'],['quad',30,'Right leg'],['fold',40]] },
+  { id:'postrun', name:'Post-Run Cool-Down', mins:'~7 min', desc:'Hamstrings, quads, hips and calves after a run.', steps:[['quad',35,'Left leg'],['quad',35,'Right leg'],['fold',45],['hipflexor',35,'Left side'],['hipflexor',35,'Right side'],['seatedham',45],['child',45]] },
+  { id:'night', name:'Wind-Down Before Bed', mins:'~8 min', desc:'Slow, calming stretches to relax your nervous system.', steps:[['child',60],['catcow',60],['seatedham',60],['cobra',30],['neck',40],['child',60]] },
+];
+const CIRCUITS = [
+  { id:'tabata', name:'Tabata Torch', level:'Hard', desc:'4 min per move pair, maximum effort. 20s on / 10s off × 8 rounds.', work:20, rest:10, rounds:4, roundRest:60, moves:['burpee','mtnclimb'] , blocks:2, blockMoves:[['burpee','mtnclimb'],['squatjump','skater']] },
+  { id:'classic', name:'Classic Metcon 40/20', level:'Intermediate', desc:'6 moves × 3 rounds. 40s work, 20s rest, 60s between rounds.', work:40, rest:20, rounds:3, roundRest:60, moves:['jacks','squatjump','pushup','mtnclimb','skater','highknees'] },
+  { id:'starter', name:'Starter Sweat 30/30', level:'Beginner', desc:'Low-skill moves, equal work and rest. Perfect first circuit.', work:30, rest:30, rounds:3, roundRest:60, moves:['jacks','goblet','pushup','highknees','plank'] },
+  { id:'emom', name:'Couples EMOM 12', level:'All levels', desc:'Every minute on the minute: 45s work + 15s rest, 3 moves × 4 rounds. Do it side-by-side!', work:45, rest:15, rounds:4, roundRest:0, moves:['burpee','squatjump','mtnclimb'] },
+];
+
+/* =====================================================================
+   STREAK ENGINE
+   Rules (shown in the app):
+   • Daily goal per partner: ≥30 effort-minutes AND at least one
+     continuous session of ≥10 minutes.
+   • Effort-minutes = minutes × intensity (run & circuits ×1.5,
+     strength & abs ×1, stretching ×0.5).
+   • The couple streak grows only when BOTH partners hit the goal.
+   • Recovery day: once every 7 days, a day where each partner either
+     hits the goal or does ≥10 min of stretching still counts.
+   • Shields: every 7-day milestone earns a shield (max 2) that
+     automatically saves one missed day.
+   • Tiers: Bronze = goal met · Silver = ≥45 effort-min across ≥2
+     categories · Gold = ≥60 effort-min in ≥2 sessions ≥4 h apart.
+   ===================================================================== */
+const GOAL_EFFORT = 30, MIN_SESSION = 10;
+const effortOf = l => l.minutes * (l.mult ?? CAT[l.cat]?.mult ?? 1);
+function memberDay(memberId, key) {
+  const logs = state.logs.filter(l => l.memberId === memberId && l.date === key);
+  const effort = logs.reduce((s, l) => s + effortOf(l), 0);
+  const longest = logs.reduce((m, l) => Math.max(m, l.minutes), 0);
+  const cats = new Set(logs.map(l => l.cat));
+  const stretchMin = logs.filter(l => l.cat === 'stretch').reduce((s, l) => s + l.minutes, 0);
+  const ts = logs.filter(l => l.minutes >= MIN_SESSION).map(l => l.ts).sort((a, b) => a - b);
+  const spaced = ts.length >= 2 && ts[ts.length - 1] - ts[0] >= 4 * 3600e3;
+  const met = effort >= GOAL_EFFORT && longest >= MIN_SESSION;
+  let tier = null;
+  if (met) tier = (effort >= 60 && spaced) ? 'gold' : (effort >= 45 && cats.size >= 2) ? 'silver' : 'bronze';
+  return { logs, effort, longest, cats, stretchMin, met, tier, spaced, minutes: logs.reduce((s, l) => s + l.minutes, 0) };
+}
+function streakMembers() {
+  const ms = memberList();
+  return ms.length ? ms : (me() ? [me()] : []);
+}
+function computeStreak() {
+  const ms = streakMembers(); const today = dayKey();
+  if (!ms.length) return { current:0, best:0, shields:0, history:{}, knownUntil: today, ms };
+  const myLogs = state.logs.filter(l => ms.some(m => m.id === l.memberId));
+  let start = state.room?.createdDay || today;
+  for (const l of myLogs) if (l.date < start) start = l.date;
+  if (daysBetween(start, today) > 400) start = addDays(today, -400);
+  // data is only trustworthy up to each remote partner's last sync
+  let knownUntil = today;
+  for (const m of ms) if (m.remote) { const k = m.lastSyncDay || start; if (k < knownUntil) knownUntil = k; }
+  let streak = 0, best = 0, shields = 0, lastRecovery = -99, history = {}, idx = 0;
+  for (let d = start; d <= today; d = addDays(d, 1), idx++) {
+    if (d > knownUntil) { history[d] = 'awaiting'; continue; }
+    const st = ms.map(m => memberDay(m.id, d));
+    const allMet = st.every(s => s.met);
+    if (allMet) {
+      streak++; history[d] = st.every(s => s.tier === 'gold') ? 'gold' : 'met';
+      if (streak % 7 === 0 && shields < 2) shields++;
+    } else if (d === today) {
+      history[d] = st.some(s => s.met) ? 'partial-today' : 'today';
+    } else if (st.every(s => s.met || s.stretchMin >= 10) && idx - lastRecovery >= 7) {
+      streak++; lastRecovery = idx; history[d] = 'recovery';
+    } else if (streak > 0 && shields > 0) {
+      shields--; history[d] = 'shield';
+    } else {
+      streak = 0; history[d] = st.some(s => s.met) ? 'partial' : 'miss';
+    }
+    best = Math.max(best, streak);
+  }
+  return { current: streak, best, shields, history, knownUntil, ms };
+}
+function addLog({ memberId, cat, title, minutes, source = 'guided', verified = true, date, ts, extra = {} }) {
+  const log = Object.assign({ id: rid(6), memberId: memberId || active().id, date: date || dayKey(), ts: ts || Date.now(), cat, title, minutes: Math.round(minutes * 10) / 10, source, verified }, extra);
+  state.logs.push(log); save(); return log;
+}
+
+/* =====================================================================
+   ROOM — secure code + signed progress sync between partners
+   • Code: 12 chars from a 32-symbol alphabet via crypto.getRandomValues
+     (60 bits of entropy), shown as XXXX-XXXX-XXXX.
+   • Sync tokens are signed with HMAC-SHA256 using a key derived from the
+     room code with PBKDF2 (150k iterations). Only someone with the code
+     can create a token the app accepts; edited tokens are rejected.
+   ===================================================================== */
+const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genRoomCode() {
+  const out = []; const bytes = crypto.getRandomValues(new Uint8Array(12));
+  for (const b of bytes) out.push(ALPHA[b & 31]); // 256 % 32 === 0 → no modulo bias
+  const s = out.join(''); return `${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`;
+}
+const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g,'0').replace(/I/g,'1');
+const validCode = c => { const n = normCode(c); return n.length === 12 && [...n].every(ch => ALPHA.includes(ch)); };
+const prettyCode = c => { const n = normCode(c); return `${n.slice(0,4)}-${n.slice(4,8)}-${n.slice(8)}`; };
+const keyCache = {};
+async function roomKey(code) {
+  const n = normCode(code); if (keyCache[n]) return keyCache[n];
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(n), 'PBKDF2', false, ['deriveKey']);
+  keyCache[n] = await crypto.subtle.deriveKey({ name:'PBKDF2', salt: enc.encode('pulsepair-room-v1'), iterations: 150000, hash:'SHA-256' }, base, { name:'HMAC', hash:'SHA-256', length:256 }, false, ['sign','verify']);
+  return keyCache[n];
+}
+const roomTag = async code => (await sha256Hex('tag|' + normCode(code))).slice(0, 16);
+async function makeToken(memberId) {
+  if (!state.room) throw new Error('No room');
+  const m = state.members[memberId]; const since = addDays(dayKey(), -45);
+  const logs = state.logs.filter(l => l.memberId === memberId && l.date >= since).map(l => {
+    const o = { i:l.id, d:l.date, t:l.ts, c:l.cat, n:l.title, m:l.minutes, v:l.verified?1:0, s:l.source };
+    if (l.mult != null) o.x = l.mult;
+    if (l.run) o.r = l.run;
+    if (l.thumb && daysBetween(l.date, dayKey()) <= 7) o.p = l.thumb;
+    return o;
+  });
+  const payload = { v:1, r: state.room.tag, m: { i:m.id, n:m.name, g:m.role, k:m.skin }, l: logs, c: state.confirms.filter(c => c.by === memberId).map(c => c.id), t: Date.now(), from: since };
+  const body = b64u.enc(new TextEncoder().encode(JSON.stringify(payload)));
+  const sig = await crypto.subtle.sign('HMAC', await roomKey(state.room.code), new TextEncoder().encode('PP1.' + body));
+  return 'PP1.' + body + '.' + b64u.enc(sig);
+}
+async function importToken(raw) {
+  if (!state.room) throw new Error('Join or create a room first.');
+  const tok = String(raw || '').trim().replace(/\s+/g, '');
+  const parts = tok.split('.');
+  if (parts.length !== 3 || parts[0] !== 'PP1') throw new Error('That doesn\'t look like a PulsePair sync code.');
+  let ok = false;
+  try { ok = await crypto.subtle.verify('HMAC', await roomKey(state.room.code), b64u.dec(parts[2]), new TextEncoder().encode('PP1.' + parts[1])); } catch { ok = false; }
+  if (!ok) throw new Error('Signature check failed — this code was made for a different room or was modified.');
+  const p = JSON.parse(new TextDecoder().decode(b64u.dec(parts[1])));
+  if (p.r !== state.room.tag) throw new Error('This code belongs to a different room.');
+  if (p.t > Date.now() + 10 * 60e3) throw new Error('This code has an invalid timestamp.');
+  const local = memberList().map(m => m.id);
+  if (p.m.i === state.meId || state.members[p.m.i]?.local) throw new Error('That\'s your own sync code — send it to your partner instead.');
+  const others = memberList().filter(m => m.id !== p.m.i);
+  if (others.length >= 2) throw new Error('Room is full — PulsePair rooms are for two partners.');
+  const prev = state.members[p.m.i];
+  if (prev && prev.lastSyncTs && p.t < prev.lastSyncTs) throw new Error('You already imported a newer code from ' + prev.name + '.');
+  state.members[p.m.i] = Object.assign(prev || {}, { id: p.m.i, name: p.m.n, role: p.m.g, skin: p.m.k || 's2', remote: true, local: false, lastSyncTs: p.t, lastSyncDay: dayKey(new Date(p.t)), confirms: p.c || [] });
+  state.logs = state.logs.filter(l => !(l.memberId === p.m.i && l.date >= p.from));
+  for (const o of p.l) state.logs.push({ id:o.i, memberId:p.m.i, date:o.d, ts:o.t, cat:o.c, title:o.n, minutes:o.m, verified:!!o.v, source:o.s, mult:o.x, run:o.r, thumb:o.p, remote:true });
+  save(); void local;
+  return state.members[p.m.i];
+}
+
+/* =====================================================================
+   RUN VERIFICATION
+   ===================================================================== */
+function haversine(a, b) {
+  const R = 6371000, dLat = (b.lat - a.lat) * DEG, dLon = (b.lon - a.lon) * DEG;
+  const x = Math.sin(dLat/2)**2 + Math.cos(a.lat*DEG) * Math.cos(b.lat*DEG) * Math.sin(dLon/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+const PACE_MIN = 150, PACE_MAX_RUN = 900, PACE_MAX_WALK = 1200; // sec/km: 2:30 (elite) … 15:00 (run/jog) … 20:00 (walk)
+function judgeTrack(points, label) {
+  // points: [{lat,lon,t(ms),acc?}]
+  const checks = []; let dist = 0, jumps = 0, good = 0;
+  const pts = points.filter(p => isFinite(p.lat) && isFinite(p.lon)).sort((a, b) => a.t - b.t);
+  for (let i = 1; i < pts.length; i++) {
+    const d = haversine(pts[i-1], pts[i]), dt = (pts[i].t - pts[i-1].t) / 1000;
+    if (dt <= 0) continue;
+    if (d / dt > 8.5) { jumps++; continue; } // >30 km/h → GPS glitch or vehicle
+    dist += d; good++;
+  }
+  const dur = pts.length > 1 ? (pts[pts.length-1].t - pts[0].t) / 1000 : 0;
+  const km = dist / 1000, pace = km > 0 ? dur / km : Infinity;
+  const jumpRatio = pts.length > 1 ? jumps / (pts.length - 1) : 1;
+  checks.push({ ok: pts.length >= 15, txt: `${pts.length} GPS points recorded (min 15)` });
+  checks.push({ ok: km >= 0.4, txt: `Distance ${fmtDist(km)} (min ${imperial() ? '0.25 mi' : '0.4 km'})` });
+  checks.push({ ok: dur >= 180, txt: `Duration ${fmtTime(dur)} (min 3:00)` });
+  checks.push({ ok: pace >= PACE_MIN, txt: `Average pace ${fmtPace(pace)} is humanly possible (not a vehicle)` });
+  checks.push({ ok: jumpRatio < 0.15, txt: `${Math.round((1 - jumpRatio) * 100)}% of GPS segments at realistic speed` });
+  const walk = pace > PACE_MAX_RUN && pace <= PACE_MAX_WALK;
+  if (pace > PACE_MAX_WALK) checks.push({ ok:false, txt:`Pace slower than ${fmtPace(PACE_MAX_WALK)} — too slow to count as a run or brisk walk` });
+  const ok = checks.every(c => c.ok);
+  return { ok, km, dur, pace, walk, checks, label, pts };
+}
+function parseTrackFile(text) {
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('Could not read that file — is it a valid GPX or TCX export?');
+  const pts = [];
+  doc.querySelectorAll('trkpt').forEach(n => { const t = n.querySelector('time'); pts.push({ lat:+n.getAttribute('lat'), lon:+n.getAttribute('lon'), t: t ? Date.parse(t.textContent) : NaN }); });
+  if (!pts.length) doc.querySelectorAll('Trackpoint').forEach(n => { const la = n.querySelector('LatitudeDegrees'), lo = n.querySelector('LongitudeDegrees'), t = n.querySelector('Time'); if (la && lo) pts.push({ lat:+la.textContent, lon:+lo.textContent, t: t ? Date.parse(t.textContent) : NaN }); });
+  const timed = pts.filter(p => isFinite(p.t));
+  if (!pts.length) throw new Error('No GPS track points found in the file.');
+  if (timed.length < pts.length * 0.9) throw new Error('The track has no timestamps, so the run can\'t be verified. Export the original activity (not a planned route).');
+  return timed;
+}
+function exifDate(buf) {
+  try {
+    const v = new DataView(buf); if (v.getUint16(0) !== 0xFFD8) return null;
+    let off = 2;
+    while (off < v.byteLength - 4) {
+      const marker = v.getUint16(off), size = v.getUint16(off + 2);
+      if (marker === 0xFFE1 && v.getUint32(off + 4) === 0x45786966) {
+        const tiff = off + 10, le = v.getUint16(tiff) === 0x4949;
+        const u16 = o => v.getUint16(o, le), u32 = o => v.getUint32(o, le);
+        const readIFD = (ifd, want) => { const n = u16(ifd); for (let i = 0; i < n; i++) { const e = ifd + 2 + i*12; if (u16(e) === want) return e; } return null; };
+        const str = e => { const cnt = u32(e + 4), at = tiff + u32(e + 8); let s = ''; for (let i = 0; i < cnt - 1; i++) s += String.fromCharCode(v.getUint8(at + i)); return s; };
+        const ifd0 = tiff + u32(tiff + 4);
+        const exifPtr = readIFD(ifd0, 0x8769);
+        let e = exifPtr ? readIFD(tiff + u32(exifPtr + 8), 0x9003) : null;
+        if (!e) e = readIFD(ifd0, 0x0132);
+        if (!e) return null;
+        const m = str(e).match(/(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/);
+        return m ? new Date(+m[1], m[2]-1, +m[3], +m[4], +m[5], +m[6]) : null;
+      }
+      if ((marker & 0xFF00) !== 0xFF00) break;
+      off += 2 + size;
+    }
+  } catch {}
+  return null;
+}
+function makeThumb(file) {
+  return new Promise(res => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const w = 120, h = Math.round(img.height * (w / img.width)) || 120; const c = document.createElement('canvas'); c.width = w; c.height = Math.min(h, 200);
+      c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.55)); };
+    img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+}
+function routeSVG(pts) {
+  if (!pts || pts.length < 2) return '<svg class="route" viewBox="0 0 300 180"><text x="150" y="95" fill="#8D96B2" font-size="12" text-anchor="middle">Route will appear here</text></svg>';
+  let minLa = 90, maxLa = -90, minLo = 180, maxLo = -180;
+  for (const p of pts) { minLa = Math.min(minLa, p.lat); maxLa = Math.max(maxLa, p.lat); minLo = Math.min(minLo, p.lon); maxLo = Math.max(maxLo, p.lon); }
+  const k = Math.cos((minLa + maxLa) / 2 * DEG), w = (maxLo - minLo) * k || 1e-6, h = (maxLa - minLa) || 1e-6, sc = Math.min(270 / w, 150 / h);
+  const xy = p => [15 + ((p.lon - minLo) * k) * sc + (270 - w * sc) / 2, 165 - (p.lat - minLa) * sc - (150 - h * sc) / 2];
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + xy(p).map(n => n.toFixed(1)).join(' ')).join('');
+  const s = xy(pts[0]), e = xy(pts[pts.length - 1]);
+  return `<svg class="route" viewBox="0 0 300 180"><path d="${d}" fill="none" stroke="#C8FF3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${s[0]}" cy="${s[1]}" r="5" fill="#22D3EE"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="#FF5CA8"/></svg>`;
+}
+
+/* =====================================================================
+   SESSION PLAYER (guided workouts with timers, rests & audio cues)
+   step: {kind:'reps'|'time'|'rest', ex, label, secs, reps, set, sets}
+   ===================================================================== */
+let PL = null, wakeLock = null;
+function startSession(session) {
+  closeModal();
+  audio();
+  PL = { ...session, i: 0, paused: false, elapsed: 0, stepElapsed: 0, last: performance.now(), done: false };
+  document.body.style.overflow = 'hidden';
+  const root = document.createElement('div'); root.className = 'player'; root.id = 'player';
+  root.innerHTML = `
+    <div class="player-top"><button class="x" data-act="pl-quit" aria-label="Close">✕</button><div style="flex:1;min-width:0"><div class="tiny" id="pl-cat"></div><h3 id="pl-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></h3></div><span class="chip" id="pl-total">0:00</span></div>
+    <div style="padding:0 16px"><div class="pbar"><i id="pl-prog" style="width:0"></i></div></div>
+    <div class="player-main">
+      <div class="stage" id="pl-stage"></div>
+      <div class="col" style="justify-content:center;gap:14px">
+        <div class="tiny" id="pl-phase" style="font-weight:800;letter-spacing:.12em;text-transform:uppercase"></div>
+        <h2 id="pl-name" style="font-size:28px"></h2>
+        <div id="pl-sub" class="sub"></div>
+        <div class="timer" id="pl-timer">0:00</div>
+        <div id="pl-cue" class="sub"></div>
+        <div class="row" style="gap:8px">
+          <button class="btn" data-act="pl-prev">◀ Back</button>
+          <button class="btn" data-act="pl-pause" id="pl-pausebtn">Pause</button>
+          <button class="btn pri lg" data-act="pl-next" id="pl-nextbtn">Next ▶</button>
+        </div>
+        <div class="tiny" id="pl-upnext"></div>
+      </div>
+    </div>`;
+  document.body.appendChild(root);
+  if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(w => wakeLock = w).catch(() => {});
+  PL.timer = setInterval(plTick, 200);
+  plRender(true);
+}
+function plStep() { return PL.steps[PL.i]; }
+function plRender(changed) {
+  const st = plStep(); if (!st) return;
+  const ex = EX[st.ex] || EX.idle;
+  $('#pl-cat').textContent = (CAT[PL.cat]?.name || '') + ` · Step ${PL.i + 1} of ${PL.steps.length}`;
+  $('#pl-title').textContent = PL.title;
+  $('#pl-prog').style.width = (PL.i / PL.steps.length * 100) + '%';
+  if (changed) {
+    const stage = $('#pl-stage');
+    const showEx = st.kind === 'rest' ? (PL.steps[PL.i + 1]?.ex || st.ex) : st.ex;
+    if (!stage._anim || stage._anim.ex.id !== showEx) stage._anim = mountAnim(stage, showEx, { role: active().role, skin: active().skin });
+    stage.style.opacity = st.kind === 'rest' ? .55 : 1;
+    const ph = $('#pl-phase');
+    ph.textContent = st.kind === 'rest' ? 'Rest' : st.kind === 'reps' ? 'Work — reps' : 'Work — timed';
+    ph.className = 'tiny ' + (st.kind === 'rest' ? 'phase-rest' : 'phase-work');
+    $('#pl-name').textContent = st.kind === 'rest' ? (PL.steps[PL.i + 1] ? 'Up next: ' + (PL.steps[PL.i + 1].name || EX[PL.steps[PL.i + 1].ex]?.name) : 'Last rest') : (st.name || ex.name);
+    $('#pl-sub').textContent = st.kind === 'reps' ? `Set ${st.set} of ${st.sets} · ${st.reps} reps${st.tip ? ' · ' + st.tip : ''}` : (st.label || '');
+    $('#pl-cue').textContent = st.kind === 'rest' ? 'Breathe. Shake it out. Sip water.' : (ex.cues?.[0] || '');
+    $('#pl-nextbtn').textContent = st.kind === 'reps' ? 'Done set ✓' : st.kind === 'rest' ? 'Skip rest ▶' : 'Next ▶';
+    const nx = PL.steps.slice(PL.i + 1).find(s => s.kind !== 'rest');
+    $('#pl-upnext').textContent = nx ? 'Then: ' + (nx.name || EX[nx.ex]?.name) + (nx.kind === 'reps' ? ` (set ${nx.set}/${nx.sets})` : '') : 'Final step — finish strong!';
+  }
+  const left = st.kind === 'reps' ? PL.stepElapsed : Math.max(0, st.secs - PL.stepElapsed);
+  $('#pl-timer').textContent = fmtTime(left);
+  $('#pl-timer').style.color = st.kind === 'rest' ? 'var(--bl)' : st.kind === 'time' && left <= 3 ? 'var(--am)' : 'var(--tx)';
+  $('#pl-total').textContent = fmtTime(PL.elapsed);
+}
+function plTick() {
+  if (!PL || PL.done) return;
+  const now = performance.now(), dt = (now - PL.last) / 1000; PL.last = now;
+  if (PL.paused) return;
+  PL.elapsed += dt;
+  const st = plStep(); const before = st.secs - PL.stepElapsed; PL.stepElapsed += dt;
+  if (st.kind !== 'reps') {
+    const left = st.secs - PL.stepElapsed;
+    if (Math.ceil(left) !== Math.ceil(before) && left > 0 && left <= 3) beep(660, .08);
+    if (left <= 0) { beep(990, .22); buzz(120); plGo(1); return; }
+  }
+  plRender(false);
+}
+function plGo(d) {
+  PL.i += d; PL.stepElapsed = 0;
+  if (PL.i < 0) PL.i = 0;
+  if (PL.i >= PL.steps.length) return plFinish(true);
+  plRender(true);
+}
+function plFinish(completed) {
+  if (!PL || PL.done) return;
+  PL.done = true; clearInterval(PL.timer);
+  try { wakeLock && wakeLock.release(); } catch {} wakeLock = null;
+  const minutes = PL.elapsed / 60;
+  let log = null;
+  if (minutes >= 1) log = addLog({ cat: PL.cat, title: PL.title + (completed ? '' : ' (partial)'), minutes, source: 'guided' });
+  $('#player')?.remove(); document.body.style.overflow = '';
+  const day = memberDay(active().id, dayKey());
+  openModal(`
+    <div class="row between"><h2>${completed ? 'Workout complete!' : 'Session ended'}</h2><button class="x" data-act="close">✕</button></div>
+    <div class="stage big mt12" data-anim="${completed ? 'jacks' : 'idle'}"></div>
+    <div class="grid g3 mt16">
+      <div class="stat"><div class="k">Time</div><div class="v">${fmtTime(PL.elapsed)}</div></div>
+      <div class="stat"><div class="k">Effort-min</div><div class="v">+${log ? Math.round(effortOf(log)) : 0}</div></div>
+      <div class="stat"><div class="k">Today</div><div class="v">${Math.round(day.effort)}/${GOAL_EFFORT}</div></div>
+    </div>
+    <p class="sub mt12">${log ? (day.met ? '✅ Your daily goal is complete. ' + (partnerOf(active().id) ? 'Make sure your partner finishes theirs to grow the couple streak!' : '') : `Logged to your streak. ${Math.max(0, Math.ceil(GOAL_EFFORT - day.effort))} more effort-minutes to hit today's goal.`) : 'Sessions under 1 minute aren\'t logged.'}</p>
+    <button class="btn pri block lg mt12" data-act="close">Back to app</button>`);
+  PL = null; render();
+}
+function stepsFromExercises(list, { warmup = true } = {}) {
+  const steps = [];
+  if (warmup) { steps.push({ kind:'time', ex:'jacks', secs:60, name:'Warm-up: Jumping Jacks', label:'Raise your heart rate' }, { kind:'time', ex:'highknees', secs:30, name:'Warm-up: High Knees', label:'Loosen the hips' }, { kind:'rest', secs:15 }); }
+  list.forEach((e, ei) => {
+    for (let s = 1; s <= e.sets; s++) {
+      const timed = /sec/.test(e.reps) && !/×/.test(e.reps);
+      if (timed) steps.push({ kind:'time', ex:e.anim, name:e.name, secs: parseInt(e.reps) || 30, label:`Set ${s} of ${e.sets}` });
+      else steps.push({ kind:'reps', ex:e.anim, name:e.name, set:s, sets:e.sets, reps:e.reps, tip:e.tip });
+      const last = ei === list.length - 1 && s === e.sets;
+      if (!last) steps.push({ kind:'rest', secs: e.rest });
+    }
+  });
+  return steps;
+}
+function stepsCircuit(moves, work, rest, rounds, roundRest) {
+  const steps = [{ kind:'rest', secs:10, label:'Get ready' }];
+  for (let r = 1; r <= rounds; r++) {
+    moves.forEach((m, i) => {
+      steps.push({ kind:'time', ex:m, secs:work, label:`Round ${r} of ${rounds}` });
+      const lastInRound = i === moves.length - 1;
+      if (!lastInRound) steps.push({ kind:'rest', secs:rest });
+      else if (r < rounds) steps.push({ kind:'rest', secs: roundRest || rest, label:'Round break' });
+    });
+  }
+  return steps;
+}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+const ICONS = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  room:'<circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M10.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/>',
+  strength:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',
+  stretch:'<circle cx="12" cy="4.5" r="2"/><path d="M4 9l8 1 8-1M12 10v5l-4 6M12 15l4 6"/>',
+  abs:'<rect x="7" y="3" width="10" height="18" rx="4"/><path d="M7 9h10M7 15h10M12 3v18"/>',
+  run:'<circle cx="15" cy="4.5" r="2"/><path d="M7 21l3-6 3 2 1 4M10 15l2-6 4 3 3 1M12 9l-4 1-2 3"/>',
+  metabolic:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+};
+const TABS = [['home','Home'],['room','Couple Room'],['strength','Strength'],['stretch','Stretching'],['abs','Abs'],['run','Running'],['metabolic','Circuits'],['profile','Profile']];
+const icon = (k, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+
+function renderChrome() {
+  $('#tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${state.tab === k ? 'on' : ''}" data-act="tab" data-tab="${k}">${icon(k)}${n}</button>`).join('');
+  const ms = memberList().filter(m => !m.remote);
+  const a = active();
+  $('#who-slot').innerHTML = !a ? '' : ms.length > 1
+    ? `<div class="who"><span class="dot" style="background:${a.role==='girl'?'var(--pk)':'var(--cy)'}"></span>Logging as <select id="who-sel" aria-label="Who is logging">${ms.map(m => `<option value="${m.id}" ${m.id===a.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`
+    : `<div class="who" style="padding-right:12px"><span class="dot" style="background:${a.role==='girl'?'var(--pk)':'var(--cy)'}"></span>${esc(a.name)}</div>`;
+}
+function render() {
+  renderChrome();
+  if (!me()) { $('#view').innerHTML = ''; return; }
+  const v = VIEWS[state.tab] || VIEWS.home;
+  $('#view').innerHTML = v();
+  mountAll($('#view'));
+  VIEWS_AFTER[state.tab]?.();
+}
+const flameSVG = on => `<svg class="flame ${on ? '' : 'off'}" viewBox="0 0 64 80"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF5C1A"/><stop offset=".6" stop-color="#FFB020"/><stop offset="1" stop-color="#FFE14D"/></linearGradient><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE14D"/><stop offset="1" stop-color="#FFFBE0"/></linearGradient></defs><path class="f1" d="M32 2C36 18 54 26 54 48a22 22 0 0 1-44 0c0-10 5-16 10-21 1 7 4 11 8 12C26 26 28 14 32 2z" fill="url(#fg1)"/><path class="f2" d="M32 36c3 8 12 11 12 22a12 12 0 0 1-24 0c0-6 4-9 6-12 1 4 3 6 5 6-1-6 0-11 1-16z" fill="url(#fg2)"/></svg>`;
+const ringSVG = (val, max, color) => { const r = 26, C = 2 * Math.PI * r, k = clamp(val / max, 0, 1); return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" stroke="rgba(255,255,255,.08)" stroke-width="7" fill="none"/><circle cx="32" cy="32" r="${r}" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - k)}" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#ECF1FF">${Math.round(val)}</text></svg>`; };
+const tierChip = t => t === 'gold' ? '<span class="chip" style="background:linear-gradient(135deg,#FFD84D,#FF9F1C);color:#1B1100;border:0">GOLD</span>' : t === 'silver' ? '<span class="chip" style="background:#D9E1F2;color:#141824;border:0">SILVER</span>' : t === 'bronze' ? '<span class="chip" style="background:#C98A4B;color:#1B0F02;border:0">BRONZE</span>' : '';
+
+function personCard(m, offset) {
+  const d = memberDay(m.id, dayKey()); const col = m.role === 'girl' ? 'var(--pk)' : 'var(--cy)';
+  const stale = m.remote && m.lastSyncDay !== dayKey();
+  return `<div class="pcard">
+    <div class="stage" data-anim="${d.met ? 'jacks' : 'idle'}" data-role="${m.role}" data-skin="${m.skin || 's2'}" data-offset="${offset}"></div>
+    <div class="row between mt8" style="flex-wrap:nowrap"><div style="text-align:left;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name)}</b><span class="tiny">${m.remote ? 'Synced ' + ago(m.lastSyncTs) : m.id === state.meId ? 'You' : 'On this device'}</span></div>${ringSVG(d.effort, GOAL_EFFORT, col)}</div>
+    <ul class="checks">
+      <li class="${d.effort >= GOAL_EFFORT ? 'ok' : ''}"><i>${d.effort >= GOAL_EFFORT ? '✓' : ''}</i>${Math.round(d.effort)}/${GOAL_EFFORT} effort-min</li>
+      <li class="${d.longest >= MIN_SESSION ? 'ok' : ''}"><i>${d.longest >= MIN_SESSION ? '✓' : ''}</i>One ${MIN_SESSION}+ min session</li>
+      <li class="${d.tier === 'silver' || d.tier === 'gold' ? 'ok' : ''}"><i>${d.tier === 'silver' || d.tier === 'gold' ? '✓' : ''}</i>Silver: 45 + 2 categories</li>
+      <li class="${d.tier === 'gold' ? 'ok' : ''}"><i>${d.tier === 'gold' ? '✓' : ''}</i>Gold: 60 in 2 sessions 4 h apart</li>
+    </ul>
+    ${stale ? '<div class="tiny mt8" style="color:var(--am)">Waiting for today\'s sync</div>' : d.tier ? '<div class="mt8">' + tierChip(d.tier) + '</div>' : ''}
+  </div>`;
+}
+function calendarHTML(hist) {
+  const today = dayKey(); const start = addDays(today, -27 - parseDay(addDays(today, -27)).getDay());
+  let h = ['S','M','T','W','T','F','S'].map(x => `<div class="h">${x}</div>`).join('');
+  for (let d = start; d <= today; d = addDays(d, 1)) {
+    const s = hist[d]; const cls = s === 'gold' ? 'gold' : s === 'met' ? 'met' : s === 'recovery' ? 'recovery' : s === 'shield' ? 'shield' : (s === 'partial' || s === 'partial-today') ? 'partial' : s === 'miss' ? 'miss' : s === 'awaiting' ? 'awaiting' : '';
+    h += `<div class="d ${cls} ${d === today ? 'today' : ''}" title="${fmtDate(d)}${s ? ' — ' + s : ''}">${parseDay(d).getDate()}</div>`;
+  }
+  return `<div class="cal">${h}</div><div class="legend"><span><i style="background:var(--ac)"></i>Both hit goal</span><span><i style="background:#FFB020"></i>Both Gold</span><span><i style="background:rgba(91,140,255,.6)"></i>Recovery day</span><span><i style="background:rgba(255,176,32,.5)"></i>Shield used</span><span><i style="background:linear-gradient(135deg,rgba(200,255,61,.5) 50%,#151B2A 50%)"></i>Only one</span><span><i style="background:rgba(255,84,112,.3)"></i>Missed</span></div>`;
+}
+const VIEWS = {}, VIEWS_AFTER = {};
+
+VIEWS.home = () => {
+  const st = computeStreak(); const ms = st.ms; const today = dayKey();
+  const solo = ms.length < 2;
+  const todayAll = ms.length && ms.every(m => memberDay(m.id, today).met);
+  const hr = new Date().getHours();
+  const risk = !todayAll && st.current > 0 && hr >= 18;
+  const recent = state.logs.slice().sort((a, b) => b.ts - a.ts).slice(0, 8);
+  const plan = state.plans[active().id];
+  return `
+  <div class="sec"><div class="row between"><div><div class="tiny">${new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' })}</div><h1>Hey ${esc(active().name)} — let's move.</h1></div>
+  <button class="btn" data-act="manual-log">+ Log activity</button></div></div>
+  <div class="hero sec">
+    <div class="card streak-card">
+      <div class="row" style="gap:16px;flex-wrap:nowrap">${flameSVG(st.current > 0 || todayAll)}
+        <div><div class="tiny" style="text-transform:uppercase;letter-spacing:.1em;font-weight:800">${solo ? 'Solo streak' : 'Couple streak'}</div>
+        <div class="big">${st.current}<span style="font-size:18px;color:var(--mu);font-weight:700"> day${st.current === 1 ? '' : 's'}</span></div>
+        <div class="row mt8" style="gap:6px"><span class="chip">Best ${st.best}</span><span class="chip warn">🛡 ${st.shields} shield${st.shields === 1 ? '' : 's'}</span>${todayAll ? '<span class="chip ok">Today secured</span>' : ''}</div></div></div>
+      <div class="mt16 sub">${solo ? (state.room ? 'Your partner hasn\'t synced yet. Share your sync code in the Couple Room so your streak becomes a couple streak.' : 'Create a Couple Room and invite your partner with a secure code — your streak becomes shared.') : todayAll ? 'You both hit today\'s goal — streak extended! Go for Silver or Gold for bragging rights.' : risk ? '⚠️ Streak at risk! Both of you need to hit today\'s goal before midnight.' : 'Both partners need ' + GOAL_EFFORT + ' effort-minutes today (incl. one ' + MIN_SESSION + '+ min session) to extend the streak.'}</div>
+      ${st.knownUntil < addDays(today, -1) ? `<div class="note warn mt12">Streak is counted up to ${fmtDate(st.knownUntil)} — import your partner's latest sync code to update it.</div>` : ''}
+      ${!state.room ? '<button class="btn pri mt16" data-act="tab" data-tab="room">Create or join a Couple Room</button>' : ''}
+    </div>
+    <div class="couple">${ms.map((m, i) => personCard(m, i * 700)).join('')}${solo ? `<div class="pcard" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;border-style:dashed"><div class="stage" style="height:150px;width:100%;opacity:.35" data-anim="idle" data-role="${me()?.role === 'girl' ? 'guy' : 'girl'}"></div><b>Partner slot</b><button class="btn sm" data-act="tab" data-tab="room">Invite partner</button></div>` : ''}</div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="card"><div class="sec-h"><h3>Last 4 weeks</h3><span class="tiny">${solo ? 'You' : 'Both partners'}</span></div>${calendarHTML(st.history)}</div>
+    <div class="card"><div class="sec-h"><h3>How the streak works</h3></div>
+      <ul class="clean" style="font-size:13.5px">
+        <li><b>Daily goal (each partner):</b> ${GOAL_EFFORT} effort-minutes <i>and</i> at least one continuous ${MIN_SESSION}+ min session.</li>
+        <li><b>Effort-minutes</b> = minutes × intensity: Running & Circuits ×1.5 · Strength & Abs ×1 · Stretching ×0.5.</li>
+        <li>The <b>couple streak</b> grows only on days you <i>both</i> hit the goal.</li>
+        <li><b>Recovery day:</b> once per 7 days, ≥10 min of stretching each keeps the streak alive.</li>
+        <li><b>Shields:</b> every 7-day milestone earns one (max 2); it auto-saves a missed day.</li>
+        <li><b>Tiers:</b> Silver = 45+ across 2 categories · Gold = 60+ in 2 sessions ≥4 h apart (morning + evening).</li>
+      </ul>
+      <div class="tiny mt8">Why ${GOAL_EFFORT}? WHO guidelines recommend 150–300 min of moderate activity per week (≈21–43 min/day), with vigorous minutes counting double.</div>
+    </div>
+  </div>
+  <div class="sec"><div class="sec-h"><h2>Train</h2>${plan ? `<button class="btn sm" data-act="tab" data-tab="strength">Your plan: ${esc(GOALS.find(g => g.id === plan.goal)?.name || '')}</button>` : ''}</div>
+    <div class="grid g3">
+      ${['strength','stretch','abs','run','metabolic'].map(k => `<div class="card tile cat-tile" data-act="tab" data-tab="${k}" style="border-color:${CAT[k].color}33"><div class="stage" data-anim="${CAT[k].anim}" data-thumb style="background:transparent"></div><div class="lbl"><span class="chip" style="color:${CAT[k].color};border-color:${CAT[k].color}55">×${CAT[k].mult} effort</span><h3 class="mt8">${CAT[k].name}</h3><div class="tiny">${{strength:'Goal-based plans + diet',stretch:'Guided home routines',abs:'Every core muscle covered',run:'GPS-verified runs',metabolic:'Interval fat-burners'}[k]}</div></div></div>`).join('')}
+      <div class="card tile cat-tile" data-act="tab" data-tab="room"><div class="lbl"><span class="chip cy">Secure code</span><h3 class="mt8">Couple Room</h3><div class="tiny">Sync progress with your partner</div></div></div>
+    </div>
+  </div>
+  <div class="sec card"><div class="sec-h"><h3>Recent activity</h3><span class="tiny">${state.logs.length} total sessions</span></div>
+    ${recent.length ? `<div class="list">${recent.map(logRow).join('')}</div>` : '<div class="sub">No workouts yet. Pick a category above to start your first session.</div>'}
+  </div>`;
+};
+function logRow(l) {
+  const m = state.members[l.memberId]; const c = CAT[l.cat] || CAT.other;
+  const badge = l.cat === 'run' ? runBadge(l) : l.source === 'manual' ? '<span class="chip warn">Self-reported</span>' : '<span class="chip ok">Guided ✓</span>';
+  return `<div class="li"><div class="ic" style="background:${c.color}22;color:${c.color}">${icon(l.cat === 'other' ? 'home' : l.cat, 18)}</div>
+  <div class="grow"><div class="t">${esc(l.title)}</div><div class="tiny">${esc(m?.name || 'Partner')} · ${fmtDate(l.date)} · ${Math.round(l.minutes)} min · ${Math.round(effortOf(l))} effort</div></div>${l.thumb ? `<img class="thumb" src="${l.thumb}" alt="Run proof">` : ''}${badge}</div>`;
+}
+function runBadge(l) {
+  const conf = memberList().some(m => m.id !== l.memberId && (m.id === state.meId || m.local ? state.confirms.some(c => c.id === l.id && c.by === m.id) : (m.confirms || []).includes(l.id)));
+  if (l.source === 'run-gps') return '<span class="chip ok">GPS verified</span>';
+  if (l.source === 'run-gpx') return '<span class="chip ok">GPX verified</span>';
+  if (l.source === 'run-proof') return conf ? '<span class="chip ok">Proof + partner ✓</span>' : '<span class="chip cy">Proof checked</span>';
+  return '<span class="chip warn">Self-reported</span>';
+}
+
+/* ---------- ROOM ---------- */
+VIEWS.room = () => {
+  const r = state.room;
+  if (!r) return `
+  <div class="sec"><h1>Couple Room</h1><p class="sub">A private room for two. Your streak, workouts and runs are shared with your partner — and nobody else.</p></div>
+  <div class="grid g2 sec">
+    <div class="card hl"><h3>Create a room</h3><p class="sub">Generates a one-of-a-kind secure code to send to your partner.</p>
+      <label class="f mt12">Room name (optional)<input class="in" id="room-name" maxlength="40" placeholder="e.g. Team Us"></label>
+      <button class="btn pri block mt12" data-act="room-create">Create room & get code</button></div>
+    <div class="card"><h3>Join your partner's room</h3><p class="sub">Enter the 12-character code your partner shared with you.</p>
+      <label class="f mt12">Room code<input class="in mono" id="room-code" maxlength="14" placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="letter-spacing:.12em;text-transform:uppercase"></label>
+      <button class="btn cy block mt12" data-act="room-join">Join room</button></div>
+  </div>
+  <div class="card sec"><h3>How the secure room works</h3>
+    <ol style="font-size:14px;padding-left:20px;margin:10px 0 0">
+      <li>One partner creates a room. The code is generated on-device with a cryptographic random generator (60 bits of entropy ≈ 1 quintillion combinations).</li>
+      <li>Send the code privately (in person or an encrypted chat). The other partner joins with it.</li>
+      <li>After working out, each partner taps <b>Share my progress</b> to get a <b>signed sync code</b> and sends it over; the other taps <b>Import</b>. Signatures use HMAC-SHA256 with a key derived from the room code (PBKDF2, 150,000 rounds), so codes from a different room — or ones that were edited — are rejected.</li>
+      <li>Sharing one phone? Use <b>Add partner on this device</b> and switch "Logging as" at the top.</li>
+    </ol></div>`;
+  const ms = memberList(); const st = computeStreak();
+  const local = ms.filter(m => !m.remote);
+  const partner = ms.find(m => m.id !== state.meId);
+  return `
+  <div class="sec row between"><div><div class="tiny">Couple Room</div><h1>${esc(r.name || 'Our Room')}</h1></div><span class="chip ${ms.length === 2 ? 'ok' : 'warn'}">${ms.length}/2 partners</span></div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>Room code</h3><p class="sub">Only share this with your partner. Anyone with it can sync into your room.</p>
+      <div class="code mt12" id="code-box">${r.reveal ? esc(r.code) : '••••-••••-••••'}</div>
+      <div class="row mt12"><button class="btn sm" data-act="room-reveal">${r.reveal ? 'Hide' : 'Reveal'}</button><button class="btn sm" data-act="room-copy">Copy code</button>${navigator.share ? '<button class="btn sm" data-act="room-share-code">Share…</button>' : ''}</div>
+      <hr class="sep"><h4>Members</h4>
+      <div class="list mt8">${ms.map(m => `<div class="li"><div class="ic" style="background:${m.role==='girl'?'rgba(255,92,168,.15)':'rgba(34,211,238,.15)'};color:${m.role==='girl'?'var(--pk)':'var(--cy)'}">${esc(m.name[0] || '?')}</div><div class="grow"><div class="t">${esc(m.name)} ${m.id === state.meId ? '<span class="chip">You</span>' : ''}</div><div class="tiny">${m.remote ? 'Remote · last sync ' + ago(m.lastSyncTs) : 'On this device'}</div></div>${m.id !== state.meId ? `<button class="btn sm danger" data-act="member-remove" data-id="${m.id}">Remove</button>` : ''}</div>`).join('')}</div>
+      ${!partner ? `<button class="btn sm mt12" data-act="add-local-partner">+ Add partner on this device</button>` : ''}
+    </div>
+    <div class="card hl"><h3>Sync with your partner</h3>
+      <p class="sub">Do this after each workout (or once a day). It takes 10 seconds.</p>
+      <h4 class="mt12">1 · Share my progress</h4>
+      ${local.length > 1 ? `<select class="in mt8" id="share-who">${local.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select>` : ''}
+      <div class="row mt8"><button class="btn pri" data-act="token-make">Generate sync code</button></div>
+      <textarea class="in mt8 hide" id="token-out" readonly></textarea>
+      <div class="row mt8 hide" id="token-actions"><button class="btn sm" data-act="token-copy">Copy</button>${navigator.share ? '<button class="btn sm" data-act="token-share">Share…</button>' : ''}<span class="tiny">Send it to your partner via any chat app.</span></div>
+      <h4 class="mt16">2 · Import partner's code</h4>
+      <textarea class="in mt8" id="token-in" placeholder="Paste the PP1.… code your partner sent"></textarea>
+      <button class="btn cy mt8" data-act="token-import">Verify & import</button>
+    </div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="card"><div class="sec-h"><h3>Shared streak</h3><span class="chip">Best ${st.best}</span></div>
+      <div class="row" style="flex-wrap:nowrap">${flameSVG(st.current > 0)}<div><div class="big">${st.current}</div><div class="sub">day couple streak · 🛡 ${st.shields}</div></div></div>
+      <div class="mt12">${calendarHTML(st.history)}</div></div>
+    <div class="card"><h3>This week</h3>${weekCompare(ms)}
+      <hr class="sep"><div class="row between"><span class="tiny">Room created ${fmtDate(r.createdDay)}</span><button class="btn sm danger" data-act="room-leave">Leave room</button></div></div>
+  </div>`;
+};
+function weekCompare(ms) {
+  const today = dayKey(); const start = addDays(today, -6);
+  const rows = ms.map(m => {
+    const logs = state.logs.filter(l => l.memberId === m.id && l.date >= start);
+    const eff = logs.reduce((s, l) => s + effortOf(l), 0); const mins = logs.reduce((s, l) => s + l.minutes, 0);
+    const byCat = {}; logs.forEach(l => byCat[l.cat] = (byCat[l.cat] || 0) + l.minutes);
+    return { m, eff, mins, byCat, n: logs.length };
+  });
+  const max = Math.max(150, ...rows.map(r => r.eff));
+  return rows.map(r => `<div class="mt12"><div class="row between"><b>${esc(r.m.name)}</b><span class="tiny">${Math.round(r.mins)} min · ${r.n} sessions · <b style="color:var(--tx)">${Math.round(r.eff)}</b> effort</span></div>
+    <div class="bar mt8" style="height:14px;display:flex">${Object.entries(r.byCat).map(([c, v]) => `<i style="width:${v * (CAT[c]?.mult || 1) / max * 100}%;background:${CAT[c]?.color};border-radius:0"></i>`).join('')}</div></div>`).join('')
+    + `<div class="legend">${['strength','stretch','abs','run','metabolic'].map(c => `<span><i style="background:${CAT[c].color}"></i>${CAT[c].name}</span>`).join('')}</div><div class="tiny mt8">Weekly target: 150+ effort-minutes each (WHO baseline).</div>`;
+}
+
+/* ---------- STRENGTH ---------- */
+VIEWS.strength = () => {
+  const a = active(); const plan = state.plans[a.id] || {};
+  const sel = state.ui?.goal || plan.goal || 'biceps';
+  const tf = state.ui?.weeks || plan.weeks || 8;
+  const g = GOALS.find(x => x.id === sel);
+  return `
+  <div class="sec"><h1>Strength</h1><p class="sub">Tell us what you want to achieve and when — you'll get the exact exercises, sets, reps, progression and diet to get there.</p></div>
+  <div class="card sec"><h3>1 · What's your goal?</h3>
+    <div class="grid gauto mt12">${GOALS.map(x => `<button class="goal ${x.id === sel ? 'on' : ''}" data-act="pick-goal" data-id="${x.id}"><b>${x.name}</b><span>${x.target}</span></button>`).join('')}</div>
+    <h3 class="mt20">2 · Timeframe</h3>
+    <div class="seg mt8">${TIMEFRAMES.map(t => `<button class="${t.w === tf ? 'on' : ''}" data-act="pick-weeks" data-w="${t.w}">${t.label}</button>`).join('')}</div>
+    <div class="row mt16"><button class="btn pri lg" data-act="save-plan">${plan.goal === sel && plan.weeks === tf ? 'Plan active ✓ — restart from week 1' : 'Start this plan'}</button><span class="tiny">Saved for ${esc(a.name)}. Each partner can have their own plan.</span></div>
+  </div>
+  ${planHTML(g, tf, plan)}
+  <div class="sec"><div class="sec-h"><h2>Exercise library</h2><span class="tiny">Tap any move for an animated demo</span></div>
+    <div class="grid gauto">${Object.values(EX).filter(e => e.cat === 'strength').map(exTile).join('')}</div></div>`;
+};
+function currentWeek(plan) { if (!plan?.start) return 1; return Math.floor(daysBetween(plan.start, dayKey()) / 7) + 1; }
+function adjustForPhase(e, phase) {
+  const base = { anim:e[0], name:e[1], sets:e[2], reps:e[3], rest:e[4], tip:e[5] };
+  if (!phase || /sec|AMRAP|×|\//.test(base.reps)) return base;
+  if (phase.name.startsWith('Foundation')) return Object.assign(base, { sets: Math.max(2, base.sets - 1), reps:'12–15' });
+  if (phase.name === 'Deload') return Object.assign(base, { sets:2, tip:'Deload: ~60% of normal load' });
+  if (phase.name.startsWith('Overload') || phase.name === 'Test week') return Object.assign(base, { reps: phase.reps, rest: Math.max(base.rest, 120) });
+  return base;
+}
+function planHTML(g, weeks, plan) {
+  const active_ = plan.goal === g.id && plan.weeks === weeks;
+  const wk = active_ ? clamp(currentWeek(plan), 1, weeks) : 1;
+  const ph = phasesFor(weeks); const cur = ph.find(p => wk >= p.from && wk <= p.to) || ph[0];
+  const nextSession = active_ ? (plan.nextSession || 'A') : 'A';
+  const sess = k => g[k].map(e => adjustForPhase(e, cur));
+  return `
+  <div class="sec grid g2">
+    <div class="card"><div class="sec-h"><div><div class="tiny">Your plan</div><h2>${g.name} · ${TIMEFRAMES.find(t => t.w === weeks)?.label}</h2></div>${active_ ? `<span class="chip ac">Week ${wk} of ${weeks}</span>` : '<span class="chip">Preview</span>'}</div>
+      <p class="sub">${g.note}</p>
+      <div class="note mt12"><b>What to realistically expect:</b> ${expectations(g, weeks)}</div>
+      <h4 class="mt16">Weekly schedule</h4>
+      <p class="sub" style="margin:6px 0 0">3 strength sessions per week, alternating <b>A</b> and <b>B</b> (e.g. Mon A · Wed B · Fri A, then B · A · B). Rest at least one day between sessions for the same muscle. Fill the other days with a run, circuit, abs or stretching to keep your streak alive.</p>
+    </div>
+    <div class="card"><h3>Progression phases</h3>
+      <div class="tbl-wrap mt8"><table class="tb"><tr><th>Weeks</th><th>Phase</th><th>Sets × reps</th><th>Effort</th></tr>
+      ${ph.map(p => `<tr class="${p === cur && active_ ? 'cur' : ''}"><td>${p.from === p.to ? p.from : p.from + '–' + p.to}</td><td><b>${p.name}</b><div class="tiny">${p.notes}</div></td><td>${p.sets} × ${p.reps}<div class="tiny">rest ${p.rest}</div></td><td class="tiny">${p.rpe}</td></tr>`).join('')}</table></div>
+      <div class="tiny mt8">RPE = rate of perceived exertion. RPE 8 ≈ you could do 2 more reps with good form.</div>
+    </div>
+  </div>
+  <div class="sec grid g2">${['A','B'].map(k => `
+    <div class="card ${k === nextSession && active_ ? 'hl' : ''}"><div class="sec-h"><h3>Session ${k}${k === nextSession && active_ ? ' <span class="chip ac">Next up</span>' : ''}</h3><span class="tiny">~${estMinutes(sess(k))} min incl. warm-up</span></div>
+      <div class="list">${sess(k).map(e => `<div class="ex-row"><div class="stage" data-anim="${e.anim}" data-thumb></div><div style="min-width:0"><b style="font-size:14px">${esc(e.name)}</b><div class="tiny">${e.sets} sets × ${esc(e.reps)} · rest ${e.rest}s${e.tip ? ' · ' + esc(e.tip) : ''}</div></div><div class="act"><button class="btn sm" data-act="ex-open" data-id="${e.anim}">Demo</button></div></div>`).join('')}</div>
+      <button class="btn pri block mt12" data-act="start-strength" data-goal="${g.id}" data-sess="${k}" data-weeks="${weeks}">Start Session ${k}</button></div>`).join('')}
+  </div>
+  ${dietHTML(g)}`;
+}
+function estMinutes(list) { let s = 135; for (const e of list) { const timed = /sec/.test(e.reps); s += e.sets * (timed ? parseInt(e.reps) || 30 : 45) + (e.sets - 1) * e.rest + e.rest; } return Math.round(s / 60); }
+function dietCalc(m, mode) {
+  const w = m.weightKg || 70, h = m.heightCm || 170, age = m.age || 28, male = (m.sex || (m.role === 'girl' ? 'female' : 'male')) === 'male';
+  const bmr = 10 * w + 6.25 * h - 5 * age + (male ? 5 : -161);
+  const tdee = bmr * (m.activity || 1.55);
+  const dm = DIET_MODES[mode];
+  const floor = male ? 1500 : 1200;
+  const kcal = Math.round(Math.max(floor, bmr, tdee + dm.kcal) / 10) * 10;
+  const protein = Math.round(w * dm.protein);
+  const fat = Math.round(Math.max(w * 0.6, kcal * 0.27 / 9));
+  const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
+  return { bmr: Math.round(bmr), tdee: Math.round(tdee), kcal, protein, fat, carbs, fiber: Math.round(kcal / 1000 * 14), water: (w * 0.035 + 0.5).toFixed(1), dm };
+}
+function dietHTML(g) {
+  const m = active(); const mode = state.ui?.dietMode || g.diet; const style = state.ui?.dietStyle || m.dietStyle || 'standard';
+  const d = dietCalc(m, mode); const f = FOODS[style];
+  const split = [['Breakfast', .25], ['Lunch', .30], ['Snack', .15], ['Dinner', .30]];
+  const hasProfile = m.weightKg && m.heightCm && m.age;
+  return `
+  <div class="sec card"><div class="sec-h"><div><div class="tiny">Nutrition for ${esc(g.name)}</div><h2>Your diet plan</h2></div><button class="btn sm" data-act="tab" data-tab="profile">Edit body stats</button></div>
+    ${hasProfile ? '' : '<div class="note warn">Using default body stats. Add your age, height and weight in Profile for accurate numbers.</div>'}
+    <div class="row mt12"><div class="seg">${Object.entries(DIET_MODES).map(([k, v]) => `<button class="${k === mode ? 'on' : ''}" data-act="diet-mode" data-mode="${k}">${v.name}${k === g.diet ? ' ★' : ''}</button>`).join('')}</div>
+    <div class="seg">${Object.keys(FOODS).map(k => `<button class="${k === style ? 'on' : ''}" data-act="diet-style" data-style="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div></div>
+    <p class="sub mt8">★ recommended for this goal. ${d.dm.desc}</p>
+    <div class="macro mt12">
+      <div class="m"><div class="tiny">Calories / day</div><div class="v">${d.kcal.toLocaleString()}</div><div class="tiny">maintenance ≈ ${d.tdee.toLocaleString()}</div></div>
+      <div class="m"><div class="tiny">Protein</div><div class="v" style="color:var(--cy)">${d.protein} g</div><div class="tiny">${d.dm.protein} g/kg · ${Math.round(d.protein * 4 / d.kcal * 100)}%</div></div>
+      <div class="m"><div class="tiny">Carbs</div><div class="v" style="color:var(--ac)">${d.carbs} g</div><div class="tiny">${Math.round(d.carbs * 4 / d.kcal * 100)}% · fiber ${d.fiber} g</div></div>
+      <div class="m"><div class="tiny">Fat</div><div class="v" style="color:var(--pk)">${d.fat} g</div><div class="tiny">${Math.round(d.fat * 9 / d.kcal * 100)}% of calories</div></div>
+    </div>
+    <div class="grid g2 mt16">
+      <div><h4>Sample day</h4><div class="list mt8">${split.map(([n, k], i) => `<div class="li"><div class="ic" style="background:rgba(200,255,61,.12);color:var(--ac)">${n[0]}</div><div class="grow"><div class="t">${n} · ~${Math.round(d.kcal * k / 10) * 10} kcal · ${Math.round(d.protein * k)} g protein</div><div class="tiny" style="white-space:normal">${esc(f.meals[i])}</div></div></div>`).join('')}</div></div>
+      <div><h4>Build your plate from</h4><div class="kv mt8"><b>Protein</b><span>${f.protein}</span><b>Carbs</b><span>${f.carbs}</span><b>Fats</b><span>${f.fats}</span><b>Veg & fruit</b><span>5+ portions/day — leafy greens, peppers, berries, citrus</span><b>Water</b><span>~${d.water} L/day + ~0.5–0.75 L per hour of training</span></div>
+        <h4 class="mt16">Goal-specific tips</h4><ul class="clean mt8" style="font-size:13.5px">${(GOAL_DIET_TIPS[g.id] || []).map(t => `<li>${t}</li>`).join('')}<li>Sleep 7–9 hours — muscle is built during recovery, not during the workout.</li></ul></div>
+    </div>
+    <div class="tiny mt12">Calories use the Mifflin–St Jeor equation × your activity level. Protein targets follow sports-nutrition research (1.6–2.2 g/kg). General guidance only — not medical advice. Check with a doctor or registered dietitian if you have a health condition, are pregnant, or have a history of disordered eating.</div>
+  </div>`;
+}
+function exTile(e) { return `<div class="card tile" data-act="ex-open" data-id="${e.id}" style="padding:12px"><div class="stage" data-anim="${e.id}" data-thumb></div><h3>${esc(e.name)}</h3><div class="tiny">${esc(e.muscles)}</div></div>`; }
+
+/* ---------- STRETCH ---------- */
+VIEWS.stretch = () => `
+  <div class="sec"><h1>Stretching</h1><p class="sub">Easy at-home routines with animated coaches. Ten minutes of stretching each also counts as your weekly <b>recovery day</b>.</p></div>
+  <div class="sec grid g2">${STRETCH_ROUTINES.map(r => `<div class="card"><div class="row between"><div><h3>${r.name}</h3><div class="tiny">${r.mins} · ${r.steps.length} stretches</div></div><button class="btn pri" data-act="start-stretch" data-id="${r.id}">Start</button></div><p class="sub">${r.desc}</p>
+    <div class="row" style="gap:6px">${r.steps.map(s => `<span class="chip">${EX[s[0]].name}${s[2] ? ' (' + s[2].split(' ')[0][0] + ')' : ''}</span>`).join('')}</div></div>`).join('')}</div>
+  <div class="sec"><div class="sec-h"><h2>All stretches</h2><span class="tiny">Hold each 20–60 seconds · never bounce · mild tension, never pain</span></div>
+    <div class="grid gauto">${Object.values(EX).filter(e => e.cat === 'stretch').map(exTile).join('')}</div></div>`;
+
+/* ---------- ABS ---------- */
+VIEWS.abs = () => `
+  <div class="sec"><h1>Abs & Core</h1><p class="sub">Programs built to hit <b>every</b> core region — upper & lower rectus abdominis, obliques, the deep transverse abdominis and the lower-back stabilisers — for a balanced, toned midsection.</p></div>
+  <div class="sec grid g2">
+    <div class="card"><h3>Muscle coverage</h3><p class="sub">Every program below includes at least one move for each region.</p>
+      ${ABS_REGIONS.map(r => `<div class="region"><span>${r.name}</span><div class="bar"><i style="width:100%;background:linear-gradient(90deg,var(--am),var(--pk))"></i></div><span class="tiny">${r.ex.length} moves</span></div><div class="tiny" style="margin:-4px 0 8px">${r.ex.map(x => EX[x].name).join(' · ')}</div>`).join('')}</div>
+    <div class="card"><h3>The truth about visible abs</h3>
+      <ul class="clean" style="font-size:14px">
+        <li>Everyone has abs — whether you <b>see</b> them depends mostly on body fat. Lines usually appear around ~10–14% body fat for men and ~16–22% for women (varies by person).</li>
+        <li>You can't "spot reduce" belly fat with crunches. Combine these programs with the <b>Fat loss</b> diet (Strength tab) and runs/circuits.</li>
+        <li>Train abs 3–4× per week; they recover fast. Progress by adding time, slowing reps, or harder variations.</li>
+        <li>Strong deep-core muscles (transverse abdominis) pull the waist in and protect your lower back.</li>
+      </ul>
+      <button class="btn mt12" data-act="goto-diet">Open fat-loss diet plan</button></div>
+  </div>
+  <div class="sec"><div class="sec-h"><h2>Programs</h2></div><div class="grid g3">${ABS_PROGRAMS.map(p => {
+    const mins = Math.round((p.moves.length * (p.work + p.rest) * p.rounds + 10) / 60);
+    return `<div class="card"><span class="chip">${p.level}</span><h3 class="mt8">${p.name}</h3><div class="tiny">${p.moves.length} moves · ${p.work}s on / ${p.rest}s off · ${p.rounds} rounds · ~${mins} min</div>
+    <div class="row mt12" style="gap:6px">${p.moves.map(m => `<span class="chip">${EX[m].name}</span>`).join('')}</div><button class="btn pri block mt12" data-act="start-abs" data-id="${p.id}">Start</button></div>`; }).join('')}</div></div>
+  <div class="sec"><div class="sec-h"><h2>Core exercise library</h2></div><div class="grid gauto">${Object.values(EX).filter(e => e.cat === 'abs' || e.id === 'mtnclimb').map(exTile).join('')}</div></div>`;
+
+/* ---------- METABOLIC ---------- */
+VIEWS.metabolic = () => {
+  const moves = ['jacks','squatjump','burpee','mtnclimb','highknees','skater','pushup','lunge','goblet','plank'];
+  const c = state.ui?.custom || { moves:['jacks','squatjump','mtnclimb','skater'], work:40, rest:20, rounds:3, rr:60 };
+  return `
+  <div class="sec"><h1>Metabolic Circuits</h1><p class="sub">High-intensity intervals that train your heart, lungs and muscles at once. Counted at <b>×1.5 effort</b>. Timers, audio beeps and animated coaches guide every interval.</p></div>
+  <div class="sec grid g2">${CIRCUITS.map(ci => {
+    const mv = ci.blockMoves ? ci.blockMoves.flat() : ci.moves;
+    const mins = ci.blockMoves ? Math.round((ci.blockMoves.length * 8 * 30 + 60) / 60) : Math.round((mv.length * (ci.work + ci.rest) * ci.rounds + (ci.rounds - 1) * ci.roundRest) / 60);
+    return `<div class="card"><div class="row between"><div><span class="chip">${ci.level}</span><h3 class="mt8">${ci.name}</h3></div><div class="stage" data-anim="${mv[0]}" data-thumb style="width:90px;height:90px"></div></div><p class="sub">${ci.desc}</p><div class="tiny">~${mins} min · ${mv.map(m => EX[m].name).join(' · ')}</div><button class="btn pri block mt12" data-act="start-circuit" data-id="${ci.id}">Start</button></div>`; }).join('')}</div>
+  <div class="sec card"><h3>Build your own circuit</h3>
+    <div class="grid gauto mt12">${moves.map(m => `<label class="li" style="cursor:pointer"><input type="checkbox" class="cc-move" value="${m}" ${c.moves.includes(m) ? 'checked' : ''}><span>${EX[m].name}</span></label>`).join('')}</div>
+    <div class="grid g4 mt12">
+      <label class="f">Work (sec)<input class="in" type="number" id="cc-work" min="10" max="180" value="${c.work}"></label>
+      <label class="f">Rest (sec)<input class="in" type="number" id="cc-rest" min="0" max="180" value="${c.rest}"></label>
+      <label class="f">Rounds<input class="in" type="number" id="cc-rounds" min="1" max="10" value="${c.rounds}"></label>
+      <label class="f">Rest between rounds<input class="in" type="number" id="cc-rr" min="0" max="300" value="${c.rr}"></label>
+    </div><button class="btn pri mt12" data-act="start-custom">Start custom circuit</button></div>
+  <div class="sec"><div class="sec-h"><h2>Moves</h2></div><div class="grid gauto">${Object.values(EX).filter(e => e.cat === 'metabolic').map(exTile).join('')}</div></div>`;
+};
+
+/* ---------- RUN ---------- */
+let RUN = null; // live GPS session
+VIEWS.run = () => {
+  const mode = state.ui?.runMode || 'gps';
+  const runs = state.logs.filter(l => l.cat === 'run').sort((a, b) => b.ts - a.ts).slice(0, 12);
+  return `
+  <div class="sec row between"><div><h1>Running</h1><p class="sub">Run, then prove it. Verified runs count at <b>×1.5 effort</b> toward your streak.</p></div><div class="stage" data-anim="run" style="width:120px;height:120px"></div></div>
+  <div class="card sec"><div class="seg">${[['gps','Live GPS tracker'],['gpx','Upload GPS file'],['proof','Screenshot / photo proof']].map(([k, n]) => `<button class="${k === mode ? 'on' : ''}" data-act="run-mode" data-mode="${k}">${n}</button>`).join('')}</div>
+    <div class="mt16">${mode === 'gps' ? runGpsHTML() : mode === 'gpx' ? runGpxHTML() : runProofHTML()}</div></div>
+  <div class="sec grid g2">
+    <div class="card"><h3>How runs are verified</h3><ul class="check-list mt8">
+      <li><span class="chip ok">Strongest</span><span><b>Live GPS</b> — tracked in-app. Rejects GPS jumps &gt;30 km/h, requires ≥15 accurate points, ≥0.4 km, ≥3 min and a human pace.</span></li>
+      <li><span class="chip ok">Strong</span><span><b>GPX/TCX file</b> from Strava, Garmin, Apple Health (via export), Nike Run Club etc. Same distance/pace/glitch checks on the real track.</span></li>
+      <li><span class="chip cy">Good</span><span><b>Screenshot/photo</b> (e.g. a run-app summary or treadmill display). Checked for realistic pace, photo date (EXIF) within 48 h, and duplicate images. Your partner can then confirm it.</span></li>
+      <li><span class="chip warn">Rule</span><span>Runs must be logged within 48 hours. Paces slower than ${fmtPace(PACE_MAX_RUN)} count as a brisk walk (×1 effort).</span></li></ul></div>
+    <div class="card"><h3>Run workouts to try</h3><div class="list mt8">
+      <div class="li"><div class="grow"><div class="t">Easy run · 20–40 min</div><div class="tiny" style="white-space:normal">Conversational pace — you can speak in full sentences. ~80% of your running should feel like this.</div></div></div>
+      <div class="li"><div class="grow"><div class="t">Run/Walk intervals · 25 min</div><div class="tiny" style="white-space:normal">Beginners: 1 min run / 1.5 min walk × 8. Progress weekly toward continuous running.</div></div></div>
+      <div class="li"><div class="grow"><div class="t">Speed intervals · 30 min</div><div class="tiny" style="white-space:normal">10 min warm-up, 6 × (1 min hard / 2 min easy), 5 min cool-down.</div></div></div>
+      <div class="li"><div class="grow"><div class="t">Tempo · 30 min</div><div class="tiny" style="white-space:normal">10 easy, 15 "comfortably hard" (short phrases only), 5 easy.</div></div></div>
+      <div class="li"><div class="grow"><div class="t">Couple run</div><div class="tiny" style="white-space:normal">Both track the same route — each phone verifies its own run for the shared streak.</div></div></div>
+    </div><button class="btn mt12" data-act="start-stretch" data-id="postrun">Post-run cool-down stretch</button></div>
+  </div>
+  <div class="sec card"><div class="sec-h"><h3>Run history</h3><span class="tiny">You & your partner</span></div>
+    ${runs.length ? `<div class="list">${runs.map(l => runRow(l)).join('')}</div>` : '<div class="sub">No runs yet.</div>'}</div>`;
+};
+function runRow(l) {
+  const m = state.members[l.memberId]; const r = l.run || {};
+  const canConfirm = l.source === 'run-proof' && l.memberId !== active().id && !state.confirms.some(c => c.id === l.id && c.by === active().id);
+  return `<div class="li">${l.thumb ? `<img class="thumb" src="${l.thumb}" alt="proof">` : `<div class="ic" style="background:rgba(200,255,61,.12);color:var(--ac)">${icon('run', 18)}</div>`}
+    <div class="grow"><div class="t">${esc(m?.name || 'Partner')} · ${r.km ? fmtDist(r.km) : ''} ${r.dur ? 'in ' + fmtTime(r.dur) : ''}</div><div class="tiny">${fmtDate(l.date)} · ${r.km ? fmtPace(r.dur / r.km) : ''} · ${Math.round(effortOf(l))} effort${l.mult === 1 ? ' (walk pace)' : ''}</div></div>
+    ${runBadge(l)}${canConfirm ? `<button class="btn sm" data-act="run-confirm" data-id="${l.id}">Confirm 👍</button>` : ''}</div>`;
+}
+function runGpsHTML() {
+  const r = RUN;
+  return `<div class="grid g2"><div>
+    <div class="grid g2">
+      <div class="stat"><div class="k">Distance</div><div class="v" id="gps-dist">${fmtDist((r?.dist || 0) / 1000)}</div></div>
+      <div class="stat"><div class="k">Time</div><div class="v" id="gps-time">${fmtTime(r?.elapsed || 0)}</div></div>
+      <div class="stat"><div class="k">Avg pace</div><div class="v" id="gps-pace">–</div></div>
+      <div class="stat"><div class="k">GPS accuracy</div><div class="v" id="gps-acc">–</div></div>
+    </div>
+    <label class="f mt12">Interval cues (optional)<select class="in" id="gps-int" ${r ? 'disabled' : ''}><option value="">Continuous run</option><option value="60,90">Beginner: 1:00 run / 1:30 walk</option><option value="180,60">3:00 run / 1:00 walk</option><option value="60,120">Speed: 1:00 hard / 2:00 easy</option><option value="30,90">Sprints: 0:30 hard / 1:30 easy</option></select></label>
+    <div id="gps-cue" class="note mt12 ${r?.cue ? '' : 'hide'}"></div>
+    <div class="row mt12">${!r ? '<button class="btn pri lg" data-act="gps-start">Start run</button>' : `<button class="btn" data-act="gps-pause">${r.paused ? 'Resume' : 'Pause'}</button><button class="btn pri" data-act="gps-finish">Finish & verify</button><button class="btn danger" data-act="gps-cancel">Discard</button>`}</div>
+    <div class="tiny mt12">Needs location permission. Keep this screen open (we request a screen wake-lock) — most phones pause GPS for web pages in the background. For long runs, record with your watch/run app and upload the GPX instead.</div>
+  </div><div>${routeSVG(r?.pts)}<div class="tiny mt8" id="gps-status">${r ? (r.status || 'Waiting for GPS fix…') : 'Ready.'}</div></div></div>`;
+}
+function runGpxHTML() {
+  return `<p class="sub">Export your run as a <b>.gpx</b> or <b>.tcx</b> file (Strava: ⋯ → Export GPX · Garmin Connect: ⚙ → Export Original/GPX · Apple Health users can export via apps like RunGap or HealthFit).</p>
+    <label class="f mt12">GPS file<input class="in" type="file" id="gpx-file" accept=".gpx,.tcx,application/gpx+xml,application/xml,text/xml"></label>
+    <div id="gpx-result" class="mt12"></div>`;
+}
+function runProofHTML() {
+  return `<p class="sub">Upload a screenshot of your run-app summary, a smartwatch screen, or a photo of the treadmill display at the end of your run.</p>
+  <div class="grid g2 mt12">
+    <label class="f">Date of run<select class="in" id="pf-date"><option value="${dayKey()}">Today</option><option value="${addDays(dayKey(), -1)}">Yesterday</option></select></label>
+    <label class="f">Distance (${distUnit()})<input class="in" type="number" step="0.01" min="0" id="pf-dist" placeholder="5.00"></label>
+    <label class="f">Duration (h:mm:ss or mm:ss)<input class="in" id="pf-dur" placeholder="28:30"></label>
+    <label class="f">Where<select class="in" id="pf-where"><option>Outdoors</option><option>Treadmill</option><option>Track</option></select></label>
+  </div>
+  <label class="f mt12">Proof image<input class="in" type="file" id="pf-img" accept="image/*"></label>
+  <button class="btn pri mt12" data-act="proof-submit">Check & log run</button>
+  <div id="pf-result" class="mt12"></div>`;
+}
+
+/* ---------- PROFILE ---------- */
+VIEWS.profile = () => {
+  const m = active(); const imp = imperial();
+  const hIn = m.heightCm ? m.heightCm / 2.54 : '';
+  return `
+  <div class="sec"><h1>Profile</h1><p class="sub">Used for your character, calorie targets and units. Stored only on this device.</p></div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>${esc(m.name)}'s character</h3>
+      <div class="stage big mt12" data-anim="idle" data-role="${m.role}" data-skin="${m.skin || 's2'}" id="pf-stage"></div>
+      <div class="row mt12"><div class="seg"><button class="${m.role === 'guy' ? 'on' : ''}" data-act="set-role" data-role="guy">Guy coach</button><button class="${m.role === 'girl' ? 'on' : ''}" data-act="set-role" data-role="girl">Girl coach</button></div>
+      <div class="row" style="gap:8px">${Object.entries(SKINS).map(([k, v]) => `<button class="swatch ${m.skin === k ? 'on' : ''}" style="background:${v[0]}" data-act="set-skin" data-skin="${k}" aria-label="Skin tone ${k}"></button>`).join('')}</div></div>
+    </div>
+    <div class="card"><h3>Body stats</h3>
+      <div class="grid g2 mt12">
+        <label class="f">Name<input class="in" id="p-name" value="${esc(m.name)}" maxlength="24"></label>
+        <label class="f">Units<select class="in" id="p-units"><option value="metric" ${!imp ? 'selected' : ''}>Metric (kg, cm, km)</option><option value="imperial" ${imp ? 'selected' : ''}>Imperial (lb, ft/in, mi)</option></select></label>
+        <label class="f">Age<input class="in" type="number" id="p-age" min="13" max="100" value="${m.age || ''}"></label>
+        <label class="f">Sex (for calorie formula)<select class="in" id="p-sex"><option value="male" ${m.sex === 'male' ? 'selected' : ''}>Male</option><option value="female" ${m.sex === 'female' ? 'selected' : ''}>Female</option></select></label>
+        ${imp ? `<label class="f">Height<div class="row" style="flex-wrap:nowrap"><input class="in" type="number" id="p-ft" placeholder="ft" value="${hIn ? Math.floor(hIn / 12) : ''}"><input class="in" type="number" id="p-in" placeholder="in" value="${hIn ? Math.round(hIn % 12) : ''}"></div></label>
+        <label class="f">Weight (lb)<input class="in" type="number" id="p-w" value="${m.weightKg ? Math.round(m.weightKg * 2.20462) : ''}"></label>`
+        : `<label class="f">Height (cm)<input class="in" type="number" id="p-h" value="${m.heightCm ? Math.round(m.heightCm) : ''}"></label>
+        <label class="f">Weight (kg)<input class="in" type="number" step="0.1" id="p-w" value="${m.weightKg ? Math.round(m.weightKg * 10) / 10 : ''}"></label>`}
+        <label class="f" style="grid-column:1/-1">Activity level (outside workouts + training)<select class="in" id="p-act">${[[1.2,'Sedentary — desk job, little exercise'],[1.375,'Light — training 1–3×/week'],[1.55,'Moderate — training 3–5×/week'],[1.725,'Very active — training 6–7×/week'],[1.9,'Athlete / physical job + training']].map(([v, n]) => `<option value="${v}" ${(m.activity || 1.55) == v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      </div>
+      <button class="btn pri mt12" data-act="profile-save">Save profile</button>
+      <hr class="sep">
+      <div class="row between"><label class="row" style="gap:8px;font-size:14px"><input type="checkbox" id="p-mute" ${state.settings.mute ? 'checked' : ''}> Mute workout beeps</label><button class="btn sm danger" data-act="reset-all">Reset app data</button></div>
+    </div>
+  </div>
+  <div class="card sec"><h3>Your data & privacy</h3><p class="sub">PulsePair has no account and no server: everything lives in this browser's local storage. Sync codes contain only workout summaries (and small proof thumbnails from the last 7 days), are signed with your room key, and are shared only when you choose to send them.</p>
+  <div class="row mt8"><button class="btn sm" data-act="export-data">Download backup (JSON)</button><label class="btn sm">Restore backup<input type="file" id="import-data" accept="application/json" class="hide"></label></div></div>`;
+};
+
+/* ---------- modals ---------- */
+function openModal(html, wide) {
+  const root = $('#modal-root');
+  root.innerHTML = `<div class="modal-bg" data-act="modal-bg"><div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div></div>`;
+  mountAll(root);
+}
+function closeModal() { $('#modal-root').innerHTML = ''; }
+function openExercise(id) {
+  const e = EX[id]; const a = active();
+  openModal(`
+    <div class="row between" style="flex-wrap:nowrap"><div><span class="chip" style="color:${CAT[e.cat]?.color}">${CAT[e.cat]?.name}</span><h2 class="mt8">${esc(e.name)}</h2><div class="tiny">${esc(e.muscles)}</div></div><button class="x" data-act="close">✕</button></div>
+    <div class="stage big mt12" id="ex-stage" data-anim="${id}"></div>
+    <div class="row mt12 between"><div class="seg"><button data-act="ex-role" data-role="guy" class="${a.role === 'guy' ? 'on' : ''}">Guy</button><button data-act="ex-role" data-role="girl" class="${a.role === 'girl' ? 'on' : ''}">Girl</button></div>
+    <div class="seg"><button data-act="ex-speed" data-speed="0.5">0.5×</button><button data-act="ex-speed" data-speed="1" class="on">1×</button></div></div>
+    <div class="grid g2 mt16"><div><h4>How to do it</h4><ol style="padding-left:18px;margin:8px 0;font-size:14px">${e.cues.map(c => `<li style="margin:5px 0">${esc(c)}</li>`).join('')}</ol></div>
+    <div><h4>Avoid</h4><ul class="clean mt8" style="font-size:14px">${e.mistakes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      <h4 class="mt12">Quick session</h4><p class="tiny">${e.cat === 'stretch' ? '2 × 30-sec holds' : e.cat === 'strength' ? '3 sets with 60-sec rests' : '3 × 40-sec intervals'}</p>
+      <button class="btn pri block" data-act="ex-quick" data-id="${id}">Try it now</button></div></div>`, true);
+}
+
+/* ---------- onboarding ---------- */
+function onboarding() {
+  openModal(`
+    <div class="center"><div class="logo" style="justify-content:center"><div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0D14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>PulsePair</div>
+    <h2 class="mt12">Train together. Keep the streak alive.</h2><p class="sub">Set up your profile — your partner sets up theirs on their phone.</p></div>
+    <div class="grid g2 mt12"><div class="stage" style="height:200px" data-anim="jacks" data-role="guy" data-skin="s2"></div><div class="stage" style="height:200px" data-anim="jacks" data-role="girl" data-skin="s1" data-offset="300"></div></div>
+    <label class="f mt16">Your name<input class="in" id="ob-name" maxlength="24" placeholder="e.g. Alex" autofocus></label>
+    <div class="f mt12">Choose your coach character<div class="seg" id="ob-role"><button class="on" data-act="ob-role" data-role="guy">Guy</button><button data-act="ob-role" data-role="girl">Girl</button></div></div>
+    <label class="f mt12">Units<select class="in" id="ob-units"><option value="metric">Metric (kg, cm, km)</option><option value="imperial" ${/US|LR|MM/.test(navigator.language.split('-')[1] || '') ? 'selected' : ''}>Imperial (lb, ft/in, mi)</option></select></label>
+    <button class="btn pri block lg mt16" data-act="ob-done">Let's go</button>
+    <p class="tiny center mt8">You can add body stats later for personalised calorie targets.</p>`);
+  $('.modal-bg').dataset.act = '';
+}
+
+/* =====================================================================
+   ACTIONS (event delegation)
+   ===================================================================== */
+const ui = () => (state.ui = state.ui || {});
+const A = {
+  tab: t => { if (RUN && state.tab === 'run' && t.dataset.tab !== 'run') toast('Run tracking continues in the background of this tab'); state.tab = t.dataset.tab; save(); closeModal(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+  close: () => closeModal(),
+  'modal-bg': (t, e) => { if (e.target === t) closeModal(); },
+  'ob-role': t => { $$('#ob-role button').forEach(b => b.classList.toggle('on', b === t)); },
+  'ob-done': () => {
+    const name = $('#ob-name').value.trim(); if (!name) { $('#ob-name').focus(); toast('Please enter your name'); return; }
+    const role = $('#ob-role .on').dataset.role; const id = rid(8);
+    state.members[id] = { id, name, role, skin: role === 'girl' ? 's1' : 's2', sex: role === 'girl' ? 'female' : 'male', units: $('#ob-units').value, activity: 1.55, local: true };
+    state.meId = state.activeId = id; save(); closeModal(); render(); toast('Welcome, ' + name + '!');
+  },
+  'manual-log': () => openModal(`<div class="row between"><h2>Log an activity</h2><button class="x" data-act="close">✕</button></div>
+    <p class="sub">For workouts done outside the app (gym class, sports, cycling…). Manual entries are marked <b>self-reported</b> for your partner to see.</p>
+    <div class="grid g2 mt12"><label class="f">Category<select class="in" id="ml-cat">${Object.entries(CAT).map(([k, v]) => `<option value="${k}">${v.name} (×${v.mult})</option>`).join('')}</select></label>
+    <label class="f">Minutes<input class="in" type="number" id="ml-min" min="1" max="300" value="30"></label>
+    <label class="f">Day<select class="in" id="ml-date"><option value="${dayKey()}">Today</option><option value="${addDays(dayKey(), -1)}">Yesterday</option></select></label>
+    <label class="f">What did you do?<input class="in" id="ml-title" maxlength="60" placeholder="e.g. Spin class"></label></div>
+    <div class="tiny mt8">Runs should be logged from the Running tab so they can be verified.</div>
+    <button class="btn pri block mt12" data-act="ml-save">Save</button>`),
+  'ml-save': () => {
+    const min = clamp(+$('#ml-min').value || 0, 1, 300), cat = $('#ml-cat').value;
+    addLog({ cat, minutes: min, title: $('#ml-title').value.trim() || CAT[cat].name, source:'manual', verified:false, date: $('#ml-date').value, ts: $('#ml-date').value === dayKey() ? Date.now() : parseDay($('#ml-date').value).getTime() + 18 * 3600e3 });
+    closeModal(); render(); toast('Logged ' + min + ' min');
+  },
+  /* room */
+  'room-create': async () => {
+    const code = genRoomCode();
+    state.room = { code, tag: await roomTag(code), name: $('#room-name').value.trim() || 'Our Room', createdDay: dayKey(), reveal: true };
+    save(); render(); toast('Room created — share the code with your partner');
+  },
+  'room-join': async () => {
+    const raw = $('#room-code').value;
+    if (!validCode(raw)) { toast('Codes are 12 characters: letters A–Z (no I/O) and digits 2–9'); return; }
+    const code = prettyCode(raw);
+    state.room = { code, tag: await roomTag(code), name: 'Our Room', createdDay: dayKey(), reveal: false };
+    save(); render(); toast('Joined! Now exchange sync codes with your partner.');
+  },
+  'room-reveal': () => { state.room.reveal = !state.room.reveal; save(); render(); },
+  'room-copy': () => copyText(state.room.code),
+  'room-share-code': () => navigator.share({ title:'PulsePair room', text:`Join my PulsePair room with this code: ${state.room.code}` }).catch(() => {}),
+  'room-leave': () => { if (!confirm('Leave this room? Your own workout history stays on this device; your partner\'s synced data is removed.')) return;
+    const remote = memberList().filter(m => m.remote).map(m => m.id);
+    state.logs = state.logs.filter(l => !remote.includes(l.memberId)); remote.forEach(id => delete state.members[id]);
+    state.room = null; save(); render(); },
+  'member-remove': t => { const id = t.dataset.id; const m = state.members[id]; if (!confirm(`Remove ${m.name} and their data from this device?`)) return;
+    state.logs = state.logs.filter(l => l.memberId !== id); delete state.members[id]; if (state.activeId === id) state.activeId = state.meId; save(); render(); },
+  'add-local-partner': () => openModal(`<div class="row between"><h2>Add partner on this device</h2><button class="x" data-act="close">✕</button></div>
+    <p class="sub">For couples sharing one phone or tablet. Switch who's logging with the selector at the top.</p>
+    <label class="f mt12">Partner's name<input class="in" id="lp-name" maxlength="24"></label>
+    <div class="f mt12">Coach character<div class="seg" id="ob-role"><button class="${me().role === 'girl' ? 'on' : ''}" data-act="ob-role" data-role="guy">Guy</button><button class="${me().role !== 'girl' ? 'on' : ''}" data-act="ob-role" data-role="girl">Girl</button></div></div>
+    <button class="btn pri block mt16" data-act="lp-save">Add partner</button>`),
+  'lp-save': () => { const name = $('#lp-name').value.trim(); if (!name) return toast('Enter a name'); const role = $('#ob-role .on').dataset.role; const id = rid(8);
+    state.members[id] = { id, name, role, skin: role === 'girl' ? 's1' : 's2', sex: role === 'girl' ? 'female' : 'male', units: me().units, activity: 1.55, local: true };
+    save(); closeModal(); render(); toast(name + ' added — switch with "Logging as" at the top'); },
+  'token-make': async t => {
+    t.disabled = true; t.textContent = 'Signing…';
+    try { const who = $('#share-who')?.value || state.meId; const tok = await makeToken(who);
+      const out = $('#token-out'); out.value = tok; out.classList.remove('hide'); $('#token-actions').classList.remove('hide'); out.select();
+      toast('Signed sync code ready'); }
+    catch (e) { toast('Could not sign: ' + e.message); }
+    t.disabled = false; t.textContent = 'Generate sync code';
+  },
+  'token-copy': () => copyText($('#token-out').value),
+  'token-share': () => navigator.share({ title:'PulsePair sync', text: $('#token-out').value }).catch(() => {}),
+  'token-import': async t => {
+    const raw = $('#token-in').value; if (!raw.trim()) return toast('Paste a sync code first');
+    t.disabled = true; t.textContent = 'Verifying…';
+    try { const m = await importToken(raw); toast(`✓ Verified & imported ${m.name}'s progress`); render(); }
+    catch (e) { toast(e.message, 4200); t.disabled = false; t.textContent = 'Verify & import'; }
+  },
+  /* strength */
+  'pick-goal': t => { ui().goal = t.dataset.id; ui().dietMode = null; render(); },
+  'pick-weeks': t => { ui().weeks = +t.dataset.w; render(); },
+  'save-plan': () => { const g = ui().goal || state.plans[active().id]?.goal || 'biceps', w = ui().weeks || state.plans[active().id]?.weeks || 8;
+    state.plans[active().id] = { goal: g, weeks: w, start: dayKey(), nextSession: 'A' }; save(); render(); toast('Plan started — week 1 begins today'); },
+  'start-strength': t => {
+    const g = GOALS.find(x => x.id === t.dataset.goal), k = t.dataset.sess, weeks = +t.dataset.weeks;
+    const plan = state.plans[active().id]; const activePlan = plan && plan.goal === g.id && plan.weeks === weeks;
+    const ph = phasesFor(weeks); const wk = activePlan ? clamp(currentWeek(plan), 1, weeks) : 1; const cur = ph.find(p => wk >= p.from && wk <= p.to) || ph[0];
+    const list = g[k].map(e => adjustForPhase(e, cur));
+    if (activePlan) { plan.nextSession = k === 'A' ? 'B' : 'A'; save(); }
+    startSession({ title: `${g.name} — Session ${k}`, cat:'strength', steps: stepsFromExercises(list) });
+  },
+  'diet-mode': t => { ui().dietMode = t.dataset.mode; render(); },
+  'diet-style': t => { ui().dietStyle = t.dataset.style; active().dietStyle = t.dataset.style; save(); render(); },
+  'goto-diet': () => { state.tab = 'strength'; ui().goal = 'lean'; ui().dietMode = 'cut'; render(); setTimeout(() => $$('.card').find(c => c.textContent.includes('Your diet plan'))?.scrollIntoView({ behavior:'smooth' }), 50); },
+  /* exercise modal */
+  'ex-open': (t, e) => { e.stopPropagation(); openExercise(t.dataset.id); },
+  'ex-role': t => { const st = $('#ex-stage'); $$('[data-act="ex-role"]').forEach(b => b.classList.toggle('on', b === t)); st._anim.role = t.dataset.role; st._anim.skin = t.dataset.role === 'girl' ? (active().role === 'girl' ? active().skin : 's1') : (active().role === 'guy' ? active().skin : 's2'); },
+  'ex-speed': t => { const st = $('#ex-stage'); $$('[data-act="ex-speed"]').forEach(b => b.classList.toggle('on', b === t)); const a = st._anim; const now = performance.now(); const prog = (now - a.t0) * a.speed; a.speed = +t.dataset.speed; a.t0 = now - prog / a.speed; },
+  'ex-quick': t => { const e = EX[t.dataset.id]; let steps;
+    if (e.cat === 'stretch') steps = [{ kind:'time', ex:e.id, secs:30, label:'Hold 1 of 2' }, { kind:'rest', secs:8, label:'Switch / relax' }, { kind:'time', ex:e.id, secs:30, label:'Hold 2 of 2' }];
+    else if (e.cat === 'strength') steps = stepsFromExercises([{ anim:e.id, name:e.name, sets:3, reps:'10–12', rest:60 }], { warmup:false });
+    else steps = stepsCircuit([e.id], 40, 20, 3, 20);
+    startSession({ title: e.name, cat: e.cat === 'other' ? 'strength' : e.cat, steps }); },
+  /* stretch / abs / circuits */
+  'start-stretch': t => { const r = STRETCH_ROUTINES.find(x => x.id === t.dataset.id); const steps = [];
+    r.steps.forEach((s, i) => { steps.push({ kind:'time', ex:s[0], secs:s[1], label: s[2] || 'Breathe slowly and relax into it' }); if (i < r.steps.length - 1) steps.push({ kind:'rest', secs:6, label:'Transition' }); });
+    startSession({ title: r.name, cat:'stretch', steps }); },
+  'start-abs': t => { const p = ABS_PROGRAMS.find(x => x.id === t.dataset.id); startSession({ title: p.name, cat:'abs', steps: stepsCircuit(p.moves, p.work, p.rest, p.rounds, 40) }); },
+  'start-circuit': t => { const c = CIRCUITS.find(x => x.id === t.dataset.id); let steps;
+    if (c.blockMoves) { steps = [{ kind:'rest', secs:10, label:'Get ready' }]; c.blockMoves.forEach((pair, bi) => { for (let r = 0; r < 8; r++) { steps.push({ kind:'time', ex: pair[r % 2], secs:20, label:`Block ${bi + 1} · interval ${r + 1}/8` }); if (r < 7) steps.push({ kind:'rest', secs:10 }); } if (bi < c.blockMoves.length - 1) steps.push({ kind:'rest', secs:60, label:'Block break' }); }); }
+    else steps = stepsCircuit(c.moves, c.work, c.rest, c.rounds, c.roundRest);
+    startSession({ title: c.name, cat:'metabolic', steps }); },
+  'start-custom': () => { const moves = $$('.cc-move:checked').map(x => x.value); if (!moves.length) return toast('Pick at least one move');
+    const c = { moves, work: clamp(+$('#cc-work').value || 40, 10, 180), rest: clamp(+$('#cc-rest').value || 0, 0, 180), rounds: clamp(+$('#cc-rounds').value || 3, 1, 10), rr: clamp(+$('#cc-rr').value || 0, 0, 300) };
+    ui().custom = c; save(); startSession({ title:'Custom Circuit', cat:'metabolic', steps: stepsCircuit(c.moves, c.work, c.rest, c.rounds, c.rr) }); },
+  /* player */
+  'pl-next': () => { beep(880, .08); plGo(1); },
+  'pl-prev': () => plGo(-1),
+  'pl-pause': () => { PL.paused = !PL.paused; $('#pl-pausebtn').textContent = PL.paused ? 'Resume' : 'Pause'; },
+  'pl-quit': () => { if (PL.elapsed < 60 || confirm('End this workout now? Time so far will be logged.')) plFinish(false); },
+  /* run */
+  'run-mode': t => { ui().runMode = t.dataset.mode; render(); },
+  'gps-start': () => gpsStart(),
+  'gps-pause': () => { RUN.paused = !RUN.paused; RUN.lastPt = null; render(); },
+  'gps-cancel': () => { if (!confirm('Discard this run?')) return; gpsStop(); RUN = null; render(); },
+  'gps-finish': () => gpsFinish(),
+  'proof-submit': () => proofSubmit(),
+  'run-confirm': t => { state.confirms.push({ id: t.dataset.id, by: active().id, ts: Date.now() }); save(); render(); toast('Confirmed — it will show in your next sync code'); },
+  /* profile */
+  'set-role': t => { const m = active(); m.role = t.dataset.role; if (!m.sexSet) m.sex = m.role === 'girl' ? 'female' : 'male'; save(); render(); },
+  'set-skin': t => { active().skin = t.dataset.skin; save(); render(); },
+  'profile-save': () => {
+    const m = active(); const imp = $('#p-units').value === 'imperial';
+    m.name = $('#p-name').value.trim() || m.name; m.age = clamp(+$('#p-age').value || 0, 0, 100) || null; m.sex = $('#p-sex').value; m.sexSet = true; m.activity = +$('#p-act').value;
+    const wasImp = imperial();
+    if (wasImp) { const ft = +$('#p-ft').value || 0, inch = +$('#p-in').value || 0; if (ft || inch) m.heightCm = (ft * 12 + inch) * 2.54; const lb = +$('#p-w').value; if (lb) m.weightKg = lb / 2.20462; }
+    else { const h = +$('#p-h').value; if (h) m.heightCm = h; const w = +$('#p-w').value; if (w) m.weightKg = w; }
+    if (m.id === state.meId || m.local) m.units = imp ? 'imperial' : 'metric';
+    if (m.id !== state.meId) me().units = m.units;
+    save(); render(); toast('Profile saved');
+  },
+  'reset-all': () => { if (!confirm('Delete ALL PulsePair data on this device? This cannot be undone.')) return; localStorage.removeItem(STORE); state = blank(); render(); onboarding(); },
+  'export-data': () => { const blob = new Blob([JSON.stringify(state, null, 1)], { type:'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `pulsepair-backup-${dayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t || !t.dataset.act) return;
+  const fn = A[t.dataset.act]; if (fn) fn(t, e);
+});
+document.addEventListener('change', async e => {
+  if (e.target.id === 'who-sel') { state.activeId = e.target.value; save(); render(); toast('Now logging as ' + active().name); }
+  if (e.target.id === 'p-mute') { state.settings.mute = e.target.checked; save(); }
+  if (e.target.id === 'p-units') { /* re-render inputs in new units after save */ }
+  if (e.target.id === 'gpx-file') gpxHandle(e.target.files[0]);
+  if (e.target.id === 'import-data') { const f = e.target.files[0]; if (!f) return; try { const s = JSON.parse(await f.text()); if (s.v !== 1 || !s.members) throw 0; if (!confirm('Replace all data on this device with this backup?')) return; state = Object.assign(blank(), s); save(); render(); toast('Backup restored'); } catch { toast('That file is not a valid PulsePair backup'); } }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#modal-root').innerHTML && !$('#ob-name')) closeModal();
+  if (PL && e.key === ' ') { e.preventDefault(); A['pl-pause'](); }
+  if (PL && e.key === 'ArrowRight') A['pl-next']();
+});
+
+/* ---------- GPS tracking ---------- */
+function gpsStart() {
+  if (!('geolocation' in navigator)) return toast('This browser has no GPS access. Use the GPX upload instead.');
+  const iv = $('#gps-int').value;
+  RUN = { pts: [], dist: 0, elapsed: 0, paused: false, lastPt: null, rejected: 0, startTs: Date.now(), lastTick: performance.now(), status: 'Waiting for GPS fix…', interval: iv ? iv.split(',').map(Number) : null, cue: '' };
+  audio(); beep(880, .15);
+  if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(w => RUN && (RUN.wl = w)).catch(() => {});
+  RUN.watch = navigator.geolocation.watchPosition(gpsPoint, err => { RUN && (RUN.status = 'GPS error: ' + err.message + (err.code === 1 ? ' — allow location access in your browser settings.' : '')); gpsUI(); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+  RUN.timer = setInterval(() => { if (!RUN) return; const now = performance.now(); if (!RUN.paused) RUN.elapsed += (now - RUN.lastTick) / 1000; RUN.lastTick = now; gpsInterval(); gpsUI(); }, 500);
+  render();
+}
+function gpsPoint(pos) {
+  if (!RUN || RUN.paused) return;
+  const p = { lat: pos.coords.latitude, lon: pos.coords.longitude, t: pos.timestamp || Date.now(), acc: pos.coords.accuracy };
+  RUN.acc = p.acc;
+  if (p.acc > 35) { RUN.rejected++; RUN.status = `Weak GPS signal (±${Math.round(p.acc)} m) — move to open sky`; return; }
+  const last = RUN.lastPt;
+  if (last) {
+    const d = haversine(last, p), dt = (p.t - last.t) / 1000;
+    if (dt <= 0) return;
+    if (d / dt > 8.5) { RUN.rejected++; RUN.status = 'Ignored a GPS jump'; return; }
+    if (d < Math.max(3, p.acc * 0.3)) return; // jitter while standing
+    RUN.dist += d;
+  }
+  RUN.pts.push(p); RUN.lastPt = p; RUN.status = `Tracking · ${RUN.pts.length} points`;
+}
+function gpsInterval() {
+  if (!RUN.interval || RUN.paused) return;
+  const [on, off] = RUN.interval, cyc = on + off, t = RUN.elapsed % cyc, phase = t < on ? 'RUN' : 'WALK / EASY';
+  const left = Math.ceil((t < on ? on : cyc) - t);
+  if (RUN.phase !== phase) { RUN.phase = phase; beep(phase === 'RUN' ? 990 : 520, .35); buzz([150, 80, 150]); }
+  RUN.cue = `<b>${phase}</b> — ${fmtTime(left)} left in this interval`;
+}
+function gpsUI() {
+  if (!RUN || state.tab !== 'run') return;
+  const km = RUN.dist / 1000;
+  const set = (id, v) => { const el = $('#' + id); if (el) el.innerHTML = v; };
+  set('gps-dist', fmtDist(km)); set('gps-time', fmtTime(RUN.elapsed)); set('gps-pace', km > 0.05 ? fmtPace(RUN.elapsed / km) : '–');
+  set('gps-acc', RUN.acc ? '±' + Math.round(RUN.acc) + ' m' : '–'); set('gps-status', RUN.status);
+  const cue = $('#gps-cue'); if (cue) { cue.innerHTML = RUN.cue; cue.classList.toggle('hide', !RUN.cue); }
+  const svgHost = $('.route'); if (svgHost && RUN.pts.length % 3 === 0) svgHost.outerHTML = routeSVG(RUN.pts);
+}
+function gpsStop() { if (!RUN) return; navigator.geolocation.clearWatch(RUN.watch); clearInterval(RUN.timer); try { RUN.wl && RUN.wl.release(); } catch {} }
+function gpsFinish() {
+  gpsStop();
+  const res = judgeTrack(RUN.pts, 'Live GPS');
+  // use the timer (excludes pauses) for duration when the user paused
+  res.dur = Math.min(res.dur || RUN.elapsed, RUN.elapsed) || RUN.elapsed; res.km = RUN.dist / 1000; res.pace = res.km ? res.dur / res.km : Infinity;
+  showRunResult(res, 'run-gps');
+  RUN = null;
+}
+async function gpxHandle(file) {
+  const box = $('#gpx-result'); if (!file) return;
+  try {
+    const buf = await file.arrayBuffer(); const hash = await sha256Hex(buf);
+    if (state.runHashes.includes(hash)) throw new Error('This exact file was already used for a run.');
+    const pts = parseTrackFile(new TextDecoder().decode(buf));
+    const res = judgeTrack(pts, 'GPS file');
+    const runDay = dayKey(new Date(pts[0].t)), age = daysBetween(runDay, dayKey());
+    res.checks.push({ ok: age >= 0 && age <= 2, txt: `Run date ${fmtDate(runDay)} — within the 48-hour logging window` });
+    res.ok = res.checks.every(c => c.ok);
+    res.date = runDay; res.ts = pts[0].t; res.hash = hash;
+    showRunResult(res, 'run-gpx', box);
+  } catch (e) { box.innerHTML = `<div class="note warn">${esc(e.message)}</div>`; }
+}
+async function proofSubmit() {
+  const box = $('#pf-result'); const file = $('#pf-img').files[0];
+  const distIn = parseFloat($('#pf-dist').value); const km = imperial() ? distIn * KM_MI : distIn;
+  const durParts = ($('#pf-dur').value || '').trim().split(':').map(Number);
+  let dur = NaN; if (durParts.every(n => isFinite(n))) dur = durParts.length === 3 ? durParts[0] * 3600 + durParts[1] * 60 + durParts[2] : durParts.length === 2 ? durParts[0] * 60 + durParts[1] : durParts[0] * 60;
+  const date = $('#pf-date').value;
+  if (!file) return box.innerHTML = '<div class="note warn">Please add a screenshot or photo as proof.</div>';
+  if (!(km > 0) || !(dur > 0)) return box.innerHTML = '<div class="note warn">Enter the distance and duration shown in your proof.</div>';
+  box.innerHTML = '<div class="sub">Checking…</div>';
+  const checks = [];
+  checks.push({ ok: /^image\//.test(file.type) && file.size < 20e6, txt: `Image file (${(file.size / 1e6).toFixed(1)} MB)` });
+  const buf = await file.arrayBuffer(); const hash = await sha256Hex(buf);
+  checks.push({ ok: !state.runHashes.includes(hash), txt: 'Image has not been used before (fingerprint check)' });
+  const exif = exifDate(buf); const when = exif || new Date(file.lastModified);
+  const hrs = (Date.now() - when.getTime()) / 3600e3;
+  checks.push({ ok: hrs >= -1 && hrs <= 50, txt: `${exif ? 'Photo taken' : 'File created'} ${when.toLocaleString()} — within 48 h` });
+  const pace = dur / km;
+  checks.push({ ok: km >= 0.4 && km <= 60, txt: `Distance ${fmtDist(km)} in a plausible range` });
+  checks.push({ ok: pace >= PACE_MIN && pace <= PACE_MAX_WALK, txt: `Pace ${fmtPace(pace)} is realistic for a runner` });
+  const ok = checks.every(c => c.ok);
+  const res = { ok, km, dur, pace, walk: pace > PACE_MAX_RUN, checks, label: 'Proof', date, ts: date === dayKey() ? Date.now() : parseDay(date).getTime() + 18 * 3600e3, hash, thumb: ok ? await makeThumb(file) : null, where: $('#pf-where').value };
+  showRunResult(res, 'run-proof', box);
+}
+function showRunResult(res, source, box) {
+  const html = `<div class="card ${res.ok ? 'hl' : ''}" style="background:var(--s2)">
+    <div class="row between"><h3>${res.ok ? '✅ Run verified' : '❌ Run could not be verified'}</h3><span class="chip ${res.ok ? 'ok' : 'bad'}">${res.label}</span></div>
+    <div class="grid g3 mt12"><div class="stat"><div class="k">Distance</div><div class="v">${fmtDist(res.km || 0)}</div></div><div class="stat"><div class="k">Time</div><div class="v">${fmtTime(res.dur || 0)}</div></div><div class="stat"><div class="k">Pace</div><div class="v" style="font-size:20px">${fmtPace(res.pace)}</div></div></div>
+    ${res.pts ? '<div class="mt12">' + routeSVG(res.pts) + '</div>' : ''}
+    <ul class="check-list mt12">${res.checks.map(c => `<li><span>${c.ok ? '✅' : '⚠️'}</span><span>${esc(c.txt)}</span></li>`).join('')}</ul>
+    ${res.ok && res.walk ? '<div class="note mt12">Pace is in walking range, so this counts as a brisk walk (×1 effort instead of ×1.5).</div>' : ''}
+    ${res.ok ? '<button class="btn pri block mt12" id="run-log-btn">Log run to streak</button>' : '<div class="sub mt12">Fix the issues above and try again. Tip: the Live GPS tracker or a GPX export are the most reliable ways to verify.</div>'}</div>`;
+  if (box) box.innerHTML = html; else { openModal(html + '<button class="btn ghost block mt8" data-act="close">Close</button>'); }
+  const btn = $('#run-log-btn');
+  if (btn) btn.onclick = () => {
+    if (res.hash) state.runHashes.push(res.hash);
+    addLog({ cat:'run', title: `${res.walk ? 'Brisk walk' : 'Run'} · ${fmtDist(res.km)}${res.where && res.where !== 'Outdoors' ? ' (' + res.where.toLowerCase() + ')' : ''}`, minutes: res.dur / 60, source, verified: true, date: res.date || dayKey(), ts: res.ts || Date.now(),
+      extra: Object.assign({ run: { km: +res.km.toFixed(3), dur: Math.round(res.dur) } }, res.walk ? { mult: 1 } : {}, res.thumb ? { thumb: res.thumb } : {}) });
+    closeModal(); render(); toast('Run logged — nice work!');
+  };
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+window.addEventListener('visibilitychange', () => { if (!document.hidden && !rafOn && ANIMS.size) { rafOn = true; requestAnimationFrame(tick); } });
+render();
+if (!me()) onboarding();
+// date rollover: re-render at midnight so "today" stays correct
+setInterval(() => { if (render._day !== dayKey()) { render._day = dayKey(); if (!PL && !$('#modal-root').innerHTML) render(); } }, 60000); render._day = dayKey();
+</script>
+</body>
+</html>

@@ -59,8 +59,11 @@ lots still need internet. Some browsers block location for files opened straight
 
 ### Put it on your phone with GitHub Pages
 
-1. Repo **Settings → Pages → Deploy from a branch**. Pick the branch and `/ (root)`.
-2. The app is then at `https://<your-username>.github.io/savings-/parkkaki/`.
+1. Open the repo's [Pages settings](https://github.com/isaacccccc77-creator/savings-/settings/pages).
+   Under **Source** choose **Deploy from a branch**, then pick the branch that holds ParkKaki
+   (`claude/amazing-hawking-3c3lge`; this repo has no `main` branch) and folder `/ (root)`. Click **Save**.
+2. After a minute or two (progress shows under the repo's **Actions** tab) the app is at
+   `https://isaacccccc77-creator.github.io/savings-/parkkaki/` and Miles Apart at `https://isaacccccc77-creator.github.io/savings-/`.
 3. On the phone: **Safari → Share → Add to Home Screen**, or **Chrome → ⋮ → Install app**.
 
 > Streamlit or other iframe hosts usually block location access, so use GitHub Pages (or any

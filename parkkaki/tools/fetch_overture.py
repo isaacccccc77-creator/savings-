@@ -46,6 +46,10 @@ grab('places', 'place',
      (pc.field('bbox', 'xmin') > 103.55) & (pc.field('bbox', 'xmax') < 104.1) &
      (pc.field('bbox', 'ymin') > 1.15) & (pc.field('bbox', 'ymax') < 1.48) & (pc.field('confidence') >= 0.4),
      ['id', 'geometry', 'names', 'basic_category', 'confidence', 'addresses'], 'sg_places.parquet')  # to place LTA-listed car parks
+grab('base', 'infrastructure',
+     (pc.field('bbox', 'xmin') > 103.55) & (pc.field('bbox', 'xmax') < 104.1) &
+     (pc.field('bbox', 'ymin') > 1.15) & (pc.field('bbox', 'ymax') < 1.48) & (pc.field('subtype') == 'transit'),
+     ['id', 'geometry', 'names', 'subtype', 'class', 'source_tags'], 'sg_transit.parquet')  # MRT/LRT stations for the compare page
 grab('divisions', 'division_area',
      pc.field('subtype').isin(['country', 'region']) & pc.field('country').isin(['SG', 'MY']),
      ['id', 'geometry', 'country', 'subtype', 'class', 'names', 'region'], 'divisions.parquet')

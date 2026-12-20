@@ -86,5 +86,7 @@ requirements.txt      Python deps for Streamlit Cloud
 ## Also in this repo: 🅿️ ParkKaki
 
 [`parkkaki/`](parkkaki/) is a separate app: a map of about 16,000 car parks across Singapore and Malaysia,
-with your location, live HDB lots, rates and a parking cost estimator. See [parkkaki/README.md](parkkaki/README.md).
+with your location, live HDB lots, rates and a parking cost estimator. `parkkaki/dist/parkkaki-compare.html`
+is a one-file, offline page: type where you're going and it ranks nearby car parks by cost and walk.
+See [parkkaki/README.md](parkkaki/README.md).
 On GitHub Pages it's at `https://<your-username>.github.io/savings-/parkkaki/`.

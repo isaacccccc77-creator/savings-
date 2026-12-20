@@ -11,6 +11,8 @@
     set(k, v) { try { localStorage.setItem('pk_' + k, JSON.stringify(v)); } catch { /* storage full or blocked */ } },
     del(k) { try { localStorage.removeItem('pk_' + k); } catch { /* ignore */ } },
   };
+  // In-app HTML viewers run pages in a sandbox where changing the URL throws, so never let it break the UI
+  const setHash = h => { try { history.replaceState(null, '', h); } catch { /* sandboxed viewer */ } };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   if (!D) {
@@ -377,7 +379,7 @@
     const el = $('#detail');
     el.classList.remove('hidden');
     $('.detail-scroll', el).scrollTop = 0;
-    history.replaceState(null, '', '#cp=' + encodeURIComponent(cp.id));
+    setHash('#cp=' + encodeURIComponent(cp.id));
     if (opts.fly) {
       const m = markerFor(cp);
       if (cluster.hasLayer(m)) cluster.zoomToShowLayer(m, () => {});
@@ -389,7 +391,7 @@
     $('#detail').classList.add('hidden');
     const prev = S.sel; S.sel = null;
     if (prev) refreshIcon(prev);
-    history.replaceState(null, '', location.pathname + location.search);
+    setHash(location.pathname + location.search);
   }
 
   function renderDetail(cp) {
@@ -651,7 +653,7 @@
       if (S.sel && S.sel.src === 'hdb') renderDetail(S.sel);
     } catch (err) {
       S.liveAt = S.liveAt || 0;
-      console.warn('Live lots unavailable', err);
+      console.info('Live lots unavailable here (no internet access?)', err && err.message);
     }
   }
 

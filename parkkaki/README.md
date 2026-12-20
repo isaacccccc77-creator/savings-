@@ -5,6 +5,13 @@ location, shows what each car park charges and estimates what you'll pay before 
 It's plain HTML/CSS/JS with no sign-up and no server. Your saved car parks and parking timer
 stay on your device.
 
+There are two pages:
+
+- **The map** (`index.html`, or `dist/parkkaki.html` as one file): every car park on a live map.
+- **The comparer** (`dist/parkkaki-compare.html`, one file, works offline): type where you're going
+  and it ranks the car parks around it by what your stay will cost and how far you'll walk.
+  [More below](#compare-car-parks-near-where-youre-going).
+
 ## What it does
 
 | | |
@@ -44,6 +51,54 @@ that duplicate a car park with better data.
   rate for the state as a guide.
 - Grace periods (except HDB's), promotions, validation and app discounts aren't included in estimates.
 
+## Compare car parks near where you're going
+
+`dist/parkkaki-compare.html` is one self-contained file (about 2.1 MB). No map tiles and no
+internet are needed, so it opens anywhere, including the Claude app's file viewer, an email
+attachment or a phone's Files app.
+
+1. **Type where you're going**: a mall, MRT station, camp, school, hospital, street or building.
+   Suggestions come from about 35,000 Singapore places and every car park name, and work offline.
+   Short forms work too: `mbs`, `ion`, `ttsh`, `sgh`, `nus`, `ntu`, `t3`, `rws` and others.
+   **📍 Use my location** works where the browser allows it.
+2. **Set your trip**: arrival time (defaults to now), how long you'll stay (30 min to 12 h),
+   and **Public holiday** if it is one.
+3. **Pick what matters**: **💰 Cheapest**, **⚖️ Best** (cost plus walking time) or **🚶 Closest**,
+   and how far you're willing to walk (300 m to 2 km).
+
+What you get:
+
+- **Best pick** with its price, the walk, and how much it saves over the car park nearest your destination.
+- A **radar** of the car parks around you, numbered in ranked order.
+- **Ranked cards**: the rate in force when you arrive, the total for your stay, the difference from the
+  cheapest, warnings (older rate, some hours not listed, customers only, approximate pin) and buttons
+  for Google Maps, Waze and Apple Maps. Tap a card for its full rate table and sources.
+- **Cost by length of stay** for the top six, from 1 h to 8 h, so you can see where a cheaper
+  first hour stops being cheaper.
+- Car parks that don't take visitors for your whole stay, and nearby car parks with no published
+  price, are listed separately instead of being ranked.
+- With internet, HDB cards also show free lots from data.gov.sg. Without internet that's skipped quietly.
+
+**How "Best" ranks.** Each car park scores `cost + walking minutes × 2 (there and back) × S$0.15`.
+So 5 more minutes of walking each way has to save at least S$1.50 to win. **Cheapest** uses
+S$0.01 per minute, which only breaks ties. **Closest** sorts by distance. Walking time is the straight
+line × 1.25 at 75 m a minute, so it's a guide, not a route. A price that leaves some hours unknown
+(shown as `S$2.20+`) always ranks after complete prices and is never the best pick.
+
+**Coverage.** 4,477 Singapore car parks, 2,603 of them with prices:
+
+- every HDB car park, with today's HDB rules;
+- 125 JTC car parks;
+- 286 buildings, malls, hotels and attractions from LTA's list;
+- about 1,800 OpenStreetMap car parks and street parking spots without prices.
+
+LTA's rate text is read by `tools/lta_parse.py`. It turns 193 of those 286 car parks into prices
+the page can add up. The rest are still shown, with their rate text, but aren't ranked.
+Malaysia is covered for the 23 hand-checked Malaysian malls only, because there's no offline place search there yet.
+
+⚠️ LTA's list is years old (some prices still include 7% GST, like $1.07), and every LTA price says
+**older LTA rate**. Check the sign before you drive in.
+
 ## Using it
 
 Open `index.html` through any web server, or put it on GitHub Pages (below). Location only works
@@ -77,12 +132,14 @@ which git ignores.
 ```bash
 pip install pyarrow shapely pyproj pdfplumber
 cd parkkaki/tools
-python3 fetch_overture.py 2026-12-16.0          # OSM car parks, places, SG/MY outlines, SG addresses
+python3 fetch_overture.py 2026-12-16.0          # OSM car parks, places, stations, SG/MY outlines, SG addresses
 python3 fetch_sg_gov.py                         # HDB car park list + LTA rates (data.gov.sg)
 python3 parse_jtc.py jtc_carpark-details_jan-2025.pdf .cache/sg_addresses.parquet .cache/jtc.json
 python3 geocode_lta.py                          # puts LTA-listed car parks on the map
 python3 build_data.py                           # writes ../data/carparks.js
+python3 build_compare.py                        # writes ../dist/parkkaki-compare.html
 cd .. && python3 build-single.py                # refreshes dist/parkkaki.html
+node compare/engine.test.js                     # checks the price engine against hand-worked stays
 ```
 
 | File | What it's for |
@@ -90,6 +147,9 @@ cd .. && python3 build-single.py                # refreshes dist/parkkaki.html
 | `tools/curated.json` | Hand-checked mall and airport rates, with sources and the date checked, plus the per-state guides to council rates. Edit this to add or fix a mall. Optional `profile` drives the estimator. |
 | `tools/jtc_geocode_hints.json` | Where to pin JTC car parks whose PDF address doesn't match a map address. |
 | `tools/lta_geocode_overrides.json` | Hand-set pins for LTA-listed car parks. `null` keeps a closed or ambiguous one off the map. |
+| `tools/lta_parse.py` | Reads LTA's free-text rates ("7am-5pm: $2.20 for 1st hr; $1.10 for sub. ½ hr") into rate profiles. `python3 lta_parse.py` prints how many it can read. Anything ambiguous is left unparsed rather than guessed. |
+| `tools/build_compare.py` | Builds the comparer: car parks, rate profiles, the place list and stations, packed into `compare/template.html` with `compare/engine.js`. |
+| `compare/engine.js` | Works out what a stay costs from a rate profile. `compare/engine.test.js` checks it. |
 
 ### Rate profiles (for the estimator)
 
@@ -97,7 +157,8 @@ Profiles live in `PK_DATA.profiles`. Days use `1`=Mon … `7`=Sun and `8`=public
 
 - `sched`: time segments `{f, t}` in minutes from midnight (a segment can wrap past midnight).
   Each segment's `k` is `r` (rate `p` per `u` minutes, `m:1` = charged by the minute), `e` (per entry),
-  `f` (free) or `x` (no short-term parking). `c` is a cap, shared across segments with the same `cg`.
+  `f` (free) or `x` (no short-term parking). The comparer also uses `t` (tiered `steps`, as in `tier`
+  below, e.g. "first hour $2.20, then $1.10 per 30 min"). `c` is a cap, shared across segments with the same `cg`.
   Optional `cycle: {s, c}` caps each 24 h from minute `s`, and optional `grace` makes short stays free.
 - `tier`: steps `{n, m, p}` meaning "`n` blocks of `m` minutes at `p` each", with an optional daily `cap`.
 
@@ -105,6 +166,7 @@ Profiles live in `PK_DATA.profiles`. Days use `1`=Mon … `7`=Sun and `8`=public
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), via
 [Overture Maps](https://overturemaps.org). Tiles © [CARTO](https://carto.com/attributions).
+Stations and places for the comparer's search are from Overture Maps (OSM and Overture places).
 HDB and LTA data from [data.gov.sg](https://data.gov.sg) under the
 [Singapore Open Data Licence](https://data.gov.sg/open-data-licence). JTC rates from JTC's published
 car park details. [Leaflet](https://leafletjs.com) and

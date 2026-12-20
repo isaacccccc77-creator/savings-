@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0c14" />
+<title>ParkKaki: compare car parks</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232ef2c3'/%3E%3Cstop offset='1' stop-color='%237b61ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M22 50V14h13a11 11 0 0 1 0 22h-6v14z M29 21v8h6a4 4 0 0 0 0-8z' fill='%230a0c14'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --bg: #0a0c14; --card: rgba(255,255,255,.045); --card2: rgba(255,255,255,.07); --line: rgba(255,255,255,.09);
+  --text: #eef1ff; --muted: #9aa3c0; --brand1: #2ef2c3; --brand2: #7b61ff;
+  --brand: linear-gradient(135deg, var(--brand1), var(--brand2));
+  --hdb: #2ef2c3; --jtc: #ff9f43; --mall: #ff5fa2; --bldg: #c38bff; --osm: #5aa9ff; --street: #ffd166;
+  --free: #3ddc84; --warn: #ffb547; --bad: #ff5d6c; --radius: 18px; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #eef1f7; --card: rgba(255,255,255,.85); --card2: #fff; --line: rgba(10,20,50,.1);
+    --text: #121527; --muted: #5c6584; --hdb: #00b894; --street: #d39e00; --free: #11a85a; --warn: #c77800; color-scheme: light; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent; }
+body::before { content: ""; position: fixed; inset: -30% -10% auto; height: 70vh; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side at 25% 40%, rgba(46,242,195,.16), transparent), radial-gradient(closest-side at 75% 30%, rgba(123,97,255,.2), transparent); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--brand1); }
+.wrap { max-width: 640px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom)); }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+header { display: flex; align-items: center; gap: 12px; margin: 6px 2px 14px; }
+.logo { width: 42px; height: 42px; border-radius: 13px; background: var(--brand); display: grid; place-items: center;
+  color: #0a0c14; font-weight: 900; font-size: 24px; box-shadow: 0 6px 24px rgba(46,242,195,.25); flex: none; }
+header h1 { margin: 0; font-size: 21px; letter-spacing: -.02em; }
+header p { margin: 1px 0 0; color: var(--muted); font-size: 13px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; margin: 0 0 7px; }
+
+/* search */
+.search { position: relative; }
+.sbox { display: flex; align-items: center; gap: 8px; background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 0 6px 0 12px; }
+.sbox:focus-within { border-color: var(--brand1); box-shadow: 0 0 0 3px rgba(46,242,195,.15); }
+.sbox input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 13px 0; font-size: 16px; }
+.icon-btn { border: 0; background: transparent; padding: 8px; border-radius: 10px; color: var(--muted); line-height: 0; }
+.icon-btn:hover { background: var(--card2); color: var(--text); }
+.sugg { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.45); max-height: 60vh; overflow-y: auto; }
+.sugg button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.sugg button:last-child { border-bottom: 0; }
+.sugg button:hover, .sugg button.on { background: var(--card2); }
+.sugg .em { width: 30px; height: 30px; border-radius: 9px; background: var(--card2); display: grid; place-items: center; flex: none; font-size: 16px; }
+.sugg .nm { font-weight: 650; }
+.sugg .hint { font-size: 12.5px; color: var(--muted); }
+.sugg .empty { padding: 14px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.chip { border: 1px solid var(--line); background: var(--card2); border-radius: 999px; padding: 7px 12px; font-size: 13.5px; white-space: nowrap; }
+.chip:hover { border-color: var(--brand1); }
+.chip.on { background: var(--brand); color: #0a0c14; border-color: transparent; font-weight: 700; }
+.linkbtn { border: 0; background: none; color: var(--brand1); padding: 6px 0; font-weight: 600; font-size: 14px; }
+
+/* trip settings */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .grid2 { grid-template-columns: 1fr; } }
+input[type="datetime-local"] { width: 100%; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; min-height: 44px; }
+.seg { display: flex; background: var(--card2); border: 1px solid var(--line); border-radius: 13px; padding: 3px; gap: 3px; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 9px 6px; border-radius: 10px; font-weight: 650; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.seg button.on { background: var(--brand); color: #0a0c14; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; user-select: none; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--brand1); }
+.hr { height: 1px; background: var(--line); margin: 13px 0; border: 0; }
+
+/* results */
+#dest h2 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
+#dest .sub { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.best { position: relative; overflow: hidden; border: 1px solid transparent; background:
+  linear-gradient(var(--bg), var(--bg)) padding-box, var(--brand) border-box; }
+.best .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--brand); color: #0a0c14; padding: 3px 8px; border-radius: 7px; }
+.best h3 { margin: 8px 0 2px; font-size: 18px; }
+.best .big { font-size: 34px; font-weight: 850; letter-spacing: -.03em; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.best .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.fact b { display: block; font-size: 15px; }
+.fact span { font-size: 11.5px; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.warnline { color: var(--warn); }
+
+.radar { width: 100%; height: auto; display: block; }
+.radar text { font: 700 10px ui-sans-serif, system-ui, sans-serif; }
+
+.list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.cp { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; animation: up .35s both; }
+@keyframes up { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .cp { animation: none; } }
+.cp.flash { box-shadow: 0 0 0 2px var(--brand1); }
+.cp summary { list-style: none; display: grid; grid-template-columns: auto 1fr auto; gap: 11px; padding: 12px; cursor: pointer; align-items: center; }
+.cp summary::-webkit-details-marker { display: none; }
+.rank { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 850; color: #0a0c14; font-size: 15px; }
+.cp .nm { font-weight: 700; line-height: 1.25; }
+.cp .meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.cp .now { font-size: 12.5px; margin-top: 3px; }
+.badge { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; margin-right: 5px; vertical-align: 1px; }
+.price { text-align: right; }
+.price b { display: block; font-size: 19px; font-weight: 850; letter-spacing: -.02em; }
+.price b.free { color: var(--free); }
+.price b.na { font-size: 13px; color: var(--muted); font-weight: 650; }
+.price span { font-size: 11.5px; color: var(--muted); display: block; }
+.price .delta { color: var(--warn); }
+.price .delta.zero { color: var(--free); }
+.flags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+.flag { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.flag.w { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+.flag.g { color: var(--free); border-color: color-mix(in srgb, var(--free) 40%, transparent); }
+.more { padding: 0 12px 12px; font-size: 13.5px; }
+.more h4 { margin: 12px 0 5px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.more ul { margin: 0; padding-left: 18px; }
+.more li { margin: 2px 0; }
+.more pre { margin: 0; white-space: pre-wrap; font: inherit; }
+.go { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+.go a { text-align: center; text-decoration: none; color: var(--text); background: var(--card2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 4px; font-weight: 650; font-size: 13px; }
+.go a:first-child { background: var(--brand); color: #0a0c14; border-color: transparent; }
+.showmore { width: 100%; margin-top: 10px; border: 1px dashed var(--line); background: transparent; border-radius: 14px; padding: 11px; color: var(--muted); font-weight: 650; }
+
+table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cmp th, .cmp td { padding: 7px 5px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.cmp th:first-child, .cmp td:first-child { text-align: left; white-space: normal; max-width: 150px; }
+.cmp th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.cmp td.low { color: var(--free); font-weight: 800; }
+.cmp tr.sel td { background: rgba(46,242,195,.06); }
+.scroll-x { overflow-x: auto; }
+
+.empty-state { text-align: center; padding: 26px 10px; color: var(--muted); }
+.empty-state .big { font-size: 40px; }
+footer { color: var(--muted); font-size: 12.5px; margin-top: 18px; }
+footer ul { padding-left: 18px; }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); opacity: 0;
+  background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-weight: 600; font-size: 14px; transition: .25s; pointer-events: none; max-width: 90vw; z-index: 50; }
+.toast.show { opacity: 1; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">P</div>
+    <div>
+      <h1>ParkKaki</h1>
+      <p>Where's the best place to park? Compare car parks near where you're going.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="lbl">Where are you going?</div>
+    <div class="search">
+      <div class="sbox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--muted);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Mall, camp, MRT, street… e.g. Suntec City" aria-label="Destination" />
+        <button class="icon-btn hidden" id="clear" aria-label="Clear"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div id="sugg" class="sugg hidden" role="listbox" aria-label="Places"></div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <button class="linkbtn" id="locBtn">📍 Use my location</button>
+      <span class="small muted" id="placeCount"></span>
+    </div>
+    <div class="chips" id="popular" aria-label="Popular places"></div>
+  </section>
+
+  <section class="card" id="trip">
+    <div class="grid2">
+      <div>
+        <div class="lbl">Arriving</div>
+        <input type="datetime-local" id="arrive" aria-label="Arrival date and time" />
+        <div class="row" style="margin-top:6px;gap:12px">
+          <button class="linkbtn" id="nowBtn">Now</button>
+          <label class="toggle"><input type="checkbox" id="ph" /> Public holiday</label>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">Staying for <span id="stayLbl" style="color:var(--text);text-transform:none;letter-spacing:0"></span></div>
+        <div class="chips" id="stay" style="margin-top:0"></div>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div class="grid2">
+      <div>
+        <div class="lbl">What matters most</div>
+        <div class="seg" id="prio">
+          <button data-v="cheap">💰 Cheapest</button><button data-v="best" class="on">⚖️ Best</button><button data-v="close">🚶 Closest</button>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">Walk up to</div>
+        <div class="seg" id="radius">
+          <button data-v="300">300 m</button><button data-v="600" class="on">600 m</button><button data-v="1000">1 km</button><button data-v="2000">2 km</button>
+        </div>
+      </div>
+    </div>
+    <p class="note" id="prioNote"></p>
+  </section>
+
+  <div id="results">
+    <div class="card empty-state">
+      <div class="big">🅿️</div>
+      <p><b>Search for a place</b> to see the car parks around it, ranked by what you'd pay and how far you'd walk.</p>
+      <p class="small">Covers Singapore: every HDB car park, JTC estates, malls, offices, hotels and attractions, plus OpenStreetMap car parks. Some Malaysian malls are included too.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>How the ranking works.</b> Each car park's price for your exact arrival time and stay comes from its published rates: time bands, per-entry charges, daily and night caps, free Sundays, and HDB's 15-minute grace period and per-minute charging. Walking time is straight-line distance + 25% at about 4.5 km/h, there and back. <i>Best</i> adds S$0.15 for every minute of walking, so a car park 5 minutes further away has to be S$1.50 cheaper to win.</p>
+    <p><b>Check the sign at the entrance.</b> Rates change. Prices marked “older LTA rate” come from LTA's car park rates list on data.gov.sg, and some of those entries are years old. Car parks with no published price are listed separately.</p>
+    <ul id="srcList"></ul>
+    <p id="built"></p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>/*__DATA__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>
+(() => {
+  'use strict';
+  const D = window.PKC, E = window.PKEngine;
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // storage can be blocked (private mode, in-app viewers): never let it break anything
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('pkc_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('pkc_' + k, JSON.stringify(v)); } catch { /* ignore */ } },
+  };
+  if (!D || !E) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px">Sorry, the car park data did not load.</p>'); return; }
+
+  // ---------------------------------------------------------------- constants
+  const TYPE = {
+    hdb: { l: 'HDB', c: 'var(--hdb)' }, jtc: { l: 'JTC', c: 'var(--jtc)' }, mall: { l: 'Mall', c: 'var(--mall)' },
+    airport: { l: 'Airport', c: 'var(--mall)' }, hotel: { l: 'Hotel', c: 'var(--bldg)' }, attr: { l: 'Attraction', c: 'var(--bldg)' },
+    bldg: { l: 'Building / mall', c: 'var(--bldg)' }, osm: { l: 'Car park', c: 'var(--osm)' }, street: { l: 'Street', c: 'var(--street)' },
+  };
+  const CAT = { place: ['📍', 'Place'], mall: ['🛍️', 'Mall'], shop: ['🛒', 'Shop'], food: ['🍜', 'Food'], med: ['🏥', 'Healthcare'],
+    edu: ['🎓', 'School'], mil: ['🪖', 'Camp / military'], mrt: ['🚇', 'Station'], hotel: ['🏨', 'Hotel'], park: ['🌳', 'Park'],
+    office: ['🏢', 'Office'], pray: ['🛕', 'Place of worship'], sport: ['🏟️', 'Sports'], home: ['🏠', 'Homes'], gov: ['🏛️', 'Government / community'],
+    fun: ['🎡', 'Attraction'], travel: ['✈️', 'Travel'], street: ['🛣️', 'Street'], carpark: ['🅿️', 'Car park'], bus: ['🚌', 'Bus interchange'] };
+  const STAYS = [30, 60, 120, 180, 240, 360, 480, 720];
+  const VOT = { cheap: 0.01, best: 0.15, close: 0 };   // S$ per minute of walking (there and back)
+  const PRIO_NOTE = {
+    cheap: 'Lowest price first. Walking distance only breaks ties.',
+    best: 'Price plus S$0.15 for every minute of walking (there and back). A good balance.',
+    close: 'Nearest first, whatever the price.',
+  };
+  const ALIAS = { mbs: 'marina bay sands', ion: 'ion orchard', ntu: 'nanyang technological university', nus: 'national university of singapore',
+    smu: 'singapore management university', sgh: 'singapore general hospital', ttsh: 'tan tock seng hospital', cgh: 'changi general hospital',
+    kkh: 'kk women', ntfgh: 'ng teng fong general hospital', ktph: 'khoo teck puat hospital', nuh: 'national university hospital',
+    skh: 'sengkang general hospital', jem: 'jem', jcube: 'jcube', t1: 'changi airport terminal 1', t2: 'changi airport terminal 2',
+    t3: 'changi airport terminal 3', t4: 'changi airport terminal 4', rws: 'resorts world sentosa', uss: 'universal studios singapore',
+    cbd: 'raffles place mrt', sutd: 'singapore university of technology and design', sit: 'singapore institute of technology' };
+
+  // ---------------------------------------------------------------- places (offline search index)
+  const G = { n: D.gn.split('\n'), k: D.gk, c: D.gc };
+  const GN = G.n.map(s => ' ' + s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ');
+  const gLat = i => G.c[2 * i] / 1e5, gLon = i => G.c[2 * i + 1] / 1e5 + 100;
+  const gCat = i => D.codes[G.k.charCodeAt(i) - 97];
+  $('#placeCount').textContent = `${G.n.length.toLocaleString()} places · ${D.cp.length.toLocaleString()} car parks, offline`;
+
+  // car parks
+  const CP = D.cp.map((c, i) => Object.assign(c, { i, cur: c.my ? 'MYR' : 'SGD' }));
+  const CPN = CP.map(c => c.n ? ' ' + c.n.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ' : '');
+
+  function dist(a, b, c, d) {
+    const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r;
+    return 6371000 * Math.hypot(x, y);
+  }
+  const fmtDist = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
+  const money = (v, cur) => v == null ? '—' : (cur === 'MYR' ? 'RM' : 'S$') + v.toFixed(2);
+  const fmtDur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`;
+  const fmtClock = d => d.toLocaleTimeString('en-SG', { hour: 'numeric', minute: '2-digit' }).replace(' ', '').toLowerCase();
+  const fmtDay = d => d.toLocaleDateString('en-SG', { weekday: 'short', day: 'numeric', month: 'short' });
+
+  function nearestStation(la, lo) {
+    let best = null, bd = 1500;
+    for (const [n, a, o] of D.st) { const d = dist(la, lo, a, o); if (d < bd) { bd = d; best = n; } }
+    return best;
+  }
+
+  function search(q) {
+    const r = search1(q);
+    if (r.length) return r;
+    // "Blk 123 Ang Mo Kio" -> fall back to the street / estate name
+    const loose = q.replace(/\b(blk|block)\b/ig, ' ').replace(/\b\d+[a-z]?\b/ig, ' ').trim();
+    return loose && loose !== q.trim() ? search1(loose) : [];
+  }
+  function search1(q) {
+    let nq = ' ' + q.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const al = ALIAS[nq.trim()];
+    if (al) nq = ' ' + al;
+    const words = nq.trim().split(' ').filter(Boolean);
+    if (!words.length) return [];
+    const out = [];
+    const score = (s, base) => {
+      if (!words.every(w => s.includes(' ' + w) || (w.length > 2 && s.includes(w)))) return -1;
+      let sc = base;
+      if (s.startsWith(nq + ' ')) sc += 60;
+      if (s.trim() === nq.trim()) sc += 80;
+      if (words.every(w => s.includes(' ' + w))) sc += 25;
+      return sc - s.length / 12;
+    };
+    for (let i = 0; i < GN.length; i++) {
+      const s = score(GN[i], 0);
+      if (s < 0) continue;
+      const cat = gCat(i);
+      const boost = { mall: 30, mrt: 28, bus: 18, mil: 24, med: 22, edu: 20, travel: 22, fun: 16, gov: 14, hotel: 14, park: 12, street: 10, sport: 10, office: 6 }[cat] || 0;
+      out.push({ s: s + boost, n: G.n[i], la: gLat(i), lo: gLon(i), cat });
+    }
+    for (const c of CP) {
+      if (!c.n || c.t === 'osm' && !c.n) continue;
+      const s = score(CPN[c.i], 8);
+      if (s < 0) continue;
+      out.push({ s, n: c.n, la: c.a, lo: c.o, cat: 'carpark', cp: c.i, my: c.my });
+    }
+    out.sort((a, b) => b.s - a.s);
+    // drop the same name at (almost) the same spot
+    const res = [];
+    for (const o of out) {
+      if (res.some(r => r.n.toLowerCase() === o.n.toLowerCase() && dist(r.la, r.lo, o.la, o.lo) < 400)) continue;
+      res.push(o);
+      if (res.length >= 8) break;
+    }
+    return res;
+  }
+
+  // ---------------------------------------------------------------- state
+  const S = {
+    dest: store.get('dest', null),
+    stay: store.get('stay', 120),
+    prio: store.get('prio', 'best'),
+    radius: store.get('radius', 600),
+    ph: false,
+    arrive: null,       // null = now
+    limit: 12,
+    live: {},
+  };
+
+  // ---------------------------------------------------------------- inputs
+  const q = $('#q'), sugg = $('#sugg');
+  let hits = [], hi = -1;
+  function showSugg() {
+    const v = q.value.trim();
+    $('#clear').classList.toggle('hidden', !v);
+    if (v.length < 2) { sugg.classList.add('hidden'); return; }
+    hits = search(v); hi = -1;
+    sugg.innerHTML = hits.length ? hits.map((h, k) => {
+      const [em, lab] = CAT[h.cat] || CAT.place;
+      const st = h.my ? 'Malaysia' : nearestStation(h.la, h.lo);
+      return `<button role="option" data-k="${k}"><span class="em">${em}</span><span><div class="nm">${esc(h.n)}</div><div class="hint">${esc(lab)}${st ? ' · ' + (h.my ? st : 'near ' + esc(st)) : ''}</div></span></button>`;
+    }).join('') : `<div class="empty">No place called “${esc(v)}”. Try a mall, MRT station, camp, school, hospital or street name.</div>`;
+    sugg.classList.remove('hidden');
+  }
+  let sT;
+  q.addEventListener('input', () => { clearTimeout(sT); sT = setTimeout(showSugg, 90); });
+  q.addEventListener('focus', () => { if (q.value.trim().length >= 2) showSugg(); });
+  q.addEventListener('keydown', e => {
+    const btns = [...sugg.querySelectorAll('button')];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      hi = Math.max(0, Math.min(btns.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1)));
+      btns.forEach((b, k) => b.classList.toggle('on', k === hi));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!hits.length) showSugg();
+      if (hits.length) pick(hits[Math.max(0, hi)]);
+    } else if (e.key === 'Escape') sugg.classList.add('hidden');
+  });
+  sugg.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) pick(hits[+b.dataset.k]); });
+  document.addEventListener('click', e => { if (!e.target.closest('.search')) sugg.classList.add('hidden'); });
+  $('#clear').addEventListener('click', () => { q.value = ''; showSugg(); q.focus(); });
+
+  function pick(h) {
+    S.dest = { n: h.n, la: h.la, lo: h.lo, cat: h.cat, my: !!h.my };
+    store.set('dest', S.dest);
+    q.value = h.n;
+    sugg.classList.add('hidden');
+    q.blur();
+    S.limit = 12;
+    render(true);
+  }
+
+  $('#locBtn').addEventListener('click', () => {
+    if (!navigator.geolocation) return toast('Location isn’t available here. Type a place instead.');
+    toast('Finding you…');
+    try {
+      navigator.geolocation.getCurrentPosition(p => {
+        pick({ n: 'My location', la: p.coords.latitude, lo: p.coords.longitude, cat: 'place' });
+      }, () => toast('Couldn’t get your location here. Type a place instead.'), { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    } catch { toast('Location isn’t allowed here. Type a place instead.'); }
+  });
+
+  // popular places: only those found in the index
+  const POPULAR = ['Suntec City', 'ION Orchard', 'Jurong Camp', 'Changi Airport', 'VivoCity', 'Jewel Changi Airport', 'Tampines Mall', 'Jurong Point',
+    'Singapore General Hospital', 'Marina Bay Sands', 'Northpoint City', 'Westgate', 'NEX', 'Raffles Place MRT Station', 'Mid Valley Megamall'];
+  const popular = [];
+  for (const name of POPULAR) {
+    const r = search(name)[0];
+    if (r && r.n.toLowerCase().includes(name.toLowerCase().split(' ')[0])) popular.push(r);
+    if (popular.length >= 9) break;
+  }
+  $('#popular').innerHTML = popular.map((p, k) => `<button class="chip" data-k="${k}">${(CAT[p.cat] || CAT.place)[0]} ${esc(p.n.replace(/ MRT Station$/, ' MRT'))}</button>`).join('');
+  $('#popular').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pick(popular[+b.dataset.k]); });
+
+  // trip settings
+  const arrive = $('#arrive');
+  const pad = n => String(n).padStart(2, '0');
+  const toInput = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  function nowRounded() { const d = new Date(); d.setSeconds(0, 0); d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5); return d; }
+  arrive.value = toInput(nowRounded());
+  arrive.addEventListener('change', () => { S.arrive = arrive.value ? new Date(arrive.value) : null; render(); });
+  $('#nowBtn').addEventListener('click', () => { S.arrive = null; arrive.value = toInput(nowRounded()); render(); });
+  $('#ph').addEventListener('change', e => { S.ph = e.target.checked; render(); });
+  $('#stay').innerHTML = STAYS.map(m => `<button class="chip" data-v="${m}">${m < 60 ? m + 'm' : m / 60 + 'h'}</button>`).join('');
+  $('#stay').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.stay = +b.dataset.v; store.set('stay', S.stay); render(); });
+  function segInit(id, key) {
+    const el = $(id);
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      S[key] = key === 'radius' ? +b.dataset.v : b.dataset.v;
+      store.set(key, S[key]);
+      S.limit = 12;
+      render();
+    });
+  }
+  segInit('#prio', 'prio');
+  segInit('#radius', 'radius');
+  function syncControls() {
+    document.querySelectorAll('#stay .chip').forEach(b => b.classList.toggle('on', +b.dataset.v === S.stay));
+    $('#stayLbl').textContent = '· ' + fmtDur(S.stay);
+    document.querySelectorAll('#prio button').forEach(b => b.classList.toggle('on', b.dataset.v === S.prio));
+    document.querySelectorAll('#radius button').forEach(b => b.classList.toggle('on', +b.dataset.v === S.radius));
+    $('#prioNote').textContent = PRIO_NOTE[S.prio];
+  }
+
+  // ---------------------------------------------------------------- ranking
+  const startTime = () => S.arrive || nowRounded();
+
+  function priceOf(c, start, mins) {
+    const pf = c.p && D.profiles[c.p];
+    if (!pf) return null;
+    return E.estimate(pf, start, mins, S.ph);
+  }
+
+  function rank() {
+    const d = S.dest, start = startTime();
+    let radius = S.radius, widened = false;
+    const near = r => CP.map(c => ({ c, d: dist(d.la, d.lo, c.a, c.o) })).filter(x => x.d <= r);
+    let cand = near(radius);
+    const priced = xs => xs.filter(x => x.c.p);
+    if (priced(cand).length < 3 && radius < 2000) {
+      const wider = near(2000);
+      if (priced(wider).length > priced(cand).length) {
+        const ps = priced(wider).sort((a, b) => a.d - b.d).slice(0, Math.max(5, priced(cand).length));
+        radius = Math.max(radius, Math.ceil(ps[ps.length - 1].d / 100) * 100);
+        cand = near(radius);
+        widened = true;
+      }
+    }
+    const rows = cand.map(x => {
+      const walkM = x.d * 1.25, walkMin = Math.max(1, Math.round(walkM / 75));
+      const e = priceOf(x.c, start, S.stay);
+      const ok = e && e.cost != null && !e.blocked;
+      const score = S.prio === 'close' ? walkMin : ok ? e.cost + 2 * walkMin * VOT[S.prio] : Infinity;
+      return { c: x.c, dist: x.d, walkMin, e, ok, score };
+    });
+    const withPrice = rows.filter(r => r.ok);
+    const blocked = rows.filter(r => r.e && r.e.blocked);
+    const noPrice = rows.filter(r => !r.e || r.e.cost == null);
+    // a price that leaves some hours out isn't comparable, so complete prices always rank first
+    const part = r => (r.e.partial ? 1 : 0);
+    if (S.prio === 'close') withPrice.sort((a, b) => part(a) - part(b) || a.dist - b.dist);
+    else withPrice.sort((a, b) => part(a) - part(b) || a.score - b.score || a.dist - b.dist);
+    blocked.sort((a, b) => a.dist - b.dist);
+    noPrice.sort((a, b) => a.dist - b.dist);
+    return { withPrice, blocked, noPrice, radius, widened, start };
+  }
+
+  // ---------------------------------------------------------------- render
+  let lastR = null;
+  function render(scrollTo) {
+    syncControls();
+    const box = $('#results');
+    if (!S.dest) return;
+    if (q.value !== S.dest.n && document.activeElement !== q) q.value = S.dest.n;
+    const R = lastR = rank();
+    const { withPrice, blocked, noPrice, start } = R;
+    const end = new Date(start.getTime() + S.stay * 6e4);
+    const sameDay = end.toDateString() === start.toDateString();
+    const full = withPrice.filter(r => !r.e.partial);
+    const cheapest = full.reduce((m, r) => Math.min(m, r.e.cost), Infinity);
+    const cur = S.dest.my ? 'MYR' : 'SGD';
+    let html = '';
+
+    // destination
+    const st = !S.dest.my && nearestStation(S.dest.la, S.dest.lo);
+    html += `<section class="card" id="dest"><div class="lbl">Parking near</div><h2>${esc(S.dest.n)}</h2>
+      <div class="sub">${st ? 'near ' + esc(st) + ' · ' : ''}${esc(fmtDay(start))}, ${fmtClock(start)} → ${sameDay ? '' : esc(fmtDay(end)) + ', '}${fmtClock(end)} (${fmtDur(S.stay)})${S.ph ? ' · public holiday rates' : ''}</div></section>`;
+
+    if (!withPrice.length && !noPrice.length && !blocked.length) {
+      html += `<section class="card empty-state"><div class="big">🤷</div><p>No car parks found within ${fmtDist(R.radius)}.</p><p class="small">Try “Walk up to 2 km”, or search for a nearby mall or MRT station.</p></section>`;
+      box.innerHTML = html;
+      return;
+    }
+
+    // best pick
+    const top = full[0];
+    if (top) {
+      const nearest = full.slice().sort((a, b) => a.dist - b.dist)[0];
+      const cheap = full.slice().sort((a, b) => a.e.cost - b.e.cost || a.dist - b.dist)[0];
+      const label = { cheap: 'Cheapest', best: 'Best pick', close: 'Closest' }[S.prio];
+      const saves = nearest && nearest !== top && nearest.e.cost - top.e.cost >= 0.5 ? nearest.e.cost - top.e.cost : 0;
+      html += `<section class="card best"><span class="tag">${label}</span>
+        <h3>${esc(top.c.n || TYPE[top.c.t].l)}</h3>
+        <div class="row" style="justify-content:space-between;align-items:flex-end">
+          <div class="big">${top.e.cost === 0 ? 'FREE' : money(top.e.cost, top.c.cur)}</div>
+          <div class="muted small" style="text-align:right">for ${fmtDur(S.stay)}<br>${top.c.lp ? '<span class="warnline">older LTA rate</span>' : esc(TYPE[top.c.t].l)}</div>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>~${top.walkMin} min</b><span>walk (${fmtDist(top.dist)})</span></div>
+          <div class="fact"><b>${cheap ? (cheap.e.cost === 0 ? 'FREE' : money(cheap.e.cost, cheap.c.cur)) : '—'}</b><span>cheapest nearby</span></div>
+          <div class="fact"><b>${full.length}</b><span>with full prices</span></div>
+        </div>
+        ${saves ? `<p class="note">Saves <b style="color:var(--free)">${money(saves, top.c.cur)}</b> compared with the nearest car park (${esc(nearest.c.n || TYPE[nearest.c.t].l)}, ${money(nearest.e.cost, nearest.c.cur)}).</p>` : ''}
+        ${R.widened ? `<p class="note warnline">Few priced car parks close by, so this looks up to ${fmtDist(R.radius)} away.</p>` : ''}
+        <div class="go">${goLinks(top.c)}</div>
+      </section>`;
+    }
+
+    // radar
+    html += radar(withPrice.slice(0, 10), R.radius);
+
+    // ranked list
+    if (withPrice.length) {
+      html += `<div class="lbl" style="margin:16px 4px 8px">Ranked for your stay · ${withPrice.length} car park${withPrice.length > 1 ? 's' : ''} with prices</div><ul class="list">`;
+      withPrice.slice(0, S.limit).forEach((r, k) => { html += item(r, k + 1, cheapest); });
+      html += '</ul>';
+      if (withPrice.length > S.limit) html += `<button class="showmore" id="showMore">Show ${Math.min(12, withPrice.length - S.limit)} more</button>`;
+    }
+
+    // comparison table
+    if (withPrice.length >= 2) html += compareTable(withPrice.slice(0, 6), start);
+
+    if (blocked.length) {
+      html += `<details class="card" style="margin-top:12px"><summary><b>Not open to visitors for your whole stay</b> <span class="muted">(${blocked.length})</span></summary>
+        <p class="small muted">Short-term parking isn't allowed for part of this stay (season parking or closed hours).</p><ul class="list">`;
+      blocked.forEach(r => { html += item(r, '–', cheapest); });
+      html += '</ul></details>';
+    }
+    if (noPrice.length) {
+      html += `<details class="card" style="margin-top:12px"><summary><b>Also nearby, no published price</b> <span class="muted">(${noPrice.length})</span></summary>
+        <p class="small muted">From OpenStreetMap or lists without usable prices. Could be cheaper or dearer: check the sign.</p><ul class="list">`;
+      noPrice.slice(0, 40).forEach(r => { html += item(r, '?', cheapest); });
+      html += '</ul></details>';
+    }
+    box.innerHTML = html;
+    const sm = $('#showMore');
+    if (sm) sm.addEventListener('click', () => { S.limit += 12; render(); });
+    box.querySelectorAll('[data-dot]').forEach(el => el.addEventListener('click', () => {
+      const li = document.getElementById('cp' + el.dataset.dot);
+      if (li) { li.open = true; li.scrollIntoView({ behavior: 'smooth', block: 'center' }); li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 1200); }
+    }));
+    if (scrollTo) $('#dest').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function goLinks(c) {
+    return `<a href="https://www.google.com/maps/dir/?api=1&destination=${c.a},${c.o}&travelmode=driving" target="_blank" rel="noopener">Google Maps</a>`
+      + `<a href="https://waze.com/ul?ll=${c.a},${c.o}&navigate=yes" target="_blank" rel="noopener">Waze</a>`
+      + `<a href="https://maps.apple.com/?daddr=${c.a},${c.o}&dirflg=d" target="_blank" rel="noopener">Apple Maps</a>`;
+  }
+
+  function item(r, rank, cheapest) {
+    const c = r.c, T = TYPE[c.t], e = r.e;
+    const pf = c.p && D.profiles[c.p];
+    const start = lastR.start;
+    let price, sub = `for ${fmtDur(S.stay)}`, delta = '';
+    if (e && e.cost != null && !e.blocked) {
+      price = e.cost === 0 ? '<b class="free">FREE</b>' : `<b>${money(e.cost, c.cur)}${e.partial ? '+' : ''}</b>`;
+      if (isFinite(cheapest) && !e.partial) {
+        const dd = e.cost - cheapest;
+        delta = dd < 0.005 ? '<span class="delta zero">cheapest</span>' : `<span class="delta">+${money(dd, c.cur)}</span>`;
+      }
+    } else if (e && e.blocked) { price = '<b class="na">Season / closed</b>'; sub = ''; }
+    else { price = '<b class="na">No price</b>'; sub = ''; }
+    const nowTxt = pf ? E.rateAt(pf, start, S.ph, v => money(v, c.cur)) : null;
+    const flags = [];
+    if (c.lp) flags.push('<span class="flag w">older LTA rate</span>');
+    if (c.fl) flags.push('<span class="flag w">sources disagree</span>');
+    if (e && e.partial) flags.push('<span class="flag w">some hours not listed</span>');
+    if (e && e.grace) flags.push('<span class="flag g">within 15-min grace</span>');
+    if (e && e.free && e.cost > 0) flags.push(`<span class="flag g">${fmtDur(e.free)} free</span>`);
+    if (e && e.capped) flags.push('<span class="flag g">daily cap</span>');
+    if (c.ap) flags.push('<span class="flag">approx. location</span>');
+    if (c.cu) flags.push('<span class="flag">customers only</span>');
+    const lv = c.h && S.live[c.h[0]];
+    if (lv) flags.push(`<span class="flag ${lv.a === 0 ? 'w' : 'g'}">${lv.a === 0 ? 'full now' : lv.a + ' lots free now'}</span>`);
+    const name = c.n || (c.t === 'street' ? 'Street parking' : c.pl ? 'Parking' : 'Car park (no name on map)');
+    const rankStyle = typeof rank === 'number' ? `background:${T.c}` : 'background:var(--card2);color:var(--muted)';
+    return `<li><details class="cp" id="cp${c.i}"><summary>
+      <div class="rank" style="${rankStyle}">${rank}</div>
+      <div><div class="nm">${esc(name)}</div>
+        <div class="meta"><span class="badge" style="background:${T.c};color:#0a0c14">${esc(T.l)}</span>~${r.walkMin} min walk · ${fmtDist(r.dist)}</div>
+        ${nowTxt ? `<div class="now muted">At ${fmtClock(start)}: <span style="color:var(--text)">${esc(nowTxt)}</span></div>` : ''}
+        ${flags.length ? `<div class="flags">${flags.join('')}</div>` : ''}</div>
+      <div class="price">${price}<span>${sub}</span>${delta}</div>
+    </summary><div class="more">${detail(c)}<div class="go">${goLinks(c)}</div></div></details></li>`;
+  }
+
+  function detail(c) {
+    let h = '';
+    const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    if (c.t === 'hdb') {
+      const [code, central, np, fp, st, sys, kind, gh] = c.h;
+      const lines = [];
+      if (/^no$/i.test(st)) lines.push('No short-term parking (season parking only).');
+      else {
+        lines.push(central ? 'Cars: $1.20 per half hour Mon–Sat 7am–5pm; $0.60 per half hour at other times' : 'Cars: $0.60 per half hour');
+        lines.push(`Day parking (7am–10.30pm) capped at ${central ? '$20' : '$12'}`);
+        lines.push(np ? `Night Parking Scheme: 10.30pm–7am capped at $5; a whole day (7am–7am) is capped at ${central ? '$20' : '$12'}` : 'Not in the Night Parking Scheme (no $5 night cap)');
+        if (fp && !/^no$/i.test(fp)) lines.push('Free parking: ' + fp.replace(/Sun & Ph/i, 'Sundays & public holidays').replace(/Fr /i, 'from '));
+        if (sys === 'E') lines.push('Free if you leave within 15 minutes; charged by the minute after that');
+        else lines.push('Coupon parking: charged per half hour (display parking coupons or use the Parking.sg app)');
+        lines.push('Short-term parking hours: ' + st);
+      }
+      h += '<h4>HDB rates</h4>' + li(lines);
+      h += '<h4>Details</h4>' + li([`Code ${code} · ${kind}`, gh ? `Gantry height ${gh} m` : 'No gantry height listed']);
+      h += `<h4>Sources</h4><ul><li><a href="https://data.gov.sg/datasets/d_23f946fa557947f93a8043bbef41dd09/view" target="_blank" rel="noopener">HDB Carpark Information (data.gov.sg)</a></li><li><a href="https://www.hdb.gov.sg/car-parks/shortterm-parking/electronic-parking" target="_blank" rel="noopener">HDB short-term parking charges</a></li></ul>`;
+    } else if (c.t === 'jtc') {
+      h += '<h4>Car rates (JTC, Jan 2025)</h4>' + `<pre>${esc(c.x || 'Not listed')}</pre>`;
+      if (c.s) h += '<h4>Season parking</h4>' + `<pre>${esc(c.s)}</pre>`;
+      if (c.nt) h += `<p class="small warnline">${esc(c.nt)}</p>`;
+      if (c.aka) h += `<p class="small">Same car park is also listed as: ${c.aka.map(esc).join(', ')}.</p>`;
+      if (c.op) h += '<h4>Operator</h4>' + li([c.op]);
+      h += `<h4>Source</h4><ul><li><a href="https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf" target="_blank" rel="noopener">JTC carpark details, Jan 2025 (PDF${c.pg ? ', page ' + c.pg : ''})</a></li></ul>`;
+    } else if (c.r || c.l) {
+      if (c.r) {
+        h += `<h4>Rates (checked ${esc(D.checked)})</h4>` + li(c.r);
+        if (c.fl) h += `<p class="small warnline">⚠️ ${esc(c.fl)}</p>`;
+        if (c.nt) h += `<p class="small muted">${esc(c.nt)}</p>`;
+      }
+      if (c.l) {
+        h += `<h4>${c.r ? 'Also on LTA’s list (older)' : 'Rates from LTA’s list'}</h4>`;
+        for (const rec of c.l) for (const row of rec.rows) {
+          h += li([['w1', 'Weekdays'], ['w2', 'Weekdays (later)'], ['sa', 'Saturday'], ['su', 'Sunday & PH']].filter(([k]) => row[k]).map(([k, lab]) => `${lab}: ${row[k]}`));
+        }
+        if (!c.p || c.lp) h += `<p class="small warnline">⚠️ ${c.p ? 'The price above was worked out from this text.' : 'We couldn’t turn this text into a price, so it isn’t ranked.'} Some LTA entries are years old (e.g. pre-2023 GST prices like $1.07).</p>`;
+      }
+      h += '<h4>Sources</h4><ul>' + (c.src || []).map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')
+        + (c.l ? '<li><a href="https://data.gov.sg/datasets/d_9f6056bdb6b1dfba57f063593e4f34ae/view" target="_blank" rel="noopener">LTA car park rates (data.gov.sg)</a></li>' : '') + '</ul>';
+    } else {
+      const lines = [];
+      if (c.ft) lines.push(`Fee noted on OpenStreetMap: “${c.ft}”`);
+      else if (c.f === 'n') lines.push('Marked free on OpenStreetMap (not confirmed)');
+      else if (c.f === 'y') lines.push('Marked as paid on OpenStreetMap, no price listed');
+      else lines.push('No price published for this car park.');
+      if (c.cap) lines.push(`${c.cap} lots`);
+      if (!c.my) lines.push('Public car parks in Singapore (HDB/URA) usually charge $0.60 per half hour, or $1.20 in the Central Area on weekdays and Saturdays 7am–5pm.');
+      h += '<h4>What we know</h4>' + li(lines);
+      h += `<h4>Source</h4><ul><li><a href="https://www.openstreetmap.org/?mlat=${c.a}&mlon=${c.o}#map=19/${c.a}/${c.o}" target="_blank" rel="noopener">OpenStreetMap (view this spot)</a></li></ul>`;
+    }
+    return h;
+  }
+
+  function compareTable(rows, start) {
+    const durs = [60, 120, 180, 240, 360, 480];
+    if (!durs.includes(S.stay)) { durs.push(S.stay); durs.sort((a, b) => a - b); }
+    const cells = rows.map(r => durs.map(m => { const e = priceOf(r.c, start, m); return e && e.cost != null && !e.blocked ? e : null; }));
+    const low = durs.map((_, j) => Math.min(...cells.map(row => row[j] ? row[j].cost : Infinity)));
+    let h = `<section class="card" style="margin-top:12px"><div class="lbl">Cost by length of stay · arriving ${fmtClock(start)}</div><div class="scroll-x"><table class="cmp"><thead><tr><th>Car park</th>${durs.map(m => `<th>${m < 60 ? m + 'm' : m / 60 + 'h'}</th>`).join('')}</tr></thead><tbody>`;
+    rows.forEach((r, i) => {
+      h += `<tr${i === 0 ? ' class="sel"' : ''}><td>${esc(r.c.n || TYPE[r.c.t].l)}</td>` + durs.map((m, j) => {
+        const e = cells[i][j];
+        if (!e) return '<td class="muted">—</td>';
+        const isLow = Math.abs(e.cost - low[j]) < 0.005;
+        return `<td class="${isLow ? 'low' : ''}"${m === S.stay ? ' style="outline:1px solid var(--line)"' : ''}>${e.cost === 0 ? 'Free' : money(e.cost, r.c.cur).replace('S$', '$')}${e.partial ? '+' : ''}</td>`;
+      }).join('') + '</tr>';
+    });
+    h += `</tbody></table></div><p class="note">Green = cheapest for that length of stay. Handy if you're not sure how long you'll be.</p></section>`;
+    return h;
+  }
+
+  // Little "radar": where the top car parks are around the destination
+  function radar(rows, radius) {
+    if (!rows.length) return '';
+    const W = 340, H = 220, cx = W / 2, cy = H / 2, R = Math.min(cx, cy) - 14;
+    const maxD = Math.max(radius, ...rows.map(r => r.dist)) * 1.05;
+    const ring = [100, 200, 300, 500, 1000, 1500, 2000].filter(v => v < maxD).slice(-3);
+    const d = S.dest;
+    const kx = Math.cos(d.la * Math.PI / 180);
+    let s = `<section class="card" style="padding:10px 10px 6px"><svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map sketch of the car parks around ${esc(d.n)}">`;
+    s += `<defs><radialGradient id="rg"><stop offset="0" stop-color="#2ef2c3" stop-opacity=".18"/><stop offset="1" stop-color="#7b61ff" stop-opacity="0"/></radialGradient></defs>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#rg)"/>`;
+    for (const v of ring) {
+      const rr = v / maxD * R;
+      s += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="3 4"/>`
+        + `<text x="${cx + rr * 0.71 + 3}" y="${cy - rr * 0.71 - 3}" fill="currentColor" fill-opacity=".45">${fmtDist(v)}</text>`;
+    }
+    s += `<text x="${cx}" y="12" text-anchor="middle" fill="currentColor" fill-opacity=".4">N</text>`;
+    rows.slice().reverse().forEach((r, k) => {
+      const idx = rows.length - k;
+      const dx = (r.c.o - d.lo) * 111320 * kx, dy = (r.c.a - d.la) * 110540;
+      const x = cx + dx / maxD * R, y = cy - dy / maxD * R;
+      s += `<g data-dot="${r.c.i}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${idx === 1 ? 12 : 9.5}" fill="${TYPE[r.c.t].c}" stroke="var(--bg)" stroke-width="2"/>`
+        + `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" fill="#0a0c14">${idx}</text></g>`;
+    });
+    s += `<circle cx="${cx}" cy="${cy}" r="7" fill="#fff" stroke="#7b61ff" stroke-width="4"/>`;
+    s += `</svg><div class="row small muted" style="justify-content:center;gap:12px;padding-bottom:4px">
+      <span>◉ ${esc(d.n)}</span>${Object.entries({ hdb: 'HDB', jtc: 'JTC', mall: 'Mall', bldg: 'Building/hotel', osm: 'Other' }).map(([k, l]) => `<span><span style="color:${TYPE[k].c}">●</span> ${l}</span>`).join('')}</div></section>`;
+    return s;
+  }
+
+  // ---------------------------------------------------------------- live HDB lots (only if this page may use the internet)
+  async function live() {
+    try {
+      const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const t = setTimeout(() => ctl && ctl.abort(), 8000);
+      const r = await fetch('https://api.data.gov.sg/v1/transport/carpark-availability', ctl ? { signal: ctl.signal } : {});
+      clearTimeout(t);
+      if (!r.ok) return;
+      const j = await r.json();
+      for (const c of (j.items && j.items[0] && j.items[0].carpark_data) || []) {
+        let a = 0, tt = 0;
+        for (const inf of c.carpark_info || []) if (inf.lot_type === 'C') { a += +inf.lots_available || 0; tt += +inf.total_lots || 0; }
+        if (tt) S.live[c.carpark_number] = { a, t: tt };
+      }
+      if (S.dest) render();
+    } catch { /* offline or not allowed here: the page works without it */ }
+  }
+
+  // ---------------------------------------------------------------- misc
+  let toastT;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+  $('#srcList').innerHTML = [
+    ['HDB Carpark Information and live lots (data.gov.sg)', 'https://data.gov.sg/datasets/d_23f946fa557947f93a8043bbef41dd09/view'],
+    ['HDB short-term parking charges', 'https://www.hdb.gov.sg/car-parks/shortterm-parking/electronic-parking'],
+    ['JTC carpark details (Jan 2025)', 'https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf'],
+    ['LTA car park rates (data.gov.sg)', 'https://data.gov.sg/datasets/d_9f6056bdb6b1dfba57f063593e4f34ae/view'],
+    [`OpenStreetMap contributors (ODbL) and Overture Maps ${D.overture}: car parks and places`, 'https://overturemaps.org'],
+  ].map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+  $('#built').textContent = `Data built ${D.built}. Mall rates checked ${D.checked}.`;
+
+  syncControls();
+  if (S.dest) { q.value = S.dest.n; render(); }
+  live();
+  window.ParkKakiCompare = { search, rank, S, E, D, pick };
+})();
+</script>
+</body>
+</html>

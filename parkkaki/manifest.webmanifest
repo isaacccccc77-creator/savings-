@@ -1,0 +1,13 @@
+{
+  "name": "ParkKaki: SG & MY car parks",
+  "short_name": "ParkKaki",
+  "description": "Car parks across Singapore and Malaysia with rates, cost estimates and live HDB lots.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0c14",
+  "theme_color": "#0a0c14",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

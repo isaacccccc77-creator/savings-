@@ -1,0 +1,1222 @@
+{
+  "_comment": "Hand-checked rates for popular malls/places, gathered from web searches on 2026-12-20. Every entry keeps its source(s). 'profile' is optional: only filled where the published structure is clear enough to estimate a cost; otherwise the app shows the text only. 'flag' marks entries where sources disagree or are unverified.",
+  "checked": "2026-12-20",
+  "places": [
+    {
+      "id": "my-midvalley",
+      "name": "Mid Valley Megamall",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.11756,
+      "lon": 101.67741,
+      "kind": "Mall car park",
+      "rates": [
+        "Mon–Fri: RM3 first 3 hours, then RM1 per hour",
+        "Sat, Sun & PH: RM4 first 3 hours, then RM1 per hour",
+        "Rates went up on 1 Jan 2026"
+      ],
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 180,
+                "p": 3
+              },
+              {
+                "m": 60,
+                "p": 1
+              }
+            ]
+          },
+          {
+            "d": [
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 180,
+                "p": 4
+              },
+              {
+                "m": 60,
+                "p": 1
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — Mid Valley Megamall (2026)",
+          "https://parking.com.my/item/mid-valley-megamall/"
+        ],
+        [
+          "rates.my — Mall parking rates in KL (checked 22 Nov 2026)",
+          "https://rates.my/insights/mall-parking-rates-kl"
+        ]
+      ]
+    },
+    {
+      "id": "my-pavilion",
+      "name": "Pavilion Kuala Lumpur",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.14913,
+      "lon": 101.71317,
+      "kind": "Mall car park",
+      "rates": [
+        "Every day: RM4 first hour, RM4 every subsequent hour",
+        "Maximum RM40 per day"
+      ],
+      "flag": "Motorist.my (May 2026) listed RM3/hour; parking.com.my (verified 19 Oct 2026) lists RM4/hour. The newer figure is used.",
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "m": 60,
+                "p": 4
+              }
+            ],
+            "cap": 40
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — Pavilion KL (verified 19 Oct 2026)",
+          "https://parking.com.my/item/pavilion-kuala-lumpur/"
+        ],
+        [
+          "Motorist.my — Malaysia's mall parking rates part 1 (2026)",
+          "https://www.motorist.my/article/2324/malaysia-s-mall-parking-rates-part-1-2026-update"
+        ]
+      ]
+    },
+    {
+      "id": "my-suriaklcc",
+      "name": "Suria KLCC",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.15728,
+      "lon": 101.71223,
+      "kind": "Mall car park",
+      "rates": [
+        "Weekdays: RM5 first hour, RM4 every subsequent hour",
+        "Sat after 12pm, Sun & PH: RM5 for the first 3 hours, then RM5/hour, dropping to RM4/hour after 4 hours"
+      ],
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 60,
+                "p": 5
+              },
+              {
+                "m": 60,
+                "p": 4
+              }
+            ]
+          },
+          {
+            "d": [
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 180,
+                "p": 5
+              },
+              {
+                "n": 1,
+                "m": 60,
+                "p": 5
+              },
+              {
+                "m": 60,
+                "p": 4
+              }
+            ]
+          }
+        ]
+      },
+      "note": "The estimator uses the weekday rate for all of Saturday.",
+      "sources": [
+        [
+          "Motorist.my — Affordable parking near Pavilion & KLCC (updated 30 Dec 2025)",
+          "https://www.motorist.my/article/2752/the-motorist-guide-to-affordable-parking-near-pavilion-and-klcc-updated-2026"
+        ],
+        [
+          "Suria KLCC — Parking (official)",
+          "https://www.suriaklcc.com.my/mall-services/parking"
+        ]
+      ]
+    },
+    {
+      "id": "my-trx",
+      "name": "The Exchange TRX",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.14184,
+      "lon": 101.72054,
+      "kind": "Mall car park",
+      "rates": [
+        "About RM4 per hour (RM12 for 3 hours)"
+      ],
+      "flag": "An older KLCC guide reported a RM20 weekend daily cap; not confirmed for 2026.",
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "m": 60,
+                "p": 4
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        [
+          "rates.my — Mall parking rates in KL (checked 22 Nov 2026)",
+          "https://rates.my/insights/mall-parking-rates-kl"
+        ]
+      ]
+    },
+    {
+      "id": "my-lalaport",
+      "name": "Mitsui Shopping Park LaLaport BBCC",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.141,
+      "lon": 101.7086,
+      "kind": "Mall car park",
+      "rates": [
+        "About RM2 for 3 hours"
+      ],
+      "sources": [
+        [
+          "rates.my — Mall parking rates in KL (checked 22 Nov 2026)",
+          "https://rates.my/insights/mall-parking-rates-kl"
+        ]
+      ]
+    },
+    {
+      "id": "my-118mall",
+      "name": "118 Mall (Merdeka 118)",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.14198,
+      "lon": 101.70078,
+      "kind": "Mall car park (basement)",
+      "rates": [
+        "RM3 per hour",
+        "Maximum RM21 per day"
+      ],
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "m": 60,
+                "p": 3
+              }
+            ],
+            "cap": 21
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — 118 Mall (2026)",
+          "https://parking.com.my/item/118-mall-kuala-lumpur/"
+        ]
+      ]
+    },
+    {
+      "id": "my-sunwayputra",
+      "name": "Sunway Putra Mall",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.16682,
+      "lon": 101.69248,
+      "kind": "Mall car park",
+      "rates": [
+        "RM3 first hour (later hours: check on site)"
+      ],
+      "sources": [
+        [
+          "parking.com.my — Sunway Putra Mall (2026)",
+          "https://parking.com.my/item/sunway-putra-mall-kuala-lumpur/"
+        ]
+      ]
+    },
+    {
+      "id": "my-melawati",
+      "name": "Melawati Mall",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.21055,
+      "lon": 101.74847,
+      "kind": "Mall car park",
+      "rates": [
+        "RM2 for the first 2 hours (later hours: check on site)"
+      ],
+      "sources": [
+        [
+          "parking.com.my — Melawati Mall (2026)",
+          "https://parking.com.my/item/melawati-mall-kuala-lumpur/"
+        ]
+      ]
+    },
+    {
+      "id": "my-kleast",
+      "name": "KL East Mall",
+      "c": "MY",
+      "area": "Kuala Lumpur",
+      "lat": 3.22484,
+      "lon": 101.73056,
+      "kind": "Mall car park",
+      "rates": [
+        "RM2 for the first 2 hours, then RM2 per hour"
+      ],
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 120,
+                "p": 2
+              },
+              {
+                "m": 60,
+                "p": 2
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — KL East Mall (2026)",
+          "https://parking.com.my/item/kl-east-mall/"
+        ]
+      ]
+    },
+    {
+      "id": "my-1utama",
+      "name": "1 Utama Shopping Centre",
+      "c": "MY",
+      "area": "Selangor",
+      "lat": 3.15064,
+      "lon": 101.61565,
+      "kind": "Mall car park",
+      "rates": [
+        "RM4 for the first 4 hours, then RM2 per hour",
+        "24-hour cap RM44",
+        "With 1PAY Scan & Pay: first 4 hours RM2 (Normal Parking Zone)"
+      ],
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 240,
+                "p": 4
+              },
+              {
+                "m": 60,
+                "p": 2
+              }
+            ],
+            "cap": 44
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — 1 Utama (2026)",
+          "https://parking.com.my/item/1-utama-1u-shopping-mall/"
+        ]
+      ]
+    },
+    {
+      "id": "my-sunwaypyramid",
+      "name": "Sunway Pyramid",
+      "c": "MY",
+      "area": "Selangor",
+      "lat": 3.07318,
+      "lon": 101.60756,
+      "kind": "Mall car park",
+      "rates": [
+        "Mon–Fri: RM2 first hour, then RM1 per hour, max RM12/day",
+        "Sat, Sun & PH: RM3 first hour, then RM1 per hour, max RM15/day"
+      ],
+      "flag": "The weekend figures come from the mall's older smart-parking page.",
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 60,
+                "p": 2
+              },
+              {
+                "m": 60,
+                "p": 1
+              }
+            ],
+            "cap": 12
+          },
+          {
+            "d": [
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 60,
+                "p": 3
+              },
+              {
+                "m": 60,
+                "p": 1
+              }
+            ],
+            "cap": 15
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — Sunway Pyramid (2026)",
+          "https://parking.com.my/item/sunway-pyramid-shopping-mall/"
+        ],
+        [
+          "Sunway Pyramid — Smart Parking (official)",
+          "https://www.sunwaypyramid.com/smartparking"
+        ]
+      ]
+    },
+    {
+      "id": "my-ioicity",
+      "name": "IOI City Mall",
+      "c": "MY",
+      "area": "Putrajaya",
+      "lat": 2.96987,
+      "lon": 101.71315,
+      "kind": "Mall car park",
+      "rates": [
+        "Mon–Fri: RM3 first hour, then RM1 per hour",
+        "Weekends & PH: RM4 first hour reported (later hours: check on site)"
+      ],
+      "flag": "Sources disagree on the weekday first-hour rate (RM2 vs RM3).",
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 60,
+                "p": 3
+              },
+              {
+                "m": 60,
+                "p": 1
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — IOI City Mall (2026)",
+          "https://parking.com.my/item/ioi-city-mall-putrajaya/"
+        ],
+        [
+          "Kuala Lumpur Insider — IOI City Mall parking (2026)",
+          "https://kualalumpurinsider.com/ioi-city-mall-latest-parking-rates-and-guide/"
+        ]
+      ]
+    },
+    {
+      "id": "my-ioimallpuchong",
+      "name": "IOI Mall Puchong",
+      "c": "MY",
+      "area": "Selangor",
+      "lat": 3.04416,
+      "lon": 101.61902,
+      "kind": "Mall car park",
+      "rates": [
+        "RM2 first hour (later hours: check on site)"
+      ],
+      "sources": [
+        [
+          "parking.com.my — IOI Mall Puchong (2026)",
+          "https://parking.com.my/item/ioi-mall-puchong/"
+        ]
+      ]
+    },
+    {
+      "id": "my-paradigmpj",
+      "name": "Paradigm Mall Petaling Jaya",
+      "c": "MY",
+      "area": "Selangor",
+      "lat": 3.10539,
+      "lon": 101.59608,
+      "kind": "Mall car park",
+      "rates": [
+        "RM2 for the first 3 hours (later hours: check on site)"
+      ],
+      "sources": [
+        [
+          "parking.com.my — Paradigm Mall PJ (2026)",
+          "https://parking.com.my/item/paradigm-mall/"
+        ]
+      ]
+    },
+    {
+      "id": "my-paradigmjb",
+      "name": "Paradigm Mall Johor Bahru",
+      "c": "MY",
+      "area": "Johor",
+      "lat": 1.5086,
+      "lon": 103.68936,
+      "kind": "Mall car park",
+      "rates": [
+        "Mon–Thu: RM2.20 for the first 3 hours",
+        "Fri–Sun & PH: RM3.30 for the first 3 hours",
+        "Then RM1.10 per hour"
+      ],
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 180,
+                "p": 2.2
+              },
+              {
+                "m": 60,
+                "p": 1.1
+              }
+            ]
+          },
+          {
+            "d": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 180,
+                "p": 3.3
+              },
+              {
+                "m": 60,
+                "p": 1.1
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — Paradigm Mall JB (verified 19 Oct 2026)",
+          "https://parking.com.my/item/paradigm-mall-johor-bahru-parking-rate/"
+        ]
+      ]
+    },
+    {
+      "id": "my-citysquarejb",
+      "name": "Johor Bahru City Square",
+      "c": "MY",
+      "area": "Johor",
+      "lat": 1.46492,
+      "lon": 103.7573,
+      "kind": "Mall car park",
+      "rates": [
+        "RM2 per hour",
+        "RM48 for 24 hours",
+        "RM1.60 per hour with a season passcard"
+      ],
+      "flag": "parking.com.my's rate history shows a change on 18 Nov 2026 (3 hours = RM6); another guide says the mall publishes no rate.",
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "m": 60,
+                "p": 2
+              }
+            ],
+            "cap": 48
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — JB City Square (2026)",
+          "https://parking.com.my/item/johor-bahru-city-square/"
+        ]
+      ]
+    },
+    {
+      "id": "my-kslcity",
+      "name": "KSL City Mall",
+      "c": "MY",
+      "area": "Johor",
+      "lat": 1.48549,
+      "lon": 103.76225,
+      "kind": "Mall car park",
+      "rates": [
+        "About RM2 per hour",
+        "RM44 for 24 hours (listed)"
+      ],
+      "flag": "Not verified by the listing site; another guide gives RM2 per hour every day.",
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "m": 60,
+                "p": 2
+              }
+            ],
+            "cap": 44
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — KSL City Mall",
+          "https://parking.com.my/item/ksl-city-mall-johor-bahru/"
+        ],
+        [
+          "Johor Malls — JB parking guide",
+          "https://johormalls.com/parking"
+        ]
+      ]
+    },
+    {
+      "id": "my-southkey",
+      "name": "Mid Valley Southkey",
+      "c": "MY",
+      "area": "Johor",
+      "lat": 1.50072,
+      "lon": 103.77774,
+      "kind": "Mall car park",
+      "rates": [
+        "About RM2–3 for the first 3 hours, then RM1 per hour",
+        "No free grace period reported"
+      ],
+      "flag": "From a travel blog; the mall's own page lists no figures.",
+      "sources": [
+        [
+          "Mid Valley Southkey — Getting here by car (official)",
+          "https://www.midvalleysouthkey.com/locate/by-car"
+        ],
+        [
+          "GetGo — Cheap parking in JB (2026)",
+          "https://www.getgo.sg/blog/cheap-parking-jb"
+        ]
+      ]
+    },
+    {
+      "id": "my-gurneyplaza",
+      "name": "Gurney Plaza",
+      "c": "MY",
+      "area": "Penang",
+      "lat": 5.4373,
+      "lon": 100.3096,
+      "kind": "Mall car park",
+      "rates": [
+        "Multi-level: RM2 first 2 hours (weekdays) / RM4 (weekends), then RM1 per hour",
+        "Basement: RM2 per hour"
+      ],
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 120,
+                "p": 2
+              },
+              {
+                "m": 60,
+                "p": 1
+              }
+            ]
+          },
+          {
+            "d": [
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 120,
+                "p": 4
+              },
+              {
+                "m": 60,
+                "p": 1
+              }
+            ]
+          }
+        ]
+      },
+      "note": "Estimate uses the multi-level car park.",
+      "sources": [
+        [
+          "where2go.com.my — Penang shopping malls (2026)",
+          "https://where2go.com.my/penang/shopping-malls/"
+        ]
+      ]
+    },
+    {
+      "id": "my-gurneyparagon",
+      "name": "Gurney Paragon",
+      "c": "MY",
+      "area": "Penang",
+      "lat": 5.4357,
+      "lon": 100.3112,
+      "kind": "Mall car park",
+      "rates": [
+        "Multi-level: RM3 first 2 hours (weekdays) / RM4 (weekends), then RM1 per hour",
+        "Basement: RM3 per hour",
+        "15-minute grace period"
+      ],
+      "flag": "Another guide says the multi-storey car park is RM1/hour with the first 2 hours free.",
+      "sources": [
+        [
+          "Parking in Malaysia — Gurney Paragon",
+          "https://parkinginmalaysia.com/gurney-paragon-mall-parking-rate/"
+        ],
+        [
+          "where2go.com.my — Penang shopping malls (2026)",
+          "https://where2go.com.my/penang/shopping-malls/"
+        ]
+      ]
+    },
+    {
+      "id": "my-queensbay",
+      "name": "Queensbay Mall",
+      "c": "MY",
+      "area": "Penang",
+      "lat": 5.33319,
+      "lon": 100.30653,
+      "kind": "Mall car park",
+      "rates": [
+        "Reported: Mon–Thu first 2 hours free, then RM1/hour; Fri–Sun & PH RM2/hour"
+      ],
+      "flag": "Guides disagree and the mall doesn't publish rates. Check at the entrance.",
+      "sources": [
+        [
+          "where2go.com.my — Penang shopping malls (2026)",
+          "https://where2go.com.my/penang/shopping-malls/"
+        ],
+        [
+          "Visit Penang — Malls",
+          "https://www.visitpenang.com/shopping/malls"
+        ]
+      ]
+    },
+    {
+      "id": "my-sunwaycarnival",
+      "name": "Sunway Carnival Mall",
+      "c": "MY",
+      "area": "Penang",
+      "lat": 5.39871,
+      "lon": 100.39785,
+      "kind": "Mall car park",
+      "rates": [
+        "Multi-storey, weekdays: RM2 first 2 hours, then RM1 per hour",
+        "Basement: RM2 per hour"
+      ],
+      "profile": {
+        "cur": "MYR",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 120,
+                "p": 2
+              },
+              {
+                "m": 60,
+                "p": 1
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        [
+          "parking.com.my — Sunway Carnival Mall (verified Oct 2026)",
+          "https://parking.com.my/item/sunway-carnival-mall/"
+        ],
+        [
+          "Sunway Carnival — Getting here (official)",
+          "https://www.sunwaycarnival.com/getting-here"
+        ]
+      ]
+    },
+    {
+      "id": "my-klia",
+      "name": "KLIA Terminal 1 — Short-term car park",
+      "c": "MY",
+      "area": "Selangor",
+      "lat": 2.7553,
+      "lon": 101.7047,
+      "kind": "Airport car park",
+      "rates": [
+        "Capped at RM52 per day",
+        "Hourly rates reported between RM4 and RM6 for the first 3 hours (sources disagree)",
+        "Long-term car park (LTCP): daily max RM32 from 1 May 2026"
+      ],
+      "flag": "Hourly figures conflict between Malaysia Airports' page and travel guides.",
+      "sources": [
+        [
+          "Malaysia Airports — KLIA parking (official)",
+          "https://airports.malaysiaairports.com.my/getting-around/transport/parking"
+        ],
+        [
+          "Trip.com — KLIA parking rates",
+          "https://my.trip.com/guide/info/klia-parking-rate.html"
+        ],
+        [
+          "The Rakyat Post — KLIA raised its parking rates (May 2026)",
+          "https://www.therakyatpost.com/news/malaysia/2026/05/16/watch-klia-raised-its-parking-rates-the-calculator-didnt-get-the-memo/"
+        ]
+      ]
+    },
+    {
+      "id": "sg-changi-jewel",
+      "name": "Changi Airport T1 / Jewel car park",
+      "c": "SG",
+      "area": "Singapore",
+      "lat": 1.3602,
+      "lon": 103.9894,
+      "kind": "Airport car park",
+      "rates": [
+        "$0.65 per 15 min for the first 90 min",
+        "Then $5 per 30 min (as listed)"
+      ],
+      "flag": "Second-hand listing of LTA OneMotoring data; check Changi Airport's site for current terminal rates.",
+      "sources": [
+        [
+          "evolt.sg — Changi Airport parking (LTA OneMotoring data, Apr 2026)",
+          "https://evolt.sg/parking/changi-airport/"
+        ]
+      ]
+    },
+    {
+      "id": "sg-intlplaza",
+      "name": "International Plaza",
+      "c": "SG",
+      "area": "Singapore",
+      "lat": 1.27602,
+      "lon": 103.84599,
+      "kind": "Building car park",
+      "rates": [
+        "Mon–Fri 7am–5pm: $2.20 per 30 min"
+      ],
+      "sources": [
+        [
+          "evolt.sg — International Plaza (LTA OneMotoring data, Apr 2026)",
+          "https://evolt.sg/parking/international-plaza/"
+        ]
+      ]
+    },
+    {
+      "id": "sg-sglandtower",
+      "name": "Singapore Land Tower",
+      "c": "SG",
+      "area": "Singapore",
+      "lat": 1.28454,
+      "lon": 103.8528,
+      "kind": "Building car park",
+      "rates": [
+        "Mon–Fri 7am–6pm: $3.20 per 30 min"
+      ],
+      "sources": [
+        [
+          "evolt.sg — Singapore Land Tower (LTA OneMotoring data, Apr 2026)",
+          "https://evolt.sg/parking/singapore-land-tower/"
+        ]
+      ]
+    },
+    {
+      "id": "sg-gateway",
+      "name": "The Gateway",
+      "c": "SG",
+      "area": "Singapore",
+      "lat": 1.29846,
+      "lon": 103.85887,
+      "kind": "Building car park",
+      "rates": [
+        "Weekdays 7am–6pm: $2.80 first hour, then $1.50 per 30 min"
+      ],
+      "sources": [
+        [
+          "evolt.sg — The Gateway (LTA OneMotoring data, Apr 2026)",
+          "https://evolt.sg/parking/the-gateway/"
+        ]
+      ]
+    },
+    {
+      "id": "sg-centurysq",
+      "name": "Century Square",
+      "c": "SG",
+      "area": "Singapore",
+      "lat": 1.35254,
+      "lon": 103.94362,
+      "kind": "Mall car park",
+      "rates": [
+        "Mon–Fri: $1.35 first hour, then $0.70 per 30 min"
+      ],
+      "profile": {
+        "cur": "SGD",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "steps": [
+              {
+                "n": 1,
+                "m": 60,
+                "p": 1.35
+              },
+              {
+                "m": 30,
+                "p": 0.7
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        [
+          "evolt.sg — Century Square (LTA OneMotoring data, Apr 2026)",
+          "https://evolt.sg/parking/century-square/"
+        ]
+      ]
+    },
+    {
+      "id": "sg-esplanade",
+      "name": "Esplanade (basement car park)",
+      "c": "SG",
+      "area": "Singapore",
+      "lat": 1.2898,
+      "lon": 103.85513,
+      "kind": "Building car park",
+      "rates": [
+        "Daily: $2.30 per hour (as listed)"
+      ],
+      "profile": {
+        "cur": "SGD",
+        "kind": "tier",
+        "sched": [
+          {
+            "d": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "steps": [
+              {
+                "m": 60,
+                "p": 2.3
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        [
+          "coeprice.com — Carpark parking rates Singapore",
+          "https://coeprice.com/parking-rates/"
+        ]
+      ]
+    }
+  ],
+  "area_guides": {
+    "Kuala Lumpur": {
+      "title": "Street parking in Kuala Lumpur (DBKL)",
+      "lines": [
+        "Zone-based rates: reported from about RM0.80/hour up to RM1.50 for the first hour and RM2.50 per later hour in the busiest zone",
+        "Charged Mon–Sat, 7.30am–6pm",
+        "Sources disagree on zone rates, so check the rate shown in your parking app"
+      ],
+      "sources": [
+        [
+          "MissLobang — Street parking in Malaysia 2026",
+          "https://www.misslobang.my/article/street-parking-apps-rates-compounds-malaysia"
+        ],
+        [
+          "Negaraku — Parking in Malaysian cities",
+          "https://negaraku.md/en/transport/parking-in-malaysian-cities/"
+        ]
+      ]
+    },
+    "Selangor": {
+      "title": "Street parking in Selangor",
+      "lines": [
+        "Petaling Jaya (MBPJ): 60 sen/hour, Mon–Fri 8am–6.30pm",
+        "Subang Jaya (MBSJ): RM0.53/hour reported",
+        "Selangor councils charge 40–60 sen/hour (state statement, 2025)",
+        "Collected by a state concessionaire since 1 Aug 2025 (MBPJ, MBSJ, MPS, MBSA)"
+      ],
+      "sources": [
+        [
+          "MissLobang — Street parking in Malaysia 2026",
+          "https://www.misslobang.my/article/street-parking-apps-rates-compounds-malaysia"
+        ],
+        [
+          "The Star — New parking concessionaire for Selangor (Jul 2025)",
+          "https://www.thestar.com.my/metro/metro-news/2025/07/10/new-parking-concessionaire-for-selangor-from-aug-1"
+        ],
+        [
+          "parkingrates.my — Flexi Parking app guide",
+          "https://parkingrates.my/flexi-parking-app-guide/"
+        ]
+      ]
+    },
+    "Johor": {
+      "title": "Street parking in Johor Bahru (MBJB)",
+      "lines": [
+        "Street bays: RM0.40 per half hour / RM0.60 per hour, 8am–6pm",
+        "Controlled car parks: RM1 per hour",
+        "Sundays & public holidays free",
+        "Pay with Parkmax@Johor (the only street-parking app since 1 May 2026)"
+      ],
+      "sources": [
+        [
+          "Exsim — JB city centre parking guide 2026",
+          "https://exsimciqrts.com/jb-city-centre-parking-guide/"
+        ],
+        [
+          "MissLobang — Street parking in Malaysia 2026",
+          "https://www.misslobang.my/article/street-parking-apps-rates-compounds-malaysia"
+        ]
+      ]
+    },
+    "Penang": {
+      "title": "Street parking in Penang",
+      "lines": [
+        "Penang Island (MBPP): RM0.60 per half hour / RM1.20 per hour, Mon–Sat 8am–6pm, Sun & PH free",
+        "MBPP daily rate RM9; monthly pass RM150",
+        "Seberang Perai (MBSP, mainland): RM0.80 per hour"
+      ],
+      "sources": [
+        [
+          "Penang Talk — Parking in Penang",
+          "https://www.penangtalk.com/getting-around/parking-penang/"
+        ],
+        [
+          "The Vibes — Penang parking fee hike",
+          "https://www.thevibes.com/articles/news/105463/council-calls-for-cooperation-as-parking-fee-hike-draws-consumer-ire"
+        ]
+      ]
+    },
+    "Singapore": {
+      "title": "If this is an HDB or URA public car park",
+      "lines": [
+        "Outside the Central Area: $0.60 per half hour",
+        "Central Area: $1.20 per half hour (Mon–Sat 7am–5pm), $0.60 at other times",
+        "Day parking (7am–10.30pm) capped at $12 outside / $20 inside the Central Area",
+        "Night parking (10.30pm–7am) capped at $5 at car parks in the Night Parking Scheme"
+      ],
+      "sources": [
+        [
+          "HDB — Electronic parking",
+          "https://www.hdb.gov.sg/car-parks/shortterm-parking/electronic-parking"
+        ],
+        [
+          "HDB — Short-term parking charges",
+          "https://www.hdb.gov.sg/parking/other-parking-matters/shortterm-parking/shortterm-parking-charges"
+        ]
+      ]
+    }
+  }
+}

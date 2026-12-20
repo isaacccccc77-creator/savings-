@@ -1,0 +1,213 @@
+{
+  "_comment": "Hand-set pins for LTA-listed car parks the automatic matching misses or gets wrong. null = leave off the map (closed / demolished / ambiguous). Approximate to the building.",
+  "Central ©": [
+    1.2889,
+    103.8466
+  ],
+  "IKEA (Tampines)": [
+    1.3742,
+    103.9318
+  ],
+  "Landmark Village Hotel": [
+    1.3008,
+    103.8573
+  ],
+  "Landmark Village Hotel (Formally Golden Landmark Hotel)": [
+    1.3008,
+    103.8573
+  ],
+  "Traders Hotel": [
+    1.3061,
+    103.8245
+  ],
+  "Rendezvous Hotel": [
+    1.2975,
+    103.8487
+  ],
+  "Sentosa (Beach and Imbiah car park)": [
+    1.2545,
+    103.8177
+  ],
+  "Sentosa (Tanjong & Palawan car park)": [
+    1.249,
+    103.8215
+  ],
+  "Hougang Plaza": [
+    1.3729,
+    103.8937
+  ],
+  "Yishun YS-ONE": [
+    1.438715,
+    103.841703
+  ],
+  "Changi Airport - T1, T2, T3": [
+    1.3555,
+    103.9883
+  ],
+  "Changi Airport - South Car Park (between T2 and JetQuay)": [
+    1.3532,
+    103.9862
+  ],
+  "Katong Village": [
+    1.3059,
+    103.9045
+  ],
+  "Paramount Hotel": [
+    1.3012,
+    103.9065
+  ],
+  "Conrad Centennial Hotel": [
+    1.2933,
+    103.8584
+  ],
+  "Conrad Centennial Singapore": [
+    1.2933,
+    103.8584
+  ],
+  "Copthorne King's Hotel": [
+    1.2898,
+    103.8357
+  ],
+  "Furama City Centre Singapore": [
+    1.287,
+    103.8452
+  ],
+  "Grand Hyatt Hotel": [
+    1.30663,
+    103.8331
+  ],
+  "Grand Pacific Hotel (Formerly Allson Hotel)": [
+    1.2985,
+    103.8524
+  ],
+  "Grand Park City Hall Hotel": [
+    1.29246,
+    103.85015
+  ],
+  "Holiday Inn Express Singapore": [
+    1.3027,
+    103.8345
+  ],
+  "Mandarin Orchard Singapore": [
+    1.3022,
+    103.836
+  ],
+  "Meritus Mandarin Singapore": [
+    1.3022,
+    103.836
+  ],
+  "Mandarin Oriental Hotel": [
+    1.2914,
+    103.8579
+  ],
+  "Marina Mandarin Hotel": [
+    1.2915,
+    103.8571
+  ],
+  "Orchard Grand Court Hotel": [
+    1.2993,
+    103.8399
+  ],
+  "Orchard Hotel Shopping Arcade": [
+    1.3071,
+    103.8286
+  ],
+  "Regent Hotel": [
+    1.3046,
+    103.825
+  ],
+  "Sheraton Towers Hotel": [
+    1.31178,
+    103.83649
+  ],
+  "Swissotel Merchant Court Hotel": [
+    1.2888,
+    103.8466
+  ],
+  "Swissotel Stamford Hotel": [
+    1.2931,
+    103.8533
+  ],
+  "Swissotel The Stamford Hotel": [
+    1.2931,
+    103.8533
+  ],
+  "Ramada Hotel": [
+    1.3274,
+    103.8471
+  ],
+  "Holiday Inn Atrium Singapore": [
+    1.28879,
+    103.83418
+  ],
+  "Inter-continental Singapore Hotel": [
+    1.29839,
+    103.85486
+  ],
+  "Chinatown Heritage Centre": [
+    1.2832,
+    103.8443
+  ],
+  "Labrador Secret Tunnel ( Labrador Park )": [
+    1.2668,
+    103.8018
+  ],
+  "Resorts World Sentosa - Universal Studios Singapore (RWS B1 car park)": [
+    1.2557,
+    103.8211
+  ],
+  "Royal Selangor Pewter Museum ( Park at Clarke Quay)": [
+    1.28965,
+    103.84622
+  ],
+  "Singapore Science centre/Singapore Discovery Centre / Snow City": [
+    1.333,
+    103.736
+  ],
+  "Singapore Zoological gardens/Night Safari": [
+    1.4043,
+    103.793
+  ],
+  "CPF Building Robinson Road": [
+    1.2793,
+    103.8487
+  ],
+  "Keppel Bay Tower / Harbourfront Tower One": [
+    1.2648,
+    103.82
+  ],
+  "Marina Bay Financial Centre Tower 1, 2 ,3 & Marina Bay Link Mall": [
+    1.2799,
+    103.854
+  ],
+  "Peninsular Plaza": [
+    1.2928,
+    103.851
+  ],
+  "Lot 1 Shopping Centre": [
+    1.3852,
+    103.7448
+  ],
+  "NUH": [
+    1.294,
+    103.7834
+  ],
+  "Hilton Hotel": null,
+  "Jurong Bird Park": null,
+  "Underwater World Singapore": null,
+  "Liang Court": null,
+  "Golden Shoe Complex": null,
+  "Novotel Clarke Quay": null,
+  "Elizabeth Hotel": [
+    1.3049,
+    103.836
+  ],
+  "Grand Mecure Roxy Hotel": [
+    1.30388,
+    103.90441
+  ],
+  "Grand Mercure Roxy Hotel": [
+    1.30388,
+    103.90441
+  ]
+}

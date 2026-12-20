@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ParkKaki: Singapore &amp; Malaysia car parks</title>
+  <meta name="description" content="Find car parks across Singapore and Malaysia, see rates and estimate what you'll pay, with live HDB lot counts." />
+  <meta name="theme-color" content="#0a0c14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="vendor/MarkerCluster.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="map" aria-label="Map of car parks"></div>
+
+  <!-- Top: search + filters -->
+  <header class="top">
+    <div class="searchbar glass">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-logo"/></svg></span>
+      <input id="q" type="search" placeholder="Search car parks, malls, HDB code…" autocomplete="off" enterkeyhint="search" aria-label="Search car parks" />
+      <button id="btnClear" class="icon-btn ghost hidden" aria-label="Clear search"><svg><use href="#i-x"/></svg></button>
+      <button id="btnMenu" class="icon-btn ghost" aria-label="About, data sources and settings"><svg><use href="#i-menu"/></svg></button>
+    </div>
+    <div id="results" class="results glass hidden" role="listbox" aria-label="Search results"></div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filters">
+      <button class="chip on" data-f="SG" aria-pressed="true">🇸🇬 SG</button>
+      <button class="chip on" data-f="MY" aria-pressed="true">🇲🇾 MY</button>
+      <span class="chip-sep" aria-hidden="true"></span>
+      <button class="chip" data-f="free" aria-pressed="false">💸 Free now</button>
+      <button class="chip" data-f="rates" aria-pressed="false">🏷️ Has rates</button>
+      <button class="chip" data-f="hdb" aria-pressed="false"><i class="dot hdb"></i>HDB</button>
+      <button class="chip" data-f="jtc" aria-pressed="false"><i class="dot jtc"></i>JTC</button>
+      <button class="chip" data-f="mall" aria-pressed="false"><i class="dot mall"></i>Malls &amp; buildings</button>
+      <button class="chip" data-f="multi" aria-pressed="false">🏢 Multi-storey</button>
+      <button class="chip" data-f="street" aria-pressed="false"><i class="dot street"></i>Street</button>
+      <button class="chip" data-f="moto" aria-pressed="false">🏍️ Motorcycle</button>
+    </div>
+  </header>
+
+  <!-- Parked banner -->
+  <div id="parked" class="parked glass hidden" role="status">
+    <span class="pulse-p">P</span>
+    <div class="parked-txt">
+      <b id="parkedName">Parked</b>
+      <span><span id="parkedTime">0m</span> · <span id="parkedCost">—</span></span>
+    </div>
+    <button id="btnFindCar" class="pill-btn">Find car</button>
+    <button id="btnEndPark" class="icon-btn ghost" aria-label="End parking session"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <!-- Map buttons -->
+  <div class="fabs">
+    <button id="btnTheme" class="fab glass" aria-label="Switch light or dark map"><svg><use href="#i-moon"/></svg></button>
+    <button id="btnLocate" class="fab glass primary" aria-label="Show my location"><svg><use href="#i-locate"/></svg></button>
+  </div>
+
+  <!-- Bottom sheet / side panel: list -->
+  <section id="sheet" class="sheet glass" aria-label="Car parks near you">
+    <button class="handle" id="sheetHandle" aria-label="Expand or collapse list"><span></span></button>
+    <div class="sheet-head">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="near" role="tab" aria-selected="true">Nearby</button>
+        <button class="tab" data-tab="saved" role="tab" aria-selected="false">Saved <span id="savedCount" class="count"></span></button>
+      </div>
+      <div class="sheet-title">
+        <div>
+          <h2 id="listTitle">Near map centre</h2>
+          <p id="listSub" class="muted">Loading car parks…</p>
+        </div>
+      </div>
+      <div class="controls" id="listControls">
+        <div class="seg" role="radiogroup" aria-label="Sort">
+          <button class="on" data-sort="near" role="radio" aria-checked="true">Nearest</button>
+          <button data-sort="cheap" role="radio" aria-checked="false">Cheapest</button>
+        </div>
+        <label class="dur">
+          <span>for</span>
+          <select id="dur" aria-label="How long you'll park">
+            <option value="30">30 min</option>
+            <option value="60">1 h</option>
+            <option value="120" selected>2 h</option>
+            <option value="180">3 h</option>
+            <option value="240">4 h</option>
+            <option value="360">6 h</option>
+            <option value="480">8 h</option>
+            <option value="720">12 h</option>
+            <option value="1440">24 h</option>
+          </select>
+        </label>
+        <label class="ph" title="Count today as a public holiday">
+          <input type="checkbox" id="ph" /> <span>PH</span>
+        </label>
+      </div>
+    </div>
+    <div id="locPrompt" class="loc-prompt hidden">
+      <div>
+        <b>Find car parks around you</b>
+        <span class="muted">ParkKaki uses your location to show the closest car parks and track where you are. It stays on your phone.</span>
+      </div>
+      <button id="btnAllowLoc" class="pill-btn">Use my location</button>
+    </div>
+    <ol id="list" class="list" aria-live="polite"></ol>
+  </section>
+
+  <!-- Detail sheet -->
+  <section id="detail" class="detail glass hidden" aria-modal="true" role="dialog" aria-labelledby="dName">
+    <div class="detail-scroll">
+      <div class="detail-top">
+        <button id="btnBack" class="icon-btn ghost" aria-label="Close details"><svg><use href="#i-back"/></svg></button>
+        <div class="detail-actions">
+          <button id="btnFav" class="icon-btn ghost" aria-label="Save car park"><svg><use href="#i-star"/></svg></button>
+          <button id="btnShare" class="icon-btn ghost" aria-label="Share car park"><svg><use href="#i-share"/></svg></button>
+        </div>
+      </div>
+      <div id="dBadges" class="badges"></div>
+      <h1 id="dName">Car park</h1>
+      <p id="dMeta" class="muted"></p>
+
+      <div class="hero-row">
+        <div class="hero-card" id="dNowCard">
+          <span class="label">Right now</span>
+          <b id="dNow">—</b>
+          <span id="dNowSub" class="muted small"></span>
+        </div>
+        <div class="hero-card" id="dLotsCard">
+          <span class="label">Lots available</span>
+          <b id="dLots">—</b>
+          <div class="meter"><i id="dLotsBar"></i></div>
+          <span id="dLotsSub" class="muted small"></span>
+        </div>
+      </div>
+
+      <div class="go-row">
+        <a id="goGoogle" class="go" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Google Maps</a>
+        <a id="goWaze" class="go" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Waze</a>
+        <a id="goApple" class="go" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Apple Maps</a>
+      </div>
+
+      <div class="card" id="calcCard">
+        <div class="card-h"><h3>Cost estimator</h3><span class="muted small" id="calcCur"></span></div>
+        <div class="calc">
+          <label>Arrive
+            <input type="datetime-local" id="cStart" />
+          </label>
+          <label>Stay <b id="cDurLbl">2 h</b>
+            <input type="range" id="cDur" min="15" max="1440" step="15" value="120" />
+          </label>
+        </div>
+        <div class="calc-out">
+          <b id="cCost" class="big">—</b>
+          <span id="cLeave" class="muted small"></span>
+        </div>
+        <ul id="cNotes" class="notes"></ul>
+      </div>
+
+      <button id="btnPark" class="cta"><span class="pulse-p sm">P</span> I parked here, start the timer</button>
+
+      <div class="card">
+        <div class="card-h"><h3>Rates</h3><span id="dRatesTag" class="muted small"></span></div>
+        <div id="dRates" class="rates"></div>
+      </div>
+
+      <div class="card" id="dInfoCard">
+        <div class="card-h"><h3>Details</h3></div>
+        <dl id="dInfo" class="info"></dl>
+      </div>
+
+      <div class="card" id="dGuideCard">
+        <div class="card-h"><h3 id="dGuideTitle">Street parking around here</h3></div>
+        <ul id="dGuide" class="notes"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Sources</h3></div>
+        <ul id="dSources" class="sources"></ul>
+        <p class="muted small">Car parks can change their rates without notice. Always check the signboard at the entrance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / settings -->
+  <dialog id="about" class="glass">
+    <form method="dialog" class="about">
+      <div class="card-h">
+        <h2><span class="logo"><svg viewBox="0 0 32 32"><use href="#i-logo"/></svg></span> ParkKaki</h2>
+        <button class="icon-btn ghost" value="close" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <p>Your parking buddy for Singapore and Malaysia. It shows car parks on the map, follows your location, tells you what they charge and estimates what you'll pay.</p>
+      <h3>What's on the map</h3>
+      <ul class="legend">
+        <li><i class="dot hdb"></i><b>HDB</b> SG public housing car parks, with live lots from data.gov.sg</li>
+        <li><i class="dot jtc"></i><b>JTC</b> industrial car parks, with exact rates from JTC's Jan 2025 list</li>
+        <li><i class="dot mall"></i><b>Malls &amp; buildings</b> hand-checked rates from official pages and blogs, plus buildings, hotels and attractions from LTA's car park rates list (some of it years old)</li>
+        <li><i class="dot osm"></i><b>Other car parks</b> from OpenStreetMap (via Overture Maps)</li>
+        <li><i class="dot street"></i><b>Street parking</b> from OpenStreetMap, with council rates where known</li>
+      </ul>
+      <h3>Data</h3>
+      <div id="aboutStats" class="muted small"></div>
+      <ul id="aboutSources" class="sources"></ul>
+      <h3>Good to know</h3>
+      <ul class="notes">
+        <li>Estimates follow the published rules (time bands, caps, free hours). Grace periods, promotions and app discounts aren't included.</li>
+        <li>OpenStreetMap covers most but not every car park, and many don't list prices. Help improve it at openstreetmap.org.</li>
+        <li>Rates change. Where sources disagree the car park says “Check rates”; the sign at the entrance always wins.</li>
+        <li>Saved car parks and your parking timer stay on this device only.</li>
+      </ul>
+      <div class="about-actions">
+        <button type="button" id="btnResetLoc" class="pill-btn ghost">Stop using my location</button>
+      </div>
+      <p class="muted small" id="aboutBuilt"></p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ef2c3"/><stop offset="1" stop-color="#7b61ff"/></linearGradient>
+    </defs>
+    <symbol id="i-logo" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#g-brand)"/><path d="M11 24V8h6.2c3.6 0 5.8 2 5.8 5.1s-2.2 5.1-5.8 5.1H14.6V24z M14.6 15.3h2.3c1.6 0 2.5-.8 2.5-2.2s-.9-2.2-2.5-2.2h-2.3z" fill="#0a0c14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-follow" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="var(--star-fill, none)"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></symbol>
+  </svg>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/leaflet.markercluster.js"></script>
+  <script src="data/carparks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

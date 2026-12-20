@@ -82,3 +82,9 @@ streamlit_app.py      Streamlit wrapper that serves dist/miles-apart.html
 requirements.txt      Python deps for Streamlit Cloud
 .streamlit/config.toml  Streamlit theme
 ```
+
+## Also in this repo: 🅿️ ParkKaki
+
+[`parkkaki/`](parkkaki/) is a separate app: a map of about 16,000 car parks across Singapore and Malaysia,
+with your location, live HDB lots, rates and a parking cost estimator. See [parkkaki/README.md](parkkaki/README.md).
+On GitHub Pages it's at `https://<your-username>.github.io/savings-/parkkaki/`.

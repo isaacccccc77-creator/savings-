@@ -1,0 +1,725 @@
+{
+ "_comment": "How each JTC carpark name (from JTC's Jan 2025 carpark details PDF) is placed on the map. 'q' entries are tried in order against Overture/OpenStreetMap address points: 'NUMBER|STREET' finds that block, 'STREET' alone uses the centre of all addresses on that street. 'll' is a manual [lat, lon] fallback.",
+ "Alexandra Village Industrial Park": {
+  "q": [
+   "1010|BUKIT MERAH LANE 3",
+   "BUKIT MERAH LANE 3"
+  ]
+ },
+ "Aljunied Ave Industrial Park": {
+  "q": [
+   "ALJUNIED AVENUE 2"
+  ],
+  "note": "estate centre"
+ },
+ "Ang Mo Kio Industrial Park 1": {
+  "q": [
+   "ANG MO KIO INDUSTRIAL PARK 1"
+  ]
+ },
+ "Ang Mo Kio Industrial Park 2": {
+  "q": [
+   "ANG MO KIO INDUSTRIAL PARK 2"
+  ]
+ },
+ "Ang Mo Kio Industrial Park 2 (heavy vehicle only)": {
+  "q": [
+   "ANG MO KIO INDUSTRIAL PARK 2"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 1)": {
+  "q": [
+   "DEFU LANE 1"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 10)": {
+  "q": [
+   "DEFU LANE 10"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 11)": {
+  "q": [
+   "DEFU LANE 11",
+   "DEFU LANE 10"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 12)": {
+  "q": [
+   "DEFU LANE 12"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 2)": {
+  "q": [
+   "DEFU LANE 2"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 3)": {
+  "q": [
+   "DEFU LANE 3"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 5)": {
+  "q": [
+   "DEFU LANE 5"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 6)": {
+  "q": [
+   "DEFU LANE 6"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 7)": {
+  "q": [
+   "DEFU LANE 7"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 8)": {
+  "q": [
+   "DEFU LANE 8"
+  ]
+ },
+ "Defu Industrial Estate (Defu Lane 9)": {
+  "q": [
+   "DEFU LANE 9"
+  ]
+ },
+ "Depot Lane Industrial Park": {
+  "q": [
+   "4001|DEPOT LANE",
+   "DEPOT LANE"
+  ]
+ },
+ "Eunos Industrial Estate": {
+  "q": [
+   "EUNOS AVENUE 6",
+   "EUNOS AVENUE 7"
+  ]
+ },
+ "Geylang Bahru Industrial Estate": {
+  "q": [
+   "GEYLANG BAHRU"
+  ]
+ },
+ "Marsiling Industrial Estate": {
+  "q": [
+   "MARSILING INDUSTRIAL ESTATE ROAD 3",
+   "MARSILING INDUSTRIAL ESTATE ROAD 1"
+  ]
+ },
+ "Sin Ming Industrial Estate": {
+  "q": [
+   "SECTOR B SIN MING INDUSTRIAL ESTATE",
+   "SECTOR C SIN MING INDUSTRIAL ESTATE"
+  ]
+ },
+ "Toa Payoh Industrial Park": {
+  "q": [
+   "TOA PAYOH INDUSTRIAL PARK"
+  ]
+ },
+ "Ubi Avenue 4": {
+  "q": [
+   "UBI AVENUE 4"
+  ]
+ },
+ "Ubi Industrial Estate": {
+  "q": [
+   "UBI ROAD 1",
+   "UBI AVENUE 2"
+  ]
+ },
+ "Woodlands Industrial Park E": {
+  "q": [
+   "WOODLANDS INDUSTRIAL PARK E1",
+   "WOODLANDS INDUSTRIAL PARK E5"
+  ]
+ },
+ "Yishun Industrial Park A": {
+  "q": [
+   "1001|YISHUN INDUSTRIAL PARK A",
+   "YISHUN INDUSTRIAL PARK A"
+  ]
+ },
+ "1000–1009, 1010 EH, Tai Seng": {
+  "q": [
+   "1010|EUNOS AVENUE 7",
+   "EUNOS AVENUE 7"
+  ],
+  "note": "Blk 1000-1010 Eunos Ave 7 area (Tai Seng)"
+ },
+ "1013–1016 Geylang East, Geylang East Avenue 3": {
+  "q": [
+   "1013|GEYLANG EAST AVENUE 3",
+   "GEYLANG EAST AVENUE 3"
+  ]
+ },
+ "15 Changi Business Park": {
+  "q": [
+   "15|CHANGI BUSINESS PARK CENTRAL 2",
+   "CHANGI BUSINESS PARK CENTRAL 2"
+  ]
+ },
+ "20 Ayer Rajah Crescent": {
+  "q": [
+   "20|AYER RAJAH CRESCENT",
+   "AYER RAJAH CRESCENT"
+  ]
+ },
+ "28 Ayer Rajah Crescent": {
+  "q": [
+   "28|AYER RAJAH CRESCENT",
+   "AYER RAJAH CRESCENT"
+  ]
+ },
+ "3 Changi South Avenue 4": {
+  "q": [
+   "3|CHANGI SOUTH AVENUE 4",
+   "CHANGI SOUTH AVENUE 4"
+  ]
+ },
+ "3016A–3024A, 3024A, 3025A–3032A Kampong Ubi": {
+  "q": [
+   "3024A|UBI ROAD 3",
+   "UBI ROAD 3"
+  ]
+ },
+ "32–53 Kallang Place": {
+  "q": [
+   "32|KALLANG PLACE",
+   "KALLANG PLACE"
+  ]
+ },
+ "35 to 43 Kranji Way 1": {
+  "q": [
+   "35|KRANJI WAY",
+   "KRANJI WAY"
+  ]
+ },
+ "45 Quality Road": {
+  "q": [
+   "45|QUALITY ROAD",
+   "QUALITY ROAD"
+  ]
+ },
+ "47-79 Ayer Rajah Crescent (include Launchpad 1)": {
+  "q": [
+   "71|AYER RAJAH CRESCENT",
+   "AYER RAJAH CRESCENT"
+  ]
+ },
+ "65A Jalan Tenteram": {
+  "q": [
+   "65A|JALAN TENTERAM",
+   "JALAN TENTERAM"
+  ]
+ },
+ "7 Changi Business Park": {
+  "q": [
+   "7|CHANGI BUSINESS PARK CRESCENT",
+   "7|CHANGI BUSINESS PARK VISTA",
+   "CHANGI BUSINESS PARK CRESCENT"
+  ]
+ },
+ "74 - 92 Geylang Bahru": {
+  "q": [
+   "80|GEYLANG BAHRU",
+   "GEYLANG BAHRU"
+  ]
+ },
+ "9 Changi Business Park": {
+  "q": [
+   "9|CHANGI BUSINESS PARK CENTRAL 1",
+   "CHANGI BUSINESS PARK CENTRAL 1"
+  ]
+ },
+ "AMK Industrial Park 1 Plot B": {
+  "q": [
+   "ANG MO KIO INDUSTRIAL PARK 1"
+  ]
+ },
+ "Aviation One, Seletar Aerospace Park (700 West Camp Road)": {
+  "q": [
+   "700|WEST CAMP ROAD",
+   "WEST CAMP ROAD"
+  ]
+ },
+ "Aviation Two, Seletar Aerospace Park (690 West Camp Road)": {
+  "q": [
+   "690|WEST CAMP ROAD",
+   "WEST CAMP ROAD"
+  ]
+ },
+ "Bedok Food City (BFC)": {
+  "q": [
+   "BEDOK NORTH AVENUE 4"
+  ],
+  "ll": [
+   1.3381,
+   103.9435
+  ]
+ },
+ "Biopolis": {
+  "q": [
+   "BIOPOLIS ROAD",
+   "BIOPOLIS WAY"
+  ]
+ },
+ "Blk 1 & 3 Amk Tech I Ang Mo Kio Ind Pk 2A": {
+  "q": [
+   "1|ANG MO KIO INDUSTRIAL PARK 2A",
+   "ANG MO KIO INDUSTRIAL PARK 2A"
+  ]
+ },
+ "Blk 1 Kaki Bukit @ Autobay, Kaki Bukit Avenue 6": {
+  "q": [
+   "1|KAKI BUKIT AVENUE 6",
+   "KAKI BUKIT AVENUE 6"
+  ]
+ },
+ "Blk 1 Kb-1, Kaki Bukit Avenue 3": {
+  "q": [
+   "1|KAKI BUKIT AVENUE 3",
+   "KAKI BUKIT AVENUE 3"
+  ]
+ },
+ "Blk 1 YS-One Yishun St 23": {
+  "q": [
+   "1|YISHUN STREET 23",
+   "YISHUN STREET 23"
+  ]
+ },
+ "Blk 10 Amk Autopoint Ang Mo Kio Ind Pk 2A": {
+  "q": [
+   "10|ANG MO KIO INDUSTRIAL PARK 2A",
+   "ANG MO KIO INDUSTRIAL PARK 2A"
+  ]
+ },
+ "Blk 176 Sin Ming Autocare Sin Ming Dr": {
+  "q": [
+   "176|SIN MING DRIVE",
+   "SIN MING DRIVE"
+  ]
+ },
+ "Blk 2 Skytech, Bukit Batok Street 24": {
+  "q": [
+   "2|BUKIT BATOK STREET 24",
+   "BUKIT BATOK STREET 24"
+  ]
+ },
+ "Blk 20 Amk Techlink Ang Mo Kio Ind Pk 2A": {
+  "q": [
+   "20|ANG MO KIO INDUSTRIAL PARK 2A",
+   "ANG MO KIO INDUSTRIAL PARK 2A"
+  ]
+ },
+ "Blk 20, 22, 24, 26, 28 & 30 Changi North Way": {
+  "q": [
+   "24|CHANGI NORTH WAY",
+   "CHANGI NORTH WAY"
+  ]
+ },
+ "Blk 23, 25 & 27 Tuas Avenue 13": {
+  "q": [
+   "25|TUAS AVENUE 13",
+   "TUAS AVENUE 13"
+  ]
+ },
+ "Blk 28A–28F Penjuru Workshop": {
+  "q": [
+   "28A|PENJURU ROAD",
+   "28|PENJURU ROAD",
+   "PENJURU ROAD"
+  ]
+ },
+ "Blk 3004–3007, 3014 & 3015 Ubi Road 1": {
+  "q": [
+   "3005|UBI ROAD 1",
+   "UBI ROAD 1"
+  ]
+ },
+ "Blk 3011/3014, Bedok Industrial Park E": {
+  "q": [
+   "3011|BEDOK INDUSTRIAL PARK E",
+   "BEDOK INDUSTRIAL PARK E"
+  ]
+ },
+ "Blk 3015 Shimei East Kitchen, Bedok North Street 5": {
+  "q": [
+   "3015|BEDOK NORTH STREET 5",
+   "BEDOK NORTH STREET 5"
+  ]
+ },
+ "Blk 3016 Eastech, Bedok North Avenue 4": {
+  "q": [
+   "3016|BEDOK NORTH AVENUE 4",
+   "BEDOK NORTH AVENUE 4"
+  ]
+ },
+ "Blk 3016–3019 Ubi Road 1": {
+  "q": [
+   "3017|UBI ROAD 1",
+   "UBI ROAD 1"
+  ]
+ },
+ "Blk 3017 Gourmet East Kitchen, Bedok North Street 5": {
+  "q": [
+   "3017|BEDOK NORTH STREET 5",
+   "BEDOK NORTH STREET 5"
+  ]
+ },
+ "Blk 3018 Eastlink, Bedok North Street 5": {
+  "q": [
+   "3018|BEDOK NORTH STREET 5",
+   "BEDOK NORTH STREET 5"
+  ]
+ },
+ "Blk 3020–3021 Ubi Avenue 2": {
+  "q": [
+   "3020|UBI AVENUE 2",
+   "UBI AVENUE 2"
+  ]
+ },
+ "Blk 3023 Ubiplex, Ubi Road 3": {
+  "q": [
+   "3023|UBI ROAD 3",
+   "UBI ROAD 3"
+  ]
+ },
+ "Blk 3024–3027 Ubi Avenue 2": {
+  "q": [
+   "3025|UBI AVENUE 2",
+   "UBI AVENUE 2"
+  ]
+ },
+ "Blk 31, Tampines Street 92": {
+  "q": [
+   "31|TAMPINES STREET 92",
+   "TAMPINES STREET 92"
+  ]
+ },
+ "Blk 49, 51, 53, 55, 57, 59, 61, 63 & 65 Changi North Crescent": {
+  "q": [
+   "57|CHANGI NORTH CRESCENT",
+   "CHANGI NORTH CRESCENT"
+  ]
+ },
+ "Blk 5 Amk Tech II Ang Mo Kio Ind Pk 2A": {
+  "q": [
+   "5|ANG MO KIO INDUSTRIAL PARK 2A",
+   "ANG MO KIO INDUSTRIAL PARK 2A"
+  ]
+ },
+ "Blk 9001/9012 Tampines Street 93": {
+  "q": [
+   "9001|TAMPINES STREET 93",
+   "TAMPINES STREET 93"
+  ]
+ },
+ "Blk A–K, Pandan Loop Phase 1": {
+  "q": [
+   "PANDAN LOOP"
+  ]
+ },
+ "Blk L–S, Pandan Loop Phase 2": {
+  "q": [
+   "PANDAN LOOP"
+  ]
+ },
+ "Blk T–X, Pandan Loop Phase 3": {
+  "q": [
+   "PANDAN LOOP"
+  ]
+ },
+ "Bukit Batok Industrial Park A": {
+  "q": [
+   "BUKIT BATOK STREET 23",
+   "BUKIT BATOK STREET 22"
+  ]
+ },
+ "Chin Bee Heavy Vehicle Park": {
+  "q": [
+   "CHIN BEE ROAD",
+   "CHIN BEE DRIVE"
+  ]
+ },
+ "Cleantech One @ CleanTech Park": {
+  "q": [
+   "1|CLEANTECH LOOP",
+   "CLEANTECH LOOP"
+  ]
+ },
+ "CleanTech Three @ CleanTech Park (New)": {
+  "q": [
+   "81|CLEANTECH LOOP",
+   "CLEANTECH LOOP"
+  ]
+ },
+ "Cleantech Two @ CleanTech Park": {
+  "q": [
+   "3|CLEANTECH LOOP",
+   "CLEANTECH LOOP"
+  ]
+ },
+ "Defu Industrial City (DIC)": {
+  "q": [
+   "DEFU SOUTH STREET 1",
+   "DEFU SOUTH STREET 2"
+  ]
+ },
+ "Fusionopolis 1": {
+  "q": [
+   "1|FUSIONOPOLIS WAY",
+   "FUSIONOPOLIS WAY"
+  ]
+ },
+ "Fusionopolis 2 (Tower A & Tower B)": {
+  "q": [
+   "1|FUSIONOPOLIS WALK",
+   "FUSIONOPOLIS WALK",
+   "FUSIONOPOLIS WAY"
+  ]
+ },
+ "Jalan Samulun off Street (next to shipyard Rd)": {
+  "q": [
+   "JALAN SAMULUN"
+  ]
+ },
+ "JTC Chemical Hub @ Tuas View": {
+  "q": [
+   "TUAS VIEW PLACE",
+   "TUAS VIEW CRESCENT"
+  ]
+ },
+ "JTC Food Hub@Senoko": {
+  "q": [
+   "SENOKO SOUTH ROAD",
+   "SENOKO CRESCENT"
+  ]
+ },
+ "JTC Launchpad (Phase 2 75,77,81)": {
+  "q": [
+   "77|AYER RAJAH CRESCENT",
+   "AYER RAJAH CRESCENT"
+  ]
+ },
+ "JTC Logistic Hub (New)": {
+  "q": [
+   "TUAS SOUTH AVENUE 3",
+   "TUAS SOUTH LINK 1"
+  ],
+  "note": "approximate"
+ },
+ "JTC MedTech Hub @ MedTech Park (2 Tukang Innovation Grove)": {
+  "q": [
+   "2|TUKANG INNOVATION GROVE",
+   "TUKANG INNOVATION GROVE"
+  ]
+ },
+ "JTC Space @ Gul": {
+  "q": [
+   "GUL CIRCLE",
+   "GUL AVENUE"
+  ]
+ },
+ "JTC Space @ Tampines North": {
+  "q": [
+   "TAMPINES NORTH DRIVE 1",
+   "TAMPINES INDUSTRIAL CRESCENT"
+  ]
+ },
+ "JTC Space @ Tanjong Kling (Small Footprint)": {
+  "q": [
+   "TANJONG KLING ROAD"
+  ]
+ },
+ "JTC Space @ Tuas": {
+  "q": [
+   "TUAS AVENUE 11",
+   "TUAS AVENUE 13"
+  ]
+ },
+ "JTC Space @ Tuas Biomedical Park (128 Tuas South Avenue 3)": {
+  "q": [
+   "128|TUAS SOUTH AVENUE 3",
+   "TUAS SOUTH AVENUE 3"
+  ]
+ },
+ "JTC Summit": {
+  "q": [
+   "8|JURONG TOWN HALL ROAD",
+   "JURONG TOWN HALL ROAD"
+  ]
+ },
+ "Jurong Bird Park": {
+  "q": [
+   "2|JURONG HILL",
+   "JURONG HILL"
+  ]
+ },
+ "Jurong Hill Top": {
+  "q": [
+   "JURONG HILL"
+  ]
+ },
+ "Jurong Innovation District (Bulim)": {
+  "q": [
+   "BULIM LANE 1",
+   "BULIM AVENUE",
+   "BULIM DRIVE"
+  ]
+ },
+ "Jurong Port Workshop (27A Jurong Port Road)": {
+  "q": [
+   "27A|JURONG PORT ROAD",
+   "JURONG PORT ROAD"
+  ]
+ },
+ "Jurong Town Hall": {
+  "q": [
+   "9|JURONG TOWN HALL ROAD",
+   "JURONG TOWN HALL ROAD"
+  ]
+ },
+ "Kaki Bukit Avenue 2 Autohub": {
+  "q": [
+   "KAKI BUKIT AVENUE 2"
+  ]
+ },
+ "Kranji Green (Muti-Storey Recycling Facility)": {
+  "q": [
+   "KRANJI LOOP",
+   "KRANJI CRESCENT"
+  ],
+  "note": "approximate"
+ },
+ "Lorry Park, Bedok Industrial Park E": {
+  "q": [
+   "BEDOK INDUSTRIAL PARK E"
+  ]
+ },
+ "Marsiling Industrial Estate Road 5 and Road 10": {
+  "q": [
+   "MARSILING INDUSTRIAL ESTATE ROAD 5",
+   "MARSILING INDUSTRIAL ESTATE ROAD 3"
+  ]
+ },
+ "MUH (Mediapolis)": {
+  "ll": [
+   1.2937,
+   103.7905
+  ],
+  "note": "Mediapolis, one-north (approximate)"
+ },
+ "Pixel Building": {
+  "q": [
+   "10|CENTRAL EXCHANGE GREEN",
+   "CENTRAL EXCHANGE GREEN"
+  ]
+ },
+ "Plot A @ Kaki Bukit Road 5": {
+  "q": [
+   "KAKI BUKIT ROAD 5"
+  ]
+ },
+ "Punggol Digital District": {
+  "q": [
+   "PUNGGOL COAST ROAD"
+  ]
+ },
+ "Sin Ming AutoCity 160 Sin Ming Drive": {
+  "q": [
+   "160|SIN MING DRIVE",
+   "SIN MING DRIVE"
+  ]
+ },
+ "Sin Ming Industrial Estate (SM7)": {
+  "q": [
+   "SECTOR B SIN MING INDUSTRIAL ESTATE",
+   "SIN MING DRIVE"
+  ]
+ },
+ "Surface Car Parks 1, International Business Park": {
+  "q": [
+   "INTERNATIONAL BUSINESS PARK"
+  ]
+ },
+ "Surface Car Parks 2, International Business Park": {
+  "q": [
+   "INTERNATIONAL BUSINESS PARK"
+  ]
+ },
+ "Surface Engineering Hub (8 Buroh Street 7)": {
+  "q": [
+   "8|BUROH STREET",
+   "BUROH STREET"
+  ]
+ },
+ "The Oval @ Seletar Aerospace Park": {
+  "q": [
+   "SELETAR AEROSPACE VIEW",
+   "SELETAR AEROSPACE WAY"
+  ]
+ },
+ "TimMac@Kranji": {
+  "q": [
+   "KRANJI CRESCENT",
+   "KRANJI WAY"
+  ]
+ },
+ "trendspace (formerly Furniture Hub)": {
+  "q": [
+   "SUNGEI KADUT",
+   "SUNGEI KADUT STREET 1"
+  ],
+  "note": "approximate"
+ },
+ "Tuas Amenity Centre": {
+  "q": [
+   "TUAS AVENUE 8",
+   "TUAS AVENUE 9"
+  ],
+  "note": "approximate"
+ },
+ "Units 11–17 Tuas Road": {
+  "q": [
+   "TUAS ROAD"
+  ]
+ },
+ "Units 22–52 Tuas South Street 5": {
+  "q": [
+   "TUAS SOUTH STREET 5"
+  ]
+ },
+ "Woodlands Link 20 & 22": {
+  "q": [
+   "20|WOODLANDS LINK",
+   "WOODLANDS LINK"
+  ]
+ },
+ "Woodlands Loop 15": {
+  "q": [
+   "15|WOODLANDS LOOP",
+   "WOODLANDS LOOP"
+  ]
+ },
+ "Woodlands North Coast": {
+  "q": [
+   "WOODLANDS NORTH COAST ROAD"
+  ],
+  "ll": [
+   1.4497,
+   103.7949
+  ]
+ },
+ "Workshop Blk 1–25, Pioneer Road North": {
+  "q": [
+   "PIONEER ROAD NORTH"
+  ]
+ },
+ "Yew Tee - 359 to 399 Woodlands Road": {
+  "q": [
+   "379|WOODLANDS ROAD",
+   "WOODLANDS ROAD"
+  ]
+ }
+}
